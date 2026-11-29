@@ -104,6 +104,7 @@ function symbolHTML(symbol){
  if(symbol==="🍀"||symbol.includes('src="/clover-girl.webp"'))return '<img class="reel-symbol-image clover-symbol-image" src="/clover-girl.webp" alt="">';
  if(symbol==="🔔"||symbol.includes('src="/bell-girl-v3.webp"'))return '<img class="reel-symbol-image bell-symbol-image" src="/bell-girl-v3.webp" alt="">';
  if(symbol==="🃏"||symbol.includes('src="/joker-girl.webp"'))return '<img class="reel-symbol-image joker-symbol-image" src="/joker-girl.webp" alt="JOKER">';
+ if(symbol==="💎"||symbol.includes('src="/diamond-girl.webp"'))return '<img class="reel-symbol-image diamond-symbol-image" src="/diamond-girl.webp" alt="DIAMOND">';
  return symbol;
 }
 function cellsHTML(items){
