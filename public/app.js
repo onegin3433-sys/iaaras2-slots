@@ -116,9 +116,21 @@ async function stopReel(strip,column){
 }
 function showWinningLines(lines){
  document.querySelectorAll(".payline").forEach(line=>line.classList.remove("won"));
+ document.querySelectorAll(".reel-cell.winning-cell").forEach(cell=>cell.classList.remove("winning-cell"));
+ const paylines=[
+  [[0,0],[0,1],[0,2]],
+  [[1,0],[1,1],[1,2]],
+  [[2,0],[2,1],[2,2]],
+  [[0,0],[1,1],[2,2]],
+  [[2,0],[1,1],[0,2]]
+ ];
  for(const line of lines||[]){
-  const el=document.querySelector('.payline[data-line="'+line.id+'"]');
-  el?.classList.add("won");
+  const cells=paylines[line.id];
+  if(!cells)continue;
+  for(const [row,col] of cells){
+   const strip=$("reel-"+col);
+   strip?.children[16+row]?.classList.add("winning-cell");
+  }
  }
 }
 $("bet-minus").addEventListener("click",()=>{if(!busy){bet=Math.max(10,bet-10);render();}});
