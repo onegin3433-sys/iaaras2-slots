@@ -78,3 +78,13 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .machine-controls .machine-note{text-align:left;flex:1}
 .sound-toggle{flex:none;border:1px solid #8f6b43;border-radius:9px;padding:9px 10px;background:#241631;color:#ffe2a0;font-size:8px;font-weight:900;letter-spacing:.7px}
 .sound-toggle.muted{color:#aaa0b5;border-color:#665a70}
+
+/* Lines are drawn behind the reel symbols, not across their faces */
+.reels{isolation:isolate}
+.paylines{z-index:3}
+.reel-cell{position:relative;z-index:4}
+.reel:before,.reel:after{z-index:1}
+.payline{stroke:#ffcf70;stroke-width:2.8;opacity:.9;stroke-dasharray:3 2;filter:drop-shadow(0 0 2px #f5b84c)}
+.payline.won{stroke:#28f5a0;stroke-width:5;opacity:1;stroke-dasharray:none;filter:drop-shadow(0 0 5px #24ff9b) drop-shadow(0 0 10px #24ff9b)}
+.payline.pulse{animation:line-win-pulse .65s ease-in-out infinite alternate}
+.reel-cell.winning-cell{filter:drop-shadow(0 0 8px #12c982);background:radial-gradient(ellipse,#9affd4aa 0%,transparent 70%);animation:cell-win .55s ease-in-out infinite alternate}
