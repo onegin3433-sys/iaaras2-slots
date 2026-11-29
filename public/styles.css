@@ -224,7 +224,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
  height:96%!important;
  max-width:96%!important;
  max-height:96%!important;
- transform:scale(1.12)!important;
+ animation:winning-image-pulse .62s ease-in-out infinite alternate!important;
  filter:drop-shadow(0 0 8px #39e69b)!important;
 }
 .reels .reel-cell.winning-cell:not(:has(.reel-symbol-image)){
@@ -258,3 +258,17 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 @keyframes original-reel-spin{from{filter:blur(0);transform:translateY(-1px)}to{filter:blur(1.7px);transform:translateY(2px)}}
 .reels .reel.stopping{animation:none!important;filter:none!important;transform:none!important}
 .reels .reel-strip{will-change:transform}
+
+
+/* Winner symbol itself gently grows and shrinks, like the classic jackpot pulse. */
+@keyframes winning-image-pulse{
+ from{transform:scale(1)!important}
+ to{transform:scale(1.14)!important}
+}
+.reels .reel-cell.winning-cell:not(:has(.reel-symbol-image)){
+ animation:winning-emoji-pulse .62s ease-in-out infinite alternate!important;
+}
+@keyframes winning-emoji-pulse{
+ from{transform:scale(1.02)!important}
+ to{transform:scale(1.14)!important}
+}
