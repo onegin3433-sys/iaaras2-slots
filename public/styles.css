@@ -592,3 +592,20 @@ body{
  border-color:#31f5ff88!important;
  box-shadow:0 0 0 1px #ff36c722,0 12px 38px #000b,0 0 24px #a855ff18,inset 0 0 28px #020611aa!important;
 }
+
+
+/* FIX: darken the actual three spinning reel windows, not only the outer machine. */
+.reels .reel{
+ background:linear-gradient(180deg,#080d18 0%,#0b1020 48%,#080b16 100%)!important;
+ border:1px solid #31f5ff66!important;
+ box-shadow:inset 0 0 18px #000d,0 0 8px #31f5ff18!important;
+}
+.reels .reel::before,.reels .reel::after{
+ background:none!important;
+ opacity:0!important;
+}
+.reels .reel-cell{
+ background:transparent!important;
+ color:#eafaff!important;
+ text-shadow:0 0 8px #31f5ff55!important;
+}
