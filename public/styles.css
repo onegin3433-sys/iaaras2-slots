@@ -23,7 +23,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .machine{margin-top:20px;padding:17px 15px 18px;border-radius:22px;border:1px solid #9c713e;background:linear-gradient(160deg,#382044,#1a102b 60%,#24132e);box-shadow:0 15px 40px #0007,inset 0 1px #ffffff20}
 .machine-top{display:flex;justify-content:space-between;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2px}
 .live-dot{color:#78e2a2;font-size:9px}
-.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:19px 0 12px;padding:11px;border-radius:15px;background:#0d0917;border:2px solid #74502e;box-shadow:inset 0 0 18px #000;overflow:hidden}
+.reels{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:19px 0 12px;padding:11px;border-radius:15px;background:#0d0917;border:2px solid #74502e;box-shadow:inset 0 0 18px #000;overflow:hidden}
 .reel{--cell-height:clamp(58px,17vw,76px);height:calc(var(--cell-height)*3);min-width:0;overflow:hidden;position:relative;border-radius:10px;background:linear-gradient(180deg,#fff8e9,#e7d6b7 48%,#fff5df);box-shadow:inset 0 2px 5px #fff,inset 0 0 12px #8a704d}
 .reel:before,.reel:after{content:"";position:absolute;z-index:2;left:0;right:0;height:17%;pointer-events:none}
 .reel:before{top:0;background:linear-gradient(#fff8e9,transparent)}
@@ -33,7 +33,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .reel-strip.spinning{animation:reel-spin .24s linear infinite}
 .reel-strip.stopping{animation:none}
 @keyframes reel-spin{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-.result{text-align:center;min-height:20px;color:var(--gold2);font-size:10px;letter-spacing:2px;font-weight:800}
+.paylines{position:absolute;z-index:3;inset:11px;width:calc(100% - 22px);height:calc(100% - 22px);pointer-events:none;overflow:visible}
+.payline{fill:none;stroke:#d9a64b;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.36;vector-effect:non-scaling-stroke}
+.payline.won{stroke:#35d995;stroke-width:3.4;opacity:1;filter:drop-shadow(0 0 3px #35d995)}
+.result{text-align:center;min-height:30px;color:var(--gold2);font-size:9px;line-height:1.5;letter-spacing:1px;font-weight:800;padding:0 3px}
 .bet-row{display:flex;align-items:center;justify-content:center;gap:25px;margin:14px 0}
 .bet-adjust{width:38px;height:38px;border-radius:50%;border:1px solid #a47b4b;background:#2b1b39;color:var(--gold);font-size:21px}
 .bet-value{text-align:center;min-width:75px}
@@ -43,7 +46,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .spin-button span{display:block;font-size:23px}
 .spin-button small{font-size:8px;letter-spacing:2px}
 .spin-button:disabled{opacity:.55}
-.machine-note{text-align:center;color:var(--muted);font-size:9px;margin:14px 0 0}
+.machine-note{text-align:center;color:var(--muted);font-size:8px;line-height:1.5;margin:14px 0 0}
 .bottom-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#100b20ed;border-top:1px solid #ffffff18;backdrop-filter:blur(15px)}
 .nav-item{flex:1;max-width:130px;border:0;background:none;color:#9e91ae;font-size:9px;font-weight:800;display:grid;gap:3px;justify-items:center}
 .nav-item span{font-size:19px}
