@@ -330,3 +330,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 
 /* Match cherry portrait crop to the clean circular lemon treatment. */
 .reels .reel-cell .cherry-symbol-image{clip-path:circle(49% at 50% 50%)!important;border-radius:50%!important;object-fit:cover!important;}
+
+/* Grape portrait: clip the square underlay and keep the circular neon medallion visible. */
+.reels .reel-cell .grape-symbol-image{clip-path:circle(49% at 50% 50%)!important;border-radius:50%!important;object-fit:cover!important;}
