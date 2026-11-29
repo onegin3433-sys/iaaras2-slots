@@ -327,3 +327,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 
 /* Lemon portrait: show only the neon circular badge, hide square corners. */
 .reel-cell .lemon-symbol-image{clip-path:circle(49% at 50% 50%);border-radius:50%;object-fit:cover;}
+
+/* Match cherry portrait crop to the clean circular lemon treatment. */
+.reels .reel-cell .cherry-symbol-image{clip-path:circle(49% at 50% 50%)!important;border-radius:50%!important;object-fit:cover!important;}
