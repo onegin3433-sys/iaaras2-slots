@@ -116,7 +116,11 @@ function startReels(){
   const loop=Array.from({length:6},randomSymbol);
   strip.innerHTML=cellsHTML([...loop,...loop]);
   strip.classList.remove("stopping");
+  strip.style.transform="";
   strip.classList.add("spinning");
+  const distance=strip.scrollHeight/2;
+  if(strip._spinAnimation)strip._spinAnimation.cancel();
+  strip._spinAnimation=strip.animate([{transform:"translate3d(0,0,0)"},{transform:`translate3d(0,-${distance}px,0)`}],{duration:260,iterations:Infinity,easing:"linear"});
   strips.push(strip);
  }
  return strips;
@@ -124,12 +128,11 @@ function startReels(){
 async function stopReel(strip,column){
  strip.classList.remove("spinning");
  strip.classList.add("stopping");
- strip.style.animation="none";
+ if(strip._spinAnimation){strip._spinAnimation.cancel();strip._spinAnimation=null;}
  strip.style.transform="translate3d(0,0,0)";
  strip.innerHTML=cellsHTML(column);
  await wait(360);
  strip.classList.remove("stopping");
- strip.style.animation="";
  strip.style.transform="";
 }
 function showWinningLines(lines){
