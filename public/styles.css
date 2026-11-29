@@ -612,3 +612,5 @@ body{
 
 /* Preserve the complete neon circle on the joker portrait asset. */
 .reel-symbol-image.joker-symbol-image{clip-path:none!important;-webkit-clip-path:none!important;border-radius:0!important;object-fit:contain!important;}
+
+.reels .reel-cell .seven-girl-symbol-image{clip-path:circle(49%)!important;-webkit-clip-path:circle(49%)!important;border-radius:50%!important;object-fit:cover!important;}
