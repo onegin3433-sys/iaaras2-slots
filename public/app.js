@@ -105,7 +105,7 @@ function symbolHTML(symbol){
  if(key==="🍀"||key.includes('clover-girl.webp'))return '<img class="reel-symbol-image clover-symbol-image" src="/clover-girl.webp" alt="">';
  if(key==="🔔"||key.includes('bell-girl-v3.webp'))return '<img class="reel-symbol-image bell-symbol-image" src="/bell-girl-v3.webp" alt="">';
  if(key==="🃏"||key.includes('joker-girl.webp'))return '<img class="reel-symbol-image joker-symbol-image" src="/joker-girl.webp" alt="JOKER">';
- if(key.includes("💎")||key.includes('diamond-girl.webp'))return '<img class="reel-symbol-image diamond-symbol-image" src="https://raw.githubusercontent.com/onegin3433-sys/iaaras2-slots/main/public/diamond-girl.webp" alt="">';
+ if(key.includes("💎")||key.includes('diamond-girl.webp'))return '<img class="reel-symbol-image diamond-symbol-image" src="/diamond-girl.webp" alt="">';
  return symbol;
 }
 function cellsHTML(items){
