@@ -60,9 +60,10 @@ function startReels(){
   const strip=$("reel-"+i);
   const sequence=Array.from({length:12},randomSymbol);
   strip.innerHTML=cellsHTML(sequence.concat(sequence));
+  strip.style.animation="";
   strip.style.transition="none";
   strip.style.transform="translateY(0)";
-  strip.classList.remove("stopping");
+  strip.classList.remove("stopping","spinning");
   void strip.offsetHeight;
   strip.classList.add("spinning");
   strips.push(strip);
@@ -71,7 +72,7 @@ function startReels(){
 }
 async function stopReel(strip,result){
  strip.classList.remove("spinning");
- strip.style.animation="none";
+ strip.style.animation="";
  const sequence=Array.from({length:16},randomSymbol);
  sequence.push(randomSymbol(),result,randomSymbol());
  strip.innerHTML=cellsHTML(sequence);
