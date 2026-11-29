@@ -131,17 +131,17 @@ $("spin").addEventListener("click",async()=>{
  render();
  showWinningLines([]);
  $("result").textContent="БАРАБАНЫ ВРАЩАЮТСЯ…";
- const strips=startReels();
+ const strips=startReels();\n if(soundEnabled){audio();startSpinSound();}
  try{
   const data=await api("/api/spin",{bet,requestId:crypto.randomUUID()});
   if(!Array.isArray(data.grid)||data.grid.length!==3||data.grid.some(row=>!Array.isArray(row)||row.length!==3))throw new Error("Некорректный ответ барабанов");
   for(let col=0;col<3;col++){
-   await stopReel(strips[col],data.grid.map(row=>row[col]));
+   await stopReel(strips[col],data.grid.map(row=>row[col]));\n   if(soundEnabled)stopClickSound();
    if(col<2)await wait(350);
   }
-  showWinningLines(data.winningLines);
+  stopSpinSound();\n  showWinningLines(data.winningLines);
   balance=data.coins;
-  if(data.winningLines?.length){
+  if(data.winningLines?.length){\n   if(soundEnabled)winSound();
    const labels=data.winningLines.map(line=>["ВЕРХНЯЯ","СРЕДНЯЯ","НИЖНЯЯ","ДИАГОНАЛЬ ↘","ДИАГОНАЛЬ ↗"][line.id]).join(", ");
    $("result").textContent="ПОБЕДА! +"+fmt(data.payout)+" · "+labels;
   }else{
