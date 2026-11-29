@@ -1,56 +1,128 @@
 (() => {
-const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
-const $=id=>document.getElementById(id),symbols=["🍒","🍋","🍇","🍀","🔔","⭐","💎","7️⃣"];
+"use strict";
+const tg=window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+const $=id=>document.getElementById(id);
+const symbols=["🍒","🍋","🍇","🍀","🔔","⭐","💎","7️⃣"];
 let balance=0,bet=10,busy=false;
 const fmt=n=>new Intl.NumberFormat("ru-RU").format(n);
-function toast(m){const el=$("toast");el.textContent=m;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
-function render(){$("balance").textContent=fmt(balance);$("bet").textContent=fmt(bet);$("bet-minus").disabled=busy||bet<=10;$("bet-plus").disabled=busy||bet>=1000}
-async function api(path,body){const r=await fetch(path,{method:body?"POST":"GET",headers:{"Content-Type":"application/json","X-Telegram-Init-Data":tg?.initData||""},body:body?JSON.stringify(body):undefined});const d=await r.json().catch(()=>({error:"Ошибка сервера"}));if(!r.ok)throw new Error(d.error||"Не удалось выполнить запрос");return d}
-async function init(){$("player-name").textContent=tg?.initDataUnsafe?.user?.first_name||"ИГРОК";try{const d=await api("/api/me");balance=d.coins;render()}catch(e){$("balance").textContent="—";toast("Открой игру через Telegram")}}
-function randomSymbol(){return symbols[Math.floor(Math.random()*symbols.length)]}
-function makeStrip(el,finalSymbol){
- const top=randomSymbol(),bottom=randomSymbol();
- const items=Array.from({length:14},randomSymbol).concat([top,finalSymbol,bottom]);
- el.innerHTML=items.map(s=>'<span class="reel-cell">'+s+'</span>').join("");
- el.classList.remove("spinning","stopping");
- el.style.transition="none";el.style.transform="translateY(0)";
- void el.offsetHeight;
- return {strip:el,offset:14};
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function toast(message){
+ const el=$("toast");
+ if(!el)return;
+ el.textContent=message;
+ el.classList.add("show");
+ setTimeout(()=>el.classList.remove("show"),2600);
+}
+function render(){
+ $("balance").textContent=fmt(balance);
+ $("bet").textContent=fmt(bet);
+ $("bet-minus").disabled=busy||bet<=10;
+ $("bet-plus").disabled=busy||bet>=1000;
+ $("spin").disabled=busy;
+}
+async function api(path,body){
+ const response=await fetch(path,{
+  method:body?"POST":"GET",
+  headers:{"Content-Type":"application/json","X-Telegram-Init-Data":tg?.initData||""},
+  body:body?JSON.stringify(body):undefined
+ });
+ const data=await response.json().catch(()=>({error:"Ошибка сервера"}));
+ if(!response.ok)throw new Error(data.error||"Не удалось выполнить запрос");
+ return data;
+}
+async function init(){
+ $("player-name").textContent=tg?.initDataUnsafe?.user?.first_name||"ИГРОК";
+ try{
+  const data=await api("/api/me");
+  balance=data.coins;
+  render();
+ }catch(error){
+  $("balance").textContent="—";
+  toast("Открой игру через Telegram");
+ }
+}
+function randomSymbol(){return symbols[Math.floor(Math.random()*symbols.length)];}
+function cellsHTML(items){
+ return items.map(symbol=>'<span class="reel-cell">'+symbol+'</span>').join("");
+}
+function setIdleReel(strip){
+ strip.classList.remove("spinning","stopping");
+ strip.style.animation="none";
+ strip.style.transition="none";
+ strip.style.transform="translateY(0)";
+ strip.innerHTML=cellsHTML([randomSymbol(),randomSymbol(),randomSymbol()]);
 }
 function startReels(){
  const strips=[];
  for(let i=0;i<3;i++){
-  const strip=$("reel-"+i);strip.innerHTML=Array.from({length:24},randomSymbol).map(s=>'<span class="reel-cell">'+s+'</span>').join("");
-  strip.style.transition="none";strip.style.transform="translateY(0)";
-  strip.classList.remove("stopping");void strip.offsetHeight;strip.classList.add("spinning");
+  const strip=$("reel-"+i);
+  const sequence=Array.from({length:12},randomSymbol);
+  strip.innerHTML=cellsHTML(sequence.concat(sequence));
+  strip.style.transition="none";
+  strip.style.transform="translateY(0)";
+  strip.classList.remove("stopping");
+  void strip.offsetHeight;
+  strip.classList.add("spinning");
   strips.push(strip);
  }
  return strips;
 }
-function stopReel(strip,symbol,index){
- const data=makeStrip(strip,symbol);
+function stopReel(strip,result,index){
+ strip.classList.remove("spinning");
+ strip.style.animation="none";
+ const sequence=Array.from({length:16},randomSymbol);
+ sequence.push(randomSymbol(),result,randomSymbol());
+ strip.innerHTML=cellsHTML(sequence);
+ strip.style.transition="none";
  strip.style.transform="translateY(0)";
  void strip.offsetHeight;
+ const cellHeight=strip.parentElement.clientHeight/3;
  strip.classList.add("stopping");
- strip.style.transition="transform "+(1.35+index*.12)+"s cubic-bezier(.12,.72,.12,1)";
- strip.style.transform="translateY(calc(var(--cell-height) * -14))";
+ strip.style.transition="transform "+(1.25+index*.18)+"s cubic-bezier(.12,.72,.12,1)";
+ strip.style.transform="translate3d(0,"+(-16*cellHeight)+"px,0)";
 }
-$("bet-minus").onclick=()=>{bet=Math.max(10,bet-10);render()};$("bet-plus").onclick=()=>{bet=Math.min(1000,bet+10);render()};
-$("spin").onclick=async()=>{
- if(busy)return;if(!tg?.initData){toast("Открой игру через Telegram");return}if(balance<bet){toast("Недостаточно монет");return}
- busy=true;$("spin").disabled=true;$("result").textContent="БАРАБАНЫ ВРАЩАЮТСЯ…";
+$("bet-minus").addEventListener("click",()=>{if(!busy){bet=Math.max(10,bet-10);render();}});
+$("bet-plus").addEventListener("click",()=>{if(!busy){bet=Math.min(1000,bet+10);render();}});
+$("spin").addEventListener("click",async()=>{
+ if(busy)return;
+ if(!tg?.initData){toast("Открой игру через Telegram");return;}
+ if(balance<bet){toast("Недостаточно монет");return;}
+ busy=true;
+ render();
+ $("result").textContent="БАРАБАНЫ ВРАЩАЮТСЯ…";
  const strips=startReels();
  try{
-  const d=await api("/api/spin",{bet,requestId:crypto.randomUUID()});
-  d.symbols.forEach((s,i)=>setTimeout(()=>stopReel(strips[i],s,i),i*650));
-  await new Promise(resolve=>setTimeout(resolve,3000));
-  balance=d.coins;$("result").textContent=d.payout>0?"ПОБЕДА! +"+fmt(d.payout)+" МОНЕТ":"В СЛЕДУЮЩИЙ РАЗ ПОВЕЗЁТ!";
- }catch(e){
-  strips.forEach(s=>{s.classList.remove("spinning","stopping");s.style.animation="none"});
-  toast(e.message);$("result").textContent="ПОПРОБУЙ ЕЩЁ РАЗ";
- }finally{busy=false;$("spin").disabled=false;render()}
-};
-function shop(){$("shop-modal").classList.remove("hidden")} $("shop-open").onclick=shop;$("nav-shop").onclick=shop;document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$("shop-modal").classList.add("hidden"));$("shop-modal").onclick=e=>{if(e.target===$("shop-modal"))$("shop-modal").classList.add("hidden")};
-document.querySelectorAll("[data-pack]").forEach(b=>b.onclick=async()=>{try{const d=await api("/api/invoice",{product:b.dataset.pack});if(d.invoiceLink)tg.openInvoice(d.invoiceLink,s=>{if(s==="paid")init();else if(s==="failed")toast("Платёж не прошёл")})}catch(e){toast(e.message)}});
-$("nav-bonus").onclick=()=>toast("Бонусы появятся в следующем обновлении");$("nav-profile").onclick=()=>toast("Профиль появится в следующем обновлении");init();
+  const data=await api("/api/spin",{bet,requestId:crypto.randomUUID()});
+  if(!Array.isArray(data.symbols)||data.symbols.length!==3)throw new Error("Некорректный ответ барабанов");
+  for(let i=0;i<3;i++){
+   setTimeout(()=>stopReel(strips[i],data.symbols[i],i),i*650);
+  }
+  await wait(3300);
+  balance=data.coins;
+  $("result").textContent=data.payout>0?"ПОБЕДА! +"+fmt(data.payout)+" МОНЕТ":"В СЛЕДУЮЩИЙ РАЗ ПОВЕЗЁТ!";
+ }catch(error){
+  strips.forEach(setIdleReel);
+  toast(error.message||"Не удалось прокрутить барабаны");
+  $("result").textContent="ПОПРОБУЙ ЕЩЁ РАЗ";
+ }finally{
+  busy=false;
+  render();
+ }
+});
+function openShop(){$("shop-modal").classList.remove("hidden");}
+$("shop-open").addEventListener("click",openShop);
+$("nav-shop").addEventListener("click",openShop);
+document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>$("shop-modal").classList.add("hidden")));
+$("shop-modal").addEventListener("click",event=>{if(event.target===$("shop-modal"))$("shop-modal").classList.add("hidden");});
+document.querySelectorAll("[data-pack]").forEach(button=>button.addEventListener("click",async()=>{
+ try{
+  const data=await api("/api/invoice",{product:button.dataset.pack});
+  if(data.invoiceLink)tg.openInvoice(data.invoiceLink,status=>{if(status==="paid")init();else if(status==="failed")toast("Платёж не прошёл");});
+ }catch(error){toast(error.message);}
+}));
+$("nav-bonus").addEventListener("click",()=>toast("Бонусы появятся в следующем обновлении"));
+$("nav-profile").addEventListener("click",()=>toast("Профиль появится в следующем обновлении"));
+init();
 })();
