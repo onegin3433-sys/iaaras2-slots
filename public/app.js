@@ -137,6 +137,10 @@ async function stopReel(strip,column){
  strip.style.transition="transform "+duration+"ms cubic-bezier(.12,.72,.12,1)";
  strip.style.transform="translate3d(0,"+(-16*cellHeight)+"px,0)";
  await wait(duration+80);
+ strip.style.transition="none";
+ strip.style.transform="translate3d(0,0,0)";
+ strip.innerHTML=cellsHTML(column);
+ strip.classList.remove("stopping");
 }
 function showWinningLines(lines){
  document.querySelectorAll(".payline").forEach(line=>line.classList.remove("won"));
