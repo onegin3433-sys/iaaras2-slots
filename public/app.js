@@ -99,7 +99,7 @@ async function init(){
 function randomSymbol(){return symbols[Math.floor(Math.random()*symbols.length)];}
 function symbolHTML(symbol){
  if(symbol.includes('src="/cherry-transparent.webp"')||symbol==="🍒")return '<img class="reel-symbol-image cherry-symbol-image" src="/cherry-transparent.webp" alt="">';
- if(symbol.includes('src="/grape.webp"'))return '<img class="reel-symbol-image grape-symbol-image" src="/grape.webp" alt="">';
+ if(symbol.includes('src="/grape.webp"')||symbol==="🍇")return '<img class="reel-symbol-image grape-symbol-image" src="/grape.webp" alt="">';
  if(symbol==="🍋"||symbol.includes('src="/lemon.jpg"'))return '<img class="reel-symbol-image lemon-symbol-image" src="/lemon.jpg" alt="">';
  return symbol;
 }
