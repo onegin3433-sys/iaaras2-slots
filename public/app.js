@@ -21,7 +21,8 @@ function applyLanguage(){
  "#top-modal .muted":"topDesc"
  };
  for(const [selector,key] of Object.entries(map)){const el=document.querySelector(selector);if(el){if(selector==="#spin small")el.textContent=tr(key);else el.textContent=tr(key);}}
- document.querySelectorAll(".nav-label").forEach((el,i)=>{const keys=["game","shop","top","bonus","profile"];el.textContent=tr(keys[i]);});
+ const navTranslations=[["nav-game","game"],["nav-shop","shop"],["nav-top","top"],["nav-bonus","bonus"],["nav-profile","profile"]];
+ navTranslations.forEach(([id,key])=>{const button=$(id);const label=button?.querySelector(".nav-label");if(label)label.textContent=tr(key);});
  document.querySelectorAll("[data-pack]").forEach((el,i)=>{const amount=["1 000","5 500","15 000"][i];const stars=["50","200","500"][i];el.innerHTML="<b>✦ "+amount+" "+tr("coins")+"</b><span>⭐ "+stars+" Stars</span>";});
  $("sound-toggle").textContent=soundEnabled?tr("soundOn"):tr("soundOff");
  $("language-select").value=language;
