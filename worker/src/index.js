@@ -1,7 +1,18 @@
 const SYMBOLS=["🍒","🍋","🍇","🍀","🔔","⭐","💎","7️⃣"];
+const PAYLINES=[
+ {id:0,cells:[[0,0],[0,1],[0,2]]},
+ {id:1,cells:[[1,0],[1,1],[1,2]]},
+ {id:2,cells:[[2,0],[2,1],[2,2]]},
+ {id:3,cells:[[0,0],[1,1],[2,2]]},
+ {id:4,cells:[[2,0],[1,1],[0,2]]}
+];
+// Total multiplier weight is 416: with five equal lines sharing one total bet,
+// theoretical RTP remains 416/512 = 81.25%.
+const MULTIPLIERS={"🍒":48,"🍋":48,"🍇":48,"🍀":48,"🔔":48,"⭐":48,"💎":56,"7️⃣":72};
 const PRODUCTS={coins_1000:{stars:50,coins:1000,title:"1 000 игровых монет"},coins_5500:{stars:200,coins:5500,title:"5 500 игровых монет"},coins_15000:{stars:500,coins:15000,title:"15 000 игровых монет"}};
 const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
 const now=()=>Math.floor(Date.now()/1000);
+const randomSymbol=()=>SYMBOLS[crypto.getRandomValues(new Uint32Array(1))[0]%SYMBOLS.length];
 async function hmac(key,data){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(key),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return new Uint8Array(await crypto.subtle.sign("HMAC",k,new TextEncoder().encode(data)))}
 const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");
 async function verifyInitData(raw,token){if(!raw||!token)return null;const p=new URLSearchParams(raw),hash=p.get("hash");if(!hash)return null;p.delete("hash");const date=Number(p.get("auth_date"));if(!date||now()-date>86400||date>now()+60)return null;const check=[...p.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>k+"="+v).join("\n");const secret=await hmac("WebAppData",token);const key=await crypto.subtle.importKey("raw",secret,{name:"HMAC",hash:"SHA-256"},false,["sign"]);const expected=hex(new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(check))));if(expected!==hash)return null;try{return JSON.parse(p.get("user")||"null")}catch{return null}}
@@ -11,14 +22,32 @@ async function tg(env,method,body){const r=await fetch("https://api.telegram.org
 async function webhook(req,env){if(!env.WEBHOOK_SECRET||req.headers.get("X-Telegram-Bot-Api-Secret-Token")!==env.WEBHOOK_SECRET)return new Response("Forbidden",{status:403});const u=await req.json();if(u.pre_checkout_query){await tg(env,"answerPreCheckoutQuery",{pre_checkout_query_id:u.pre_checkout_query.id,ok:true});return json({ok:true})}const p=u.message?.successful_payment;if(p){const [kind,userId,code]=String(p.invoice_payload||"").split(":");const product=PRODUCTS[code];if(kind!=="coins"||!product||String(u.message.from.id)!==userId||p.currency!=="XTR"||p.total_amount!==product.stars)return json({ok:false},400);const charge=p.telegram_payment_charge_id;await env.DB.batch([env.DB.prepare("INSERT OR IGNORE INTO payments(telegram_payment_charge_id,telegram_id,product_code,stars,coins,created_at) VALUES(?,?,?,?,?,?)").bind(charge,userId,code,product.stars,product.coins,now()),env.DB.prepare("UPDATE users SET coins=coins+?,updated_at=? WHERE telegram_id=? AND changes()=1").bind(product.coins,now(),userId)]);}return json({ok:true})}
 async function route(req,env){const url=new URL(req.url),path=url.pathname;if(path==="/telegram/webhook"&&req.method==="POST")return webhook(req,env);if(path==="/api/health")return json({ok:true,app:"IAARAS2 SLOTS"});if(path.startsWith("/api/")){const u=await auth(req,env);if(!u)return json({error:"Unauthorized"},401);await ensureUser(env,u);const id=String(u.id);
 if(path==="/api/me"&&req.method==="GET"){const r=await env.DB.prepare("SELECT coins,vip_until FROM users WHERE telegram_id=?").bind(id).first();return json({coins:r.coins,vipUntil:r.vip_until})}
-if(path==="/api/spin"&&req.method==="POST"){const b=await req.json(),bet=Number(b.bet),rid=String(b.requestId||"");if(!Number.isInteger(bet)||bet<10||bet>1000||bet%10||!/^[\w-]{12,80}$/.test(rid))return json({error:"Некорректная ставка"},400);const symbols=Array.from({length:3},()=>SYMBOLS[crypto.getRandomValues(new Uint32Array(1))[0]%SYMBOLS.length]);let mult=0;if(symbols.every(s=>s===symbols[0]))mult=symbols[0]==="7️⃣"?20:symbols[0]==="💎"?12:8;else if(symbols[0]===symbols[1]||symbols[1]===symbols[2]||symbols[0]===symbols[2])mult=2;const payout=bet*mult;
-const result=await env.DB.batch([
-env.DB.prepare("INSERT OR IGNORE INTO spins(id,telegram_id,bet,symbols,payout,created_at) SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM users WHERE telegram_id=? AND coins>=?)").bind(rid,id,bet,JSON.stringify(symbols),payout,now(),id,bet),
-env.DB.prepare("UPDATE users SET coins=coins-?+?,updated_at=? WHERE telegram_id=? AND changes()=1").bind(bet,payout,now(),id)
-]);
-const saved=await env.DB.prepare("SELECT symbols,payout FROM spins WHERE id=? AND telegram_id=?").bind(rid,id).first();
-if(!saved)return json({error:"Недостаточно монет"},400);
-const after=await env.DB.prepare("SELECT coins FROM users WHERE telegram_id=?").bind(id).first();
-return json({symbols:JSON.parse(saved.symbols),payout:saved.payout,coins:after.coins})}
+if(path==="/api/spin"&&req.method==="POST"){
+ const b=await req.json(),bet=Number(b.bet),rid=String(b.requestId||"");
+ if(!Number.isInteger(bet)||bet<10||bet>1000||bet%10||!/^[\w-]{12,80}$/.test(rid))return json({error:"Некорректная ставка"},400);
+ const grid=Array.from({length:3},()=>Array.from({length:3},randomSymbol));
+ const lineBet=bet/5;
+ const winningLines=[];
+ let payout=0;
+ for(const line of PAYLINES){
+  const [a,b,c]=line.cells.map(([row,col])=>grid[row][col]);
+  if(a===b&&b===c){
+   const linePayout=lineBet*MULTIPLIERS[a];
+   payout+=linePayout;
+   winningLines.push({id:line.id,symbol:a,payout:linePayout});
+  }
+ }
+ const savedPayload=JSON.stringify({grid,winningLines});
+ await env.DB.batch([
+  env.DB.prepare("INSERT OR IGNORE INTO spins(id,telegram_id,bet,symbols,payout,created_at) SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM users WHERE telegram_id=? AND coins>=?)").bind(rid,id,bet,savedPayload,payout,now(),id,bet),
+  env.DB.prepare("UPDATE users SET coins=coins-?+?,updated_at=? WHERE telegram_id=? AND changes()=1").bind(bet,payout,now(),id)
+ ]);
+ const saved=await env.DB.prepare("SELECT symbols,payout,bet FROM spins WHERE id=? AND telegram_id=?").bind(rid,id).first();
+ if(!saved)return json({error:"Недостаточно монет"},400);
+ const after=await env.DB.prepare("SELECT coins FROM users WHERE telegram_id=?").bind(id).first();
+ let previous;try{previous=JSON.parse(saved.symbols)}catch{previous=null}
+ if(Array.isArray(previous))return json({error:"Этот запрос спина уже использован. Повтори попытку."},409);
+ return json({grid:previous.grid,winningLines:previous.winningLines,payout:saved.payout,coins:after.coins});
+}
 if(path==="/api/invoice"&&req.method==="POST"){const b=await req.json(),product=PRODUCTS[b.product];if(!product)return json({error:"Неизвестный набор"},400);const invoiceLink=await tg(env,"createInvoiceLink",{title:product.title,description:"Виртуальные монеты для IAARAS2 SLOTS. Без денежного вывода.",payload:"coins:"+id+":"+b.product,provider_token:"",currency:"XTR",prices:[{label:product.title,amount:product.stars}]});return json({invoiceLink})}return json({error:"Not found"},404)}if(env.ASSETS)return env.ASSETS.fetch(req);return new Response("Not found",{status:404})}
 export default {fetch(req,env){return route(req,env).catch(e=>{console.error(e);return json({error:"Внутренняя ошибка сервера"},500)})}};
