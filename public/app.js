@@ -69,7 +69,7 @@ function startReels(){
  }
  return strips;
 }
-function stopReel(strip,result,index){
+async function stopReel(strip,result){
  strip.classList.remove("spinning");
  strip.style.animation="none";
  const sequence=Array.from({length:16},randomSymbol);
@@ -79,9 +79,11 @@ function stopReel(strip,result,index){
  strip.style.transform="translateY(0)";
  void strip.offsetHeight;
  const cellHeight=strip.parentElement.clientHeight/3;
+ const duration=1150;
  strip.classList.add("stopping");
- strip.style.transition="transform "+(1.25+index*.18)+"s cubic-bezier(.12,.72,.12,1)";
+ strip.style.transition="transform "+duration+"ms cubic-bezier(.12,.72,.12,1)";
  strip.style.transform="translate3d(0,"+(-16*cellHeight)+"px,0)";
+ await wait(duration+80);
 }
 $("bet-minus").addEventListener("click",()=>{if(!busy){bet=Math.max(10,bet-10);render();}});
 $("bet-plus").addEventListener("click",()=>{if(!busy){bet=Math.min(1000,bet+10);render();}});
@@ -96,10 +98,12 @@ $("spin").addEventListener("click",async()=>{
  try{
   const data=await api("/api/spin",{bet,requestId:crypto.randomUUID()});
   if(!Array.isArray(data.symbols)||data.symbols.length!==3)throw new Error("Некорректный ответ барабанов");
-  for(let i=0;i<3;i++){
-   setTimeout(()=>stopReel(strips[i],data.symbols[i],i),i*650);
-  }
-  await wait(3300);
+  // Все три барабана уже вращаются. Останавливаем строго по одному.
+  await stopReel(strips[0],data.symbols[0]);
+  await wait(350);
+  await stopReel(strips[1],data.symbols[1]);
+  await wait(350);
+  await stopReel(strips[2],data.symbols[2]);
   balance=data.coins;
   $("result").textContent=data.payout>0?"ПОБЕДА! +"+fmt(data.payout)+" МОНЕТ":"В СЛЕДУЮЩИЙ РАЗ ПОВЕЗЁТ!";
  }catch(error){
