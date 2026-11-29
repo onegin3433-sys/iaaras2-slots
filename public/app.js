@@ -4,7 +4,7 @@ const tg=window.Telegram?.WebApp;
 tg?.ready();
 tg?.expand();
 const $=id=>document.getElementById(id);
-const symbols=["🍒","🍋","🍇","🍀","🔔","⭐","💎","7️⃣"];
+const symbols=["🍒","🍋","🍇","🍀","🔔","🃏","💎","7️⃣"];
 let balance=0,bet=10,busy=false;
 let soundEnabled=false,audioContext=null,spinSoundTimer=null;
 function audio(){
