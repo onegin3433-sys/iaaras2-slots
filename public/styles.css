@@ -378,3 +378,29 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .reels .reel-cell.winning-cell .symbol-pulse{
  overflow:visible!important;
 }
+
+
+/* FINAL FIX: the photo is already a circular medallion. Keep its geometry
+   identical to the non-winning state; animate only the parent wrapper.
+   This prevents the old winner-image scale rules from cutting its rim. */
+.reels .reel-cell.winning-cell .symbol-pulse{
+ width:100%!important;height:100%!important;
+ display:grid!important;place-items:center!important;
+ transform-origin:center center!important;
+ animation:neon-symbol-breathe .72s ease-in-out infinite alternate!important;
+}
+.reels .reel-cell.winning-cell .cherry-symbol-image{
+ display:block!important;
+ width:86%!important;height:86%!important;
+ min-width:0!important;min-height:0!important;
+ max-width:86%!important;max-height:86%!important;
+ aspect-ratio:1/1!important;
+ object-fit:cover!important;object-position:50% 50%!important;
+ margin:0!important;padding:0!important;
+ border:0!important;border-radius:50%!important;
+ clip-path:circle(50% at 50% 50%)!important;
+ -webkit-clip-path:circle(50% at 50% 50%)!important;
+ transform:none!important;scale:1!important;
+ animation:none!important;
+ filter:drop-shadow(0 0 8px #31f5ff)!important;
+}
