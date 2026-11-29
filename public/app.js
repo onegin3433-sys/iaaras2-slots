@@ -145,7 +145,7 @@ async function stopReel(strip,column){
  if(navigator.vibrate)navigator.vibrate(14);
 }
 function showWinningLines(lines){
- document.querySelectorAll(".payline").forEach(line=>line.classList.remove("won"));
+ document.querySelectorAll(".payline").forEach(line=>line.classList.remove("won","pulse"));
  document.querySelectorAll(".reel-cell.winning-cell").forEach(cell=>cell.classList.remove("winning-cell"));
  const paylines=[
   [[0,0],[0,1],[0,2]],
