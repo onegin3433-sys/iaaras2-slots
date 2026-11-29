@@ -28,7 +28,15 @@ if(path==="/api/top"&&req.method==="GET"){const r=await env.DB.prepare("SELECT f
 if(path==="/api/spin"&&req.method==="POST"){
  const b=await req.json(),bet=Number(b.bet),rid=String(b.requestId||"");
  if(!Number.isInteger(bet)||bet<10||bet>1000||bet%10||!/^[\w-]{12,80}$/.test(rid))return json({error:"Некорректная ставка"},400);
+ let cherryBoostUsed=false;
+ if(b.cherryBoost===true){
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS cherry_boosts (telegram_id TEXT PRIMARY KEY, used_at INTEGER NOT NULL)").run();
+  await env.DB.prepare("INSERT OR IGNORE INTO cherry_boosts(telegram_id,used_at) VALUES(?,?)").bind(id,now()).run();
+  const marker=await env.DB.prepare("SELECT changes() AS inserted").first();
+  cherryBoostUsed=Number(marker?.inserted)===1;
+ }
  const grid=Array.from({length:3},()=>Array.from({length:3},randomSymbol));
+ if(cherryBoostUsed)grid[1]=["🍒","🍒","🍒"];
  const lineBet=bet/5;
  const winningLines=[];
  let payout=0;
