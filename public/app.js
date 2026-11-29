@@ -101,6 +101,7 @@ function symbolHTML(symbol){
  if(symbol.includes('src="/cherry-transparent.webp"')||symbol==="🍒")return '<img class="reel-symbol-image cherry-symbol-image" src="/cherry-transparent.webp" alt="">';
  if(symbol.includes('src="/grape.webp"')||symbol==="🍇")return '<img class="reel-symbol-image grape-symbol-image" src="/grape.webp" alt="">';
  if(symbol==="🍋"||symbol.includes('src="/lemon.jpg"'))return '<img class="reel-symbol-image lemon-symbol-image" src="/lemon.jpg" alt="">';
+ if(symbol==="🃏"||symbol.includes('src="/joker-girl.webp"'))return '<img class="reel-symbol-image joker-symbol-image" src="/joker-girl.webp" alt="JOKER">';
  return symbol;
 }
 function cellsHTML(items){
