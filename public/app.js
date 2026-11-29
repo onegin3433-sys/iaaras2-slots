@@ -161,11 +161,13 @@ $("spin").addEventListener("click",async()=>{
  render();
  showWinningLines([]);
  $("result").textContent=tr("spinning");
+ const spinStartedAt=Date.now();
  const strips=startReels();
  if(soundEnabled){audio();startSpinSound();}
  try{
   const data=await api("/api/spin",{bet,requestId:crypto.randomUUID()});
   if(!Array.isArray(data.grid)||data.grid.length!==3||data.grid.some(row=>!Array.isArray(row)||row.length!==3))throw new Error(tr("badGrid"));
+  await wait(Math.max(0,900-(Date.now()-spinStartedAt)));
   for(let col=0;col<3;col++){
    await stopReel(strips[col],data.grid.map(row=>row[col]));
    if(soundEnabled)stopClickSound();
