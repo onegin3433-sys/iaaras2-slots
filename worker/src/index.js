@@ -8,11 +8,12 @@ const PAYLINES=[
 ];
 // Total multiplier weight is 416: with five equal lines sharing one total bet,
 // theoretical RTP remains 416/512 = 81.25%.
-const MULTIPLIERS={"🍒":48,"🍋":48,"🍇":48,"🍀":48,"🔔":48,"⭐":48,"💎":56,"7️⃣":72};
+const MULTIPLIERS={"🍒":28,"🍋":28,"🍇":28,"🍀":28,"🔔":28,"⭐":28,"💎":100,"7️⃣":400};
 const PRODUCTS={coins_1000:{stars:50,coins:1000,title:"1 000 игровых монет"},coins_5500:{stars:200,coins:5500,title:"5 500 игровых монет"},coins_15000:{stars:500,coins:15000,title:"15 000 игровых монет"}};
 const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
 const now=()=>Math.floor(Date.now()/1000);
-const randomSymbol=()=>SYMBOLS[crypto.getRandomValues(new Uint32Array(1))[0]%SYMBOLS.length];
+const SYMBOL_WEIGHTS=[15,14,14,13,13,12,10,9];
+function randomSymbol(){let n=crypto.getRandomValues(new Uint32Array(1))[0]/0x100000000*100;for(let i=0;i<SYMBOLS.length;i++){n-=SYMBOL_WEIGHTS[i];if(n<0)return SYMBOLS[i]}return SYMBOLS[0]}
 async function hmac(key,data){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(key),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return new Uint8Array(await crypto.subtle.sign("HMAC",k,new TextEncoder().encode(data)))}
 const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");
 async function verifyInitData(raw,token){if(!raw||!token)return null;const p=new URLSearchParams(raw),hash=p.get("hash");if(!hash)return null;p.delete("hash");const date=Number(p.get("auth_date"));if(!date||now()-date>86400||date>now()+60)return null;const check=[...p.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>k+"="+v).join("\n");const secret=await hmac("WebAppData",token);const key=await crypto.subtle.importKey("raw",secret,{name:"HMAC",hash:"SHA-256"},false,["sign"]);const expected=hex(new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(check))));if(expected!==hash)return null;try{return JSON.parse(p.get("user")||"null")}catch{return null}}
