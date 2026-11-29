@@ -110,3 +110,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .reels .reel{z-index:auto}
 .reels .reel-strip{position:relative;z-index:3}
 .reels .reel-cell{position:relative;z-index:4}
+
+
+/* Winning symbols get a clear gold-green frame; paylines never glow. */
+.reels .payline.won{stroke:#f4c96f;stroke-width:2;opacity:.62;filter:none}
+.reels .reel-cell.winning-cell{z-index:6;position:relative;border-radius:13px;background:radial-gradient(circle,#b8ffd9 0%,#66e6a5aa 48%,transparent 76%);box-shadow:inset 0 0 0 3px #39e69b,0 0 13px 4px #39e69b99;filter:drop-shadow(0 0 7px #39e69b);transform:scale(1.08);animation:winning-symbol-pulse .7s ease-in-out infinite alternate}
+@keyframes winning-symbol-pulse{from{box-shadow:inset 0 0 0 2px #39e69b,0 0 7px 2px #39e69b66;transform:scale(1.02)}to{box-shadow:inset 0 0 0 3px #baffd8,0 0 16px 5px #39e69bcc;transform:scale(1.1)}}
