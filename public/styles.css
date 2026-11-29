@@ -468,3 +468,119 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
  from{filter:brightness(1) drop-shadow(0 0 4px #31f5ff)}
  to{filter:brightness(1.24) drop-shadow(0 0 12px #31f5ff) drop-shadow(0 0 6px #bd55ff)}
 }
+
+
+/* CYBERPUNK THEME — visual-only palette override; slot mechanics/animations untouched. */
+:root{
+ color-scheme:dark;
+ --gold:#31f5ff;--gold2:#b8fbff;--muted:#91a8c7;
+ --cyber-bg:#070b18;--cyber-panel:#101a30;--cyber-panel2:#17112b;
+ --cyber-cyan:#31f5ff;--cyber-pink:#ff36c7;--cyber-violet:#a855ff;--cyber-lime:#c6ff4d;
+}
+body{
+ background:radial-gradient(ellipse at 12% 0%,#172d55 0%,transparent 42%),
+ radial-gradient(ellipse at 90% 12%,#351044 0%,transparent 38%),
+ linear-gradient(160deg,#080d1b,#090817 65%,#10091d);
+ color:#eafaff;
+}
+.brand-mark,.brand small,.eyebrow,.hero h1 span,h2 span{color:var(--cyber-cyan);text-shadow:0 0 12px #31f5ff66}
+.profile{color:#b8c9e4}
+.avatar{border-color:var(--cyber-pink);color:var(--cyber-cyan);box-shadow:0 0 12px #ff36c755,inset 0 0 10px #31f5ff22}
+.hero p,.muted{color:#a9b8d2}
+.balance-card{
+ border:1px solid #31f5ff88;
+ background:linear-gradient(115deg,#10233a,#1c1230 72%,#24102d);
+ box-shadow:0 0 0 1px #ff36c722,0 0 22px #31f5ff20,inset 0 0 22px #31f5ff0c;
+}
+.balance-card strong{color:#b8fbff;text-shadow:0 0 14px #31f5ff66}
+.balance-card .coin-label{color:#ff83df}
+.small-gold{
+ background:linear-gradient(110deg,#31f5ff,#a855ff 58%,#ff36c7);
+ color:#07101c;box-shadow:0 0 15px #31f5ff55;font-weight:900;
+}
+.machine{
+ border:1px solid #31f5ff99;
+ background:linear-gradient(145deg,#122744 0%,#17112d 55%,#250e2d 100%);
+ box-shadow:0 0 0 1px #ff36c733,0 12px 38px #0009,0 0 28px #a855ff22,inset 0 0 24px #31f5ff0d;
+}
+.machine-top{color:var(--cyber-cyan)}
+.live-dot{color:var(--cyber-lime);text-shadow:0 0 9px #c6ff4d}
+.reels{
+ border-color:#ff36c7;
+ background:#060b18;
+ box-shadow:inset 0 0 22px #000,0 0 15px #ff36c733,0 0 26px #31f5ff18;
+}
+.reel{background:linear-gradient(180deg,#e9faff,#cbd8ed 48%,#f4eaff);box-shadow:inset 0 2px 5px #fff,inset 0 0 12px #58728f}
+.reel-cell{color:#11182a}
+.result{color:#b8fbff;text-shadow:0 0 10px #31f5ff55}
+.bet-adjust{
+ border:1px solid #31f5ff99;background:linear-gradient(145deg,#122744,#241331);
+ color:var(--cyber-cyan);box-shadow:0 0 12px #31f5ff22;
+}
+.bet-value small{color:#9eb4d1}
+.spin-button{
+ background:linear-gradient(105deg,#31f5ff 0%,#a855ff 54%,#ff36c7 100%);
+ color:#080d1b;box-shadow:0 4px 0 #562b91,0 0 20px #a855ff55,0 8px 18px #0008;
+}
+.spin-button:disabled{opacity:.55}
+.machine-note{color:#9aacc8}
+.sound-toggle{
+ border-color:#ff36c799;background:linear-gradient(130deg,#17213a,#28102f);
+ color:#b8fbff;box-shadow:0 0 12px #ff36c722;
+}
+.sound-toggle.muted{color:#8b98ae;border-color:#4d5870}
+.bottom-nav{
+ background:linear-gradient(90deg,#080e1deb,#12091bed);
+ border-top:1px solid #31f5ff55;
+ box-shadow:0 -6px 24px #0008,0 0 18px #a855ff18;
+}
+.nav-item{
+ color:#92a7c5;border-color:#34496a;
+ background:linear-gradient(180deg,#14223a,#101126);
+}
+.nav-item.active{
+ color:#b8fbff;border-color:#31f5ff;
+ background:linear-gradient(180deg,#15334a,#241333);
+ box-shadow:inset 0 0 0 1px #31f5ff33,0 0 14px #31f5ff33,0 0 12px #ff36c722;
+}
+.modal{background:#030712dd;backdrop-filter:blur(8px)}
+.modal-card{
+ border-color:#31f5ff99;
+ background:linear-gradient(145deg,#122744,#17112d 58%,#250e2d);
+ box-shadow:0 0 0 1px #ff36c733,0 18px 70px #000d,0 0 30px #31f5ff22;
+}
+.close{color:#b8fbff}
+.pack{
+ border-color:#a855ff99;
+ background:linear-gradient(100deg,#14233d,#24122f);
+ color:#eafaff;
+}
+.pack span{color:#b8fbff}
+.legal{color:#9aacc8}
+.toast{
+ background:linear-gradient(110deg,#14233d,#25102e);
+ border-color:#31f5ff99;color:#eafaff;
+ box-shadow:0 0 18px #31f5ff33;
+}
+.language-select{
+ border-color:#31f5ff99;background:#111a30;color:#b8fbff;
+}
+.top-row{
+ border-color:#a855ff88;
+ background:linear-gradient(100deg,#14233d,#24122f);
+}
+.top-rank,.top-row>strong{color:#b8fbff}
+.top-loading,.top-empty{color:#a9b8d2}
+.payline-legend{color:#b8fbff}
+.legend-dot{background:#ff36c7;box-shadow:0 0 9px #ff36c7}
+.reels .payline{stroke:#31f5ff}
+.reels .payline.won{stroke:var(--cyber-lime)!important;filter:drop-shadow(0 0 6px #c6ff4d)!important}
+.reels .reel-cell.winning-cell{
+ background:radial-gradient(circle,#c6ff4d33 0%,#31f5ff22 52%,transparent 78%)!important;
+ box-shadow:inset 0 0 0 2px #c6ff4d,0 0 12px 3px #c6ff4d77!important;
+ filter:drop-shadow(0 0 7px #31f5ff)!important;
+}
+@media(prefers-reduced-motion:no-preference){
+ .small-gold,.spin-button,.nav-item{transition:filter .18s,box-shadow .18s,transform .18s}
+ .small-gold:active,.spin-button:active{filter:brightness(1.14);transform:translateY(1px)}
+}
