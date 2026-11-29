@@ -170,5 +170,20 @@ document.querySelectorAll("[data-pack]").forEach(button=>button.addEventListener
 }));
 $("nav-bonus").addEventListener("click",()=>toast("Бонусы появятся в следующем обновлении"));
 $("nav-profile").addEventListener("click",()=>toast("Профиль появится в следующем обновлении"));
+const soundButton=$("sound-toggle");
+soundButton.textContent="🔇 ЗВУК ВЫКЛ";
+soundButton.classList.add("muted");
+soundButton.addEventListener("click",()=>{
+ soundEnabled=!soundEnabled;
+ if(soundEnabled){
+  const ctx=audio();
+  if(ctx){tone(660,.16,"sine",.07);soundButton.textContent="🔊 ЗВУК ВКЛ";soundButton.classList.remove("muted");}
+  else{soundEnabled=false;soundButton.textContent="🔇 ЗВУК ВЫКЛ";soundButton.classList.add("muted");}
+ }else{
+  stopSpinSound();
+  soundButton.textContent="🔇 ЗВУК ВЫКЛ";
+  soundButton.classList.add("muted");
+ }
+});
 init();
 })();
