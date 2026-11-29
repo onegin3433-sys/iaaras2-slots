@@ -102,7 +102,7 @@ function symbolHTML(symbol){
  return symbol;
 }
 function cellsHTML(items){
- return items.map(symbol=>'<span class="reel-cell">'+symbolHTML(symbol)+'</span>').join("");
+ return items.map(symbol=>'<span class="reel-cell"><span class="symbol-pulse">'+symbolHTML(symbol)+'</span></span>').join("");
 }
 function setIdleReel(strip){
  if(strip._spinTimer){clearInterval(strip._spinTimer);strip._spinTimer=null;}
