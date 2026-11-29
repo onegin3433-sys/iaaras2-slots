@@ -103,3 +103,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .reels .paylines{display:block;position:absolute;inset:0;z-index:5;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden;pointer-events:none}
 .reels .payline{fill:none;stroke:#f4c96f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.62;vector-effect:non-scaling-stroke}
 .reels .payline.won{stroke:#28f5a0;stroke-width:4;opacity:1;filter:drop-shadow(0 0 4px #24ff9b)}
+
+
+/* Paylines sit behind the symbol artwork, but above the reel background. */
+.reels .paylines{z-index:2}
+.reels .reel{z-index:auto}
+.reels .reel-strip{position:relative;z-index:3}
+.reels .reel-cell{position:relative;z-index:4}
