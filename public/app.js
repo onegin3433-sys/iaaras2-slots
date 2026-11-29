@@ -98,7 +98,28 @@ async function init(){
 }
 function randomSymbol(){return symbols[Math.floor(Math.random()*symbols.length)];}
 function cellsHTML(items){
-  return items.map(symbol=>{const visual=symbol==="🍒"?'<img class="reel-symbol-image" src="/cherry.jpg" alt="">' : symbol;return '<span class="reel-cell">'+visual+'</span>';}).join("");
+ return items.map(symbol=>{const visual=symbol==="🍒"?'<img class="reel-symbol-image" src="/cherry.jpg" alt="">':symbol;return '<span class="reel-cell">'+visual+'</span>';}).join("");
+}
+function setIdleReel(strip){
+ strip.classList.remove("spinning","stopping");
+ strip.style.animation="none";
+ strip.style.transition="none";
+ strip.style.transform="translateY(0)";
+ strip.innerHTML=cellsHTML([randomSymbol(),randomSymbol(),randomSymbol()]);
+}
+function startReels(){
+ const strips=[];
+ for(let i=0;i<3;i++){
+  const strip=$("reel-"+i);
+  const sequence=Array.from({length:12},randomSymbol);
+  strip.innerHTML=cellsHTML(sequence.concat(sequence));
+  strip.style.animation="";
+  strip.style.transition="none";
+  strip.style.transform="translateY(0)";
+  strip.classList.remove("stopping","spinning");
+  void strip.offsetHeight;
+  strip.classList.add("spinning");
+  strips.push(strip);
  }
  return strips;
 }
