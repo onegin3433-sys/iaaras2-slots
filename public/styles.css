@@ -584,3 +584,11 @@ body{
  .small-gold,.spin-button,.nav-item{transition:filter .18s,box-shadow .18s,transform .18s}
  .small-gold:active,.spin-button:active{filter:brightness(1.14);transform:translateY(1px)}
 }
+
+
+/* Darker cyberpunk slot screen background; keep controls and reel visuals intact. */
+.machine{
+ background:linear-gradient(145deg,#080d19 0%,#0b1020 58%,#150a1d 100%)!important;
+ border-color:#31f5ff88!important;
+ box-shadow:0 0 0 1px #ff36c722,0 12px 38px #000b,0 0 24px #a855ff18,inset 0 0 28px #020611aa!important;
+}
