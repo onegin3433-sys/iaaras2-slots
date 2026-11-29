@@ -113,24 +113,24 @@ function startReels(){
  const strips=[];
  for(let i=0;i<3;i++){
   const strip=$("reel-"+i);
-  if(strip._spinTimer)clearInterval(strip._spinTimer);
-  strip.innerHTML=cellsHTML([randomSymbol(),randomSymbol(),randomSymbol()]);
+  const loop=Array.from({length:6},randomSymbol);
+  strip.innerHTML=cellsHTML([...loop,...loop]);
   strip.classList.remove("stopping");
   strip.classList.add("spinning");
-  strip._spinTimer=setInterval(()=>{
-   strip.querySelectorAll(".reel-cell").forEach(cell=>{cell.innerHTML=symbolHTML(randomSymbol());});
-  },105);
   strips.push(strip);
  }
  return strips;
 }
 async function stopReel(strip,column){
- if(strip._spinTimer){clearInterval(strip._spinTimer);strip._spinTimer=null;}
  strip.classList.remove("spinning");
  strip.classList.add("stopping");
+ strip.style.animation="none";
+ strip.style.transform="translate3d(0,0,0)";
  strip.innerHTML=cellsHTML(column);
- await wait(420);
+ await wait(360);
  strip.classList.remove("stopping");
+ strip.style.animation="";
+ strip.style.transform="";
 }
 function showWinningLines(lines){
  document.querySelectorAll(".payline").forEach(line=>line.classList.remove("won"));
