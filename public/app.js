@@ -14,14 +14,14 @@ function applyLanguage(){
  "hero p":"welcome","#balance-label":"balance","#shop-open":"topup",
  ".payline-legend span:first-child":"lines",".payline-legend span:last-child":"three",
  "#result":"result",".bet-value small":"bet","#spin small":"spin",
- ".machine-note":"note",".nav-item.active":"game","#nav-shop":"shop","#nav-top":"top",
- "#nav-bonus":"bonus","#nav-profile":"profile",".coin-label":"virtual",
+ ".machine-note":"note","#nav-game .nav-label":"game","#nav-shop .nav-label":"shop","#nav-top .nav-label":"top",
+ "#nav-bonus .nav-label":"bonus","#nav-profile .nav-label":"profile",".coin-label":"virtual",
  "#shop-modal .eyebrow":"offer","#shop-modal h2":"shopTitle","#shop-modal .muted":"shopDesc",
  "#shop-modal .legal":"legal","#top-modal .eyebrow":"leader","#top-modal h2":"topTitle",
  "#top-modal .muted":"topDesc"
  };
- for(const [selector,key] of Object.entries(map)){const el=document.querySelector(selector);if(el){if(selector==="#spin small")el.textContent=tr(key);else if(selector.startsWith(".nav-item"))el.lastChild.textContent=tr(key);else el.textContent=tr(key);}}
- document.querySelectorAll(".nav-item").forEach((el,i)=>{const keys=["game","shop","top","bonus","profile"];el.lastChild.textContent=tr(keys[i]);});
+ for(const [selector,key] of Object.entries(map)){const el=document.querySelector(selector);if(el){if(selector==="#spin small")el.textContent=tr(key);else el.textContent=tr(key);}}
+ document.querySelectorAll(".nav-label").forEach((el,i)=>{const keys=["game","shop","top","bonus","profile"];el.textContent=tr(keys[i]);});
  document.querySelectorAll("[data-pack]").forEach((el,i)=>{const amount=["1 000","5 500","15 000"][i];const stars=["50","200","500"][i];el.innerHTML="<b>✦ "+amount+" "+tr("coins")+"</b><span>⭐ "+stars+" Stars</span>";});
  $("sound-toggle").textContent=soundEnabled?tr("soundOn"):tr("soundOff");
  $("language-select").value=language;
@@ -160,17 +160,17 @@ $("bet-minus").addEventListener("click",()=>{if(!busy){bet=Math.max(10,bet-10);r
 $("bet-plus").addEventListener("click",()=>{if(!busy){bet=Math.min(1000,bet+10);render();}});
 $("spin").addEventListener("click",async()=>{
  if(busy)return;
- if(!tg?.initData){toast("Открой игру через Telegram");return;}
+ if(!tg?.initData){toast(tr("openTelegram"));return;}
  if(balance<bet){toast(tr("insufficient"));return;}
  busy=true;
  render();
  showWinningLines([]);
- $("result").textContent="БАРАБАНЫ ВРАЩАЮТСЯ…";
+ $("result").textContent=tr("spinning");
  const strips=startReels();
  if(soundEnabled){audio();startSpinSound();}
  try{
   const data=await api("/api/spin",{bet,requestId:crypto.randomUUID()});
-  if(!Array.isArray(data.grid)||data.grid.length!==3||data.grid.some(row=>!Array.isArray(row)||row.length!==3))throw new Error("Некорректный ответ барабанов");
+  if(!Array.isArray(data.grid)||data.grid.length!==3||data.grid.some(row=>!Array.isArray(row)||row.length!==3))throw new Error(tr("badGrid"));
   for(let col=0;col<3;col++){
    await stopReel(strips[col],data.grid.map(row=>row[col]));
    if(soundEnabled)stopClickSound();
@@ -184,13 +184,13 @@ $("spin").addEventListener("click",async()=>{
    const labels=data.winningLines.map(line=>[tr("upper"),tr("middle"),tr("lower"),tr("diagDown"),tr("diagUp")][line.id]).join(", ");
    $("result").textContent=tr("win")+" +"+fmt(data.payout)+" · "+labels;
   }else{
-   $("result").textContent="В СЛЕДУЮЩИЙ РАЗ ПОВЕЗЁТ!";
+   $("result").textContent=tr("next");
   }
  }catch(error){
   strips.forEach(setIdleReel);
   showWinningLines([]);
-  toast(error.message||"Не удалось прокрутить барабаны");
-  $("result").textContent="ПОПРОБУЙ ЕЩЁ РАЗ";
+  toast(error.message||tr("request"));
+  $("result").textContent=tr("try");
  }finally{
   busy=false;
   render();
@@ -200,12 +200,12 @@ function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&a
 async function openTop(){
  $("top-modal").classList.remove("hidden");
  const list=$("top-list");
- list.innerHTML='<div class="top-loading">ЗАГРУЗКА РЕЙТИНГА…</div>';
+ list.innerHTML='<div class="top-loading">'+tr("loading")+'</div>';
  try{
   const data=await api("/api/top");
-  if(!data.players?.length){list.innerHTML='<div class="top-empty">ПОКА НЕТ ИГРОКОВ В РЕЙТИНГЕ</div>';return;}
+  if(!data.players?.length){list.innerHTML='<div class="top-empty">'+tr("empty")+'</div>';return;}
   list.innerHTML=data.players.map(p=>'<div class="top-row"><span class="top-rank">'+(p.rank<=3?["🥇","🥈","🥉"][p.rank-1]:p.rank)+'</span><span class="top-player"><b>'+escapeHTML(p.name)+'</b>'+(p.username?'<small>@'+escapeHTML(p.username)+'</small>':'')+'</span><strong>'+fmt(p.coins)+' ✦</strong></div>').join("");
- }catch(error){list.innerHTML='<div class="top-empty">'+escapeHTML(error.message||"Не удалось загрузить рейтинг")+'</div>';}
+ }catch(error){list.innerHTML='<div class="top-empty">'+escapeHTML(error.message||tr("topError"))+'</div>';}
 }
 $("nav-top").addEventListener("click",openTop);
 $("top-modal").addEventListener("click",event=>{if(event.target===$("top-modal"))$("top-modal").classList.add("hidden");});
@@ -231,7 +231,7 @@ soundButton.addEventListener("click",()=>{
  if(soundEnabled){
   const ctx=audio();
   if(ctx){tone(660,.16,"sine",.07);soundButton.textContent=tr("soundOn");soundButton.classList.remove("muted");}
-  else{soundEnabled=false;soundButton.textContent="🔇 ЗВУК ВЫКЛ";soundButton.classList.add("muted");}
+  else{soundEnabled=false;soundButton.textContent=tr("soundOff");soundButton.classList.add("muted");}
  }else{
   stopSpinSound();
   soundButton.textContent="🔇 ЗВУК ВЫКЛ";
