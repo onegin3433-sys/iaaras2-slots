@@ -157,6 +157,7 @@ function showWinningLines(lines){
  for(const line of lines||[]){
   const cells=paylines[line.id];
   if(!cells)continue;
+  document.querySelector('.payline[data-line="'+line.id+'"]')?.classList.add("won","pulse");
   for(const [row,col] of cells){
    const strip=$("reel-"+col);
    strip?.children[row]?.classList.add("winning-cell");
