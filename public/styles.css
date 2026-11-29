@@ -252,3 +252,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
  from{stroke-width:2.5;opacity:.68;filter:drop-shadow(0 0 2px #25ff9b)}
  to{stroke-width:7;opacity:1;filter:drop-shadow(0 0 9px #25ff9b)}
 }
+
+/* Original slot-machine motion: vibrating/blurred reel while spinning, eased strip stop. */
+.reels .reel.spinning{animation:original-reel-spin .12s ease-in-out infinite alternate!important;filter:blur(.65px);will-change:filter,transform}
+@keyframes original-reel-spin{from{filter:blur(0);transform:translateY(-1px)}to{filter:blur(1.7px);transform:translateY(2px)}}
+.reels .reel.stopping{animation:none!important;filter:none!important;transform:none!important}
+.reels .reel-strip{will-change:transform}
