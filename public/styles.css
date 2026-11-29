@@ -335,16 +335,15 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .reels .reel-cell .grape-symbol-image{clip-path:circle(49% at 50% 50%)!important;border-radius:50%!important;object-fit:cover!important;}
 
 
-/* Winner portraits: keep the complete circular skin inside its reel cell.
-   Animate the neon frame only; do not scale the portrait beyond the cell bounds. */
-.reels .reel-cell.winning-cell{overflow:hidden!important}
+/* Keep the original winner pulse for every skin. The grape portrait itself
+   stays at its normal size so its circular edge is never cut off. */
 .reels .reel-cell.winning-cell .symbol-pulse{
- width:100%!important;height:100%!important;
- transform:none!important;animation:none!important;
+ width:100%!important;height:100%!important;display:grid!important;place-items:center!important;
+ animation:neon-symbol-breathe .72s ease-in-out infinite alternate!important;
 }
-.reels .reel-cell.winning-cell .reel-symbol-image{
- width:78%!important;height:78%!important;
- max-width:78%!important;max-height:78%!important;
+.reels .reel-cell.winning-cell .grape-symbol-image{
+ width:86%!important;height:86%!important;
+ max-width:100%!important;max-height:100%!important;
  object-fit:contain!important;object-position:center!important;
- scale:1!important;transform:none!important;animation:none!important;
+ animation:none!important;scale:1!important;transform:none!important;
 }
