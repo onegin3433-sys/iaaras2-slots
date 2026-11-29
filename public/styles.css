@@ -154,3 +154,13 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .reels .reel-cell .reel-symbol-image{box-sizing:border-box;display:block;width:84%;height:auto;max-width:100%;max-height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;margin:auto;border-radius:9px;transform:none;box-shadow:0 2px 7px #38223d44}
 .reels .reel-strip.spinning .reel-cell{animation:fixed-cell-spin .18s linear infinite}
 .reels .reel-strip.stopping .reel-cell{animation:fixed-cell-stop .42s cubic-bezier(.2,.75,.25,1) both}
+
+
+/* Restore continuous vertical reel roll with a seamless duplicated symbol loop. */
+.reels .reel{height:calc(var(--cell-height)*3);overflow:hidden}
+.reels .reel-strip{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:0!important;height:auto!important;min-height:0!important;transform:translate3d(0,0,0);animation:none}
+.reels .reel-strip.spinning{animation:reel-spin .34s linear infinite!important}
+.reels .reel-strip.stopping{animation:none!important;transform:translate3d(0,0,0)!important}
+.reels .reel-cell{box-sizing:border-box;flex:0 0 var(--cell-height)!important;height:var(--cell-height)!important;min-height:var(--cell-height)!important;width:100%;padding:5px 8px;display:grid;place-items:center;overflow:hidden}
+.reels .reel-cell .reel-symbol-image{display:block;width:86%;height:86%;max-width:100%;max-height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;margin:auto;border-radius:9px;transform:none}
+@keyframes reel-spin{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
