@@ -130,7 +130,7 @@ async function stopReel(strip,column){
  strip.classList.add("stopping");
  if(strip._spinAnimation){strip._spinAnimation.cancel();strip._spinAnimation=null;}
  const sequence=Array.from({length:16},randomSymbol);
- sequence.push(randomSymbol(),...column,randomSymbol());
+ sequence.push(...column,randomSymbol());
  strip.innerHTML=cellsHTML(sequence);
  strip.style.transition="none";
  strip.style.transform="translate3d(0,0,0)";
