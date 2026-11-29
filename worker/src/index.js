@@ -6,9 +6,9 @@ const PAYLINES=[
  {id:3,cells:[[0,0],[1,1],[2,2]]},
  {id:4,cells:[[2,0],[1,1],[0,2]]}
 ];
-// Total multiplier weight is 416: with five equal lines sharing one total bet,
-// theoretical RTP remains 416/512 = 81.25%.
-const MULTIPLIERS={"🍒":28,"🍋":28,"🍇":28,"🍀":28,"🔔":28,"💎":100,"7️⃣":400};
+// Multipliers are calibrated for the current symbol weights and Joker substitution.
+// Theoretical RTP is approximately 91.49% (each line receives one fifth of the total bet).
+const MULTIPLIERS={"🍒":4,"🍋":4,"🍇":4,"🍀":5,"🔔":5,"💎":18,"7️⃣":45};
 const WILD_SYMBOL="🃏";
 const PRODUCTS={coins_1000:{stars:50,coins:1000,title:"1 000 игровых монет"},coins_5500:{stars:200,coins:5500,title:"5 500 игровых монет"},coins_15000:{stars:500,coins:15000,title:"15 000 игровых монет"}};
 const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
