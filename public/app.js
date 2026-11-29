@@ -131,7 +131,7 @@ async function stopReel(strip,column){
  strip.style.transition="none";
  strip.style.transform="translateY(0)";
  void strip.offsetHeight;
- const cellHeight=strip.parentElement.clientHeight/3;
+ const cellHeight=strip.querySelector(".reel-cell").getBoundingClientRect().height;
  const duration=1150;
  strip.classList.add("stopping");
  strip.style.transition="transform "+duration+"ms cubic-bezier(.12,.72,.12,1)";
