@@ -404,3 +404,27 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
  animation:none!important;
  filter:drop-shadow(0 0 8px #31f5ff)!important;
 }
+
+
+/* Cherry portrait winner: preserve the circular crop and pulse the light,
+   not the wrapper's dimensions. The old scale(1.12) animation was clipped
+   by the reel viewport and made this portrait look cut off. */
+.reels .reel-cell.winning-cell .symbol-pulse:has(.cherry-symbol-image){
+ width:100%!important;height:100%!important;
+ display:grid!important;place-items:center!important;
+ transform:none!important;scale:1!important;
+ animation:cherry-winner-light-pulse .72s ease-in-out infinite alternate!important;
+ overflow:visible!important;
+}
+.reels .reel-cell.winning-cell .cherry-symbol-image{
+ width:86%!important;height:86%!important;
+ aspect-ratio:1/1!important;object-fit:cover!important;
+ border-radius:50%!important;
+ clip-path:circle(50% at 50% 50%)!important;
+ -webkit-clip-path:circle(50% at 50% 50%)!important;
+ transform:none!important;scale:1!important;animation:none!important;
+}
+@keyframes cherry-winner-light-pulse{
+ from{filter:brightness(1) drop-shadow(0 0 4px #31f5ff)}
+ to{filter:brightness(1.28) drop-shadow(0 0 13px #31f5ff) drop-shadow(0 0 7px #bd55ff)}
+}
