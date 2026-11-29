@@ -97,49 +97,39 @@ async function init(){
  }
 }
 function randomSymbol(){return symbols[Math.floor(Math.random()*symbols.length)];}
+function symbolHTML(symbol){
+ if(symbol==='<img class="reel-symbol-image" src="/cherry.jpg" alt="">'||symbol==="🍒")return '<img class="reel-symbol-image" src="/cherry.jpg" alt="">';
+ return symbol;
+}
 function cellsHTML(items){
- return items.map(symbol=>{const visual=symbol==="🍒"?'<img class="reel-symbol-image" src="/cherry.jpg" alt="">':symbol;return '<span class="reel-cell">'+visual+'</span>';}).join("");
+ return items.map(symbol=>'<span class="reel-cell">'+symbolHTML(symbol)+'</span>').join("");
 }
 function setIdleReel(strip){
+ if(strip._spinTimer){clearInterval(strip._spinTimer);strip._spinTimer=null;}
  strip.classList.remove("spinning","stopping");
- strip.style.animation="none";
- strip.style.transition="none";
- strip.style.transform="translateY(0)";
  strip.innerHTML=cellsHTML([randomSymbol(),randomSymbol(),randomSymbol()]);
 }
 function startReels(){
  const strips=[];
  for(let i=0;i<3;i++){
   const strip=$("reel-"+i);
-  const sequence=Array.from({length:12},randomSymbol);
-  strip.innerHTML=cellsHTML(sequence.concat(sequence));
-  strip.style.animation="";
-  strip.style.transition="none";
-  strip.style.transform="translateY(0)";
-  strip.classList.remove("stopping","spinning");
-  void strip.offsetHeight;
+  if(strip._spinTimer)clearInterval(strip._spinTimer);
+  strip.innerHTML=cellsHTML([randomSymbol(),randomSymbol(),randomSymbol()]);
+  strip.classList.remove("stopping");
   strip.classList.add("spinning");
+  strip._spinTimer=setInterval(()=>{
+   strip.querySelectorAll(".reel-cell").forEach(cell=>{cell.innerHTML=symbolHTML(randomSymbol());});
+  },105);
   strips.push(strip);
  }
  return strips;
 }
 async function stopReel(strip,column){
+ if(strip._spinTimer){clearInterval(strip._spinTimer);strip._spinTimer=null;}
  strip.classList.remove("spinning");
- strip.style.animation="";
- const sequence=Array.from({length:16},randomSymbol);
- strip.innerHTML=cellsHTML(sequence.concat(column));
- strip.style.transition="none";
- strip.style.transform="translateY(0)";
- void strip.offsetHeight;
- const cellHeight=strip.querySelector(".reel-cell").getBoundingClientRect().height;
- const duration=1150;
  strip.classList.add("stopping");
- strip.style.transition="transform "+duration+"ms cubic-bezier(.12,.72,.12,1)";
- strip.style.transform="translate3d(0,"+(-16*cellHeight)+"px,0)";
- await wait(duration+80);
- strip.style.transition="none";
- strip.style.transform="translate3d(0,0,0)";
  strip.innerHTML=cellsHTML(column);
+ await wait(420);
  strip.classList.remove("stopping");
 }
 function showWinningLines(lines){
@@ -157,7 +147,7 @@ function showWinningLines(lines){
   if(!cells)continue;
   for(const [row,col] of cells){
    const strip=$("reel-"+col);
-   strip?.children[16+row]?.classList.add("winning-cell");
+   strip?.children[row]?.classList.add("winning-cell");
   }
  }
 }
