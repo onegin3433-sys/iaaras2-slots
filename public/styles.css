@@ -175,3 +175,38 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .reels .reel-cell .reel-symbol-image{box-sizing:border-box!important;display:block!important;width:86%!important;height:86%!important;max-width:100%!important;max-height:100%!important;aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important;margin:0 auto!important;transform:none!important}
 .reels .reel-cell.winning-cell{transform:none!important;overflow:hidden!important}
 @keyframes reel-roll{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
+
+
+/* Final reel motion + winner emphasis. Keep the reel windows' corrected dimensions. */
+.reels .reel-strip.spinning{
+ display:flex!important;
+ flex-direction:column!important;
+ flex-wrap:nowrap!important;
+ grid-template-rows:none!important;
+ height:max-content!important;
+ transform:translate3d(0,0,0)!important;
+ animation:reel-roll .16s linear infinite!important;
+}
+.reels .reel-strip.spinning .reel-cell{
+ animation:none!important;
+ filter:none!important;
+ opacity:1!important;
+}
+@keyframes reel-roll{
+ from{transform:translate3d(0,0,0)}
+ to{transform:translate3d(0,-50%,0)}
+}
+.reels .reel-cell.winning-cell{
+ z-index:6!important;
+ transform:scale(1.07)!important;
+ transform-origin:center!important;
+ overflow:visible!important;
+ background:radial-gradient(circle,#b8ffd9 0%,#66e6a5aa 48%,transparent 76%)!important;
+ box-shadow:inset 0 0 0 3px #39e69b,0 0 13px 4px #39e69b99!important;
+ filter:drop-shadow(0 0 7px #39e69b)!important;
+ animation:winning-symbol-pulse .7s ease-in-out infinite alternate!important;
+}
+@keyframes winning-symbol-pulse{
+ from{box-shadow:inset 0 0 0 2px #39e69b,0 0 7px 2px #39e69b66;transform:scale(1.04)}
+ to{box-shadow:inset 0 0 0 3px #baffd8,0 0 16px 5px #39e69bcc;transform:scale(1.10)}
+}
