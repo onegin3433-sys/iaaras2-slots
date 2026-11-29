@@ -1,4 +1,4 @@
-const SYMBOLS=["🍒","🍋","🍇","🍀","🔔","⭐","💎","7️⃣"];
+const SYMBOLS=["🍒","🍋","🍇","🍀","🔔","🃏","💎","7️⃣"];
 const PAYLINES=[
  {id:0,cells:[[0,0],[0,1],[0,2]]},
  {id:1,cells:[[1,0],[1,1],[1,2]]},
@@ -8,7 +8,8 @@ const PAYLINES=[
 ];
 // Total multiplier weight is 416: with five equal lines sharing one total bet,
 // theoretical RTP remains 416/512 = 81.25%.
-const MULTIPLIERS={"🍒":28,"🍋":28,"🍇":28,"🍀":28,"🔔":28,"⭐":28,"💎":100,"7️⃣":400};
+const MULTIPLIERS={"🍒":28,"🍋":28,"🍇":28,"🍀":28,"🔔":28,"💎":100,"7️⃣":400};
+const WILD_SYMBOL="🃏";
 const PRODUCTS={coins_1000:{stars:50,coins:1000,title:"1 000 игровых монет"},coins_5500:{stars:200,coins:5500,title:"5 500 игровых монет"},coins_15000:{stars:500,coins:15000,title:"15 000 игровых монет"}};
 const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
 const now=()=>Math.floor(Date.now()/1000);
@@ -31,11 +32,13 @@ if(path==="/api/spin"&&req.method==="POST"){
  const winningLines=[];
  let payout=0;
  for(const line of PAYLINES){
-  const [a,b,c]=line.cells.map(([row,col])=>grid[row][col]);
-  if(a===b&&b===c){
-   const linePayout=lineBet*MULTIPLIERS[a];
+  const values=line.cells.map(([row,col])=>grid[row][col]);
+  const regular=values.filter(symbol=>symbol!==WILD_SYMBOL);
+  const target=regular.length?regular[0]:"7️⃣";
+  if(regular.every(symbol=>symbol===target)){
+   const linePayout=lineBet*MULTIPLIERS[target];
    payout+=linePayout;
-   winningLines.push({id:line.id,symbol:a,payout:linePayout});
+   winningLines.push({id:line.id,symbol:target,wildCount:3-regular.length,payout:linePayout});
   }
  }
  const savedPayload=JSON.stringify({grid,winningLines});
