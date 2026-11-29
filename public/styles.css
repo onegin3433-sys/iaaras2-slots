@@ -272,3 +272,23 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
  from{transform:scale(1.02)!important}
  to{transform:scale(1.14)!important}
 }
+
+
+/* Fix winner pulse: target the three symbols actually visible after the reel stop.
+   Use the independent CSS scale property so legacy transform rules cannot suppress it. */
+.reels .reel-cell.winning-cell{
+ scale:1!important;
+ animation:winner-cell-scale .62s ease-in-out infinite alternate!important;
+}
+.reels .reel-cell.winning-cell .reel-symbol-image{
+ scale:1!important;
+ animation:winner-image-scale .62s ease-in-out infinite alternate!important;
+}
+@keyframes winner-cell-scale{
+ from{scale:1}
+ to{scale:1.08}
+}
+@keyframes winner-image-scale{
+ from{scale:1}
+ to{scale:1.16}
+}
