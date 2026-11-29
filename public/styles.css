@@ -609,3 +609,6 @@ body{
  color:#eafaff!important;
  text-shadow:0 0 8px #31f5ff55!important;
 }
+
+/* Preserve the complete neon circle on the joker portrait asset. */
+.reel-symbol-image.joker-symbol-image{clip-path:none!important;-webkit-clip-path:none!important;border-radius:0!important;object-fit:contain!important;}
