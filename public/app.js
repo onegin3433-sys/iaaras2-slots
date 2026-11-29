@@ -70,12 +70,11 @@ function startReels(){
  }
  return strips;
 }
-async function stopReel(strip,result){
+async function stopReel(strip,column){
  strip.classList.remove("spinning");
  strip.style.animation="";
  const sequence=Array.from({length:16},randomSymbol);
- sequence.push(randomSymbol(),result,randomSymbol());
- strip.innerHTML=cellsHTML(sequence);
+ strip.innerHTML=cellsHTML(sequence.concat(column));
  strip.style.transition="none";
  strip.style.transform="translateY(0)";
  void strip.offsetHeight;
@@ -86,6 +85,13 @@ async function stopReel(strip,result){
  strip.style.transform="translate3d(0,"+(-16*cellHeight)+"px,0)";
  await wait(duration+80);
 }
+function showWinningLines(lines){
+ document.querySelectorAll(".payline").forEach(line=>line.classList.remove("won"));
+ for(const line of lines||[]){
+  const el=document.querySelector('.payline[data-line="'+line.id+'"]');
+  el?.classList.add("won");
+ }
+}
 $("bet-minus").addEventListener("click",()=>{if(!busy){bet=Math.max(10,bet-10);render();}});
 $("bet-plus").addEventListener("click",()=>{if(!busy){bet=Math.min(1000,bet+10);render();}});
 $("spin").addEventListener("click",async()=>{
@@ -94,21 +100,27 @@ $("spin").addEventListener("click",async()=>{
  if(balance<bet){toast("Недостаточно монет");return;}
  busy=true;
  render();
+ showWinningLines([]);
  $("result").textContent="БАРАБАНЫ ВРАЩАЮТСЯ…";
  const strips=startReels();
  try{
   const data=await api("/api/spin",{bet,requestId:crypto.randomUUID()});
-  if(!Array.isArray(data.symbols)||data.symbols.length!==3)throw new Error("Некорректный ответ барабанов");
-  // Все три барабана уже вращаются. Останавливаем строго по одному.
-  await stopReel(strips[0],data.symbols[0]);
-  await wait(350);
-  await stopReel(strips[1],data.symbols[1]);
-  await wait(350);
-  await stopReel(strips[2],data.symbols[2]);
+  if(!Array.isArray(data.grid)||data.grid.length!==3||data.grid.some(row=>!Array.isArray(row)||row.length!==3))throw new Error("Некорректный ответ барабанов");
+  for(let col=0;col<3;col++){
+   await stopReel(strips[col],data.grid.map(row=>row[col]));
+   if(col<2)await wait(350);
+  }
+  showWinningLines(data.winningLines);
   balance=data.coins;
-  $("result").textContent=data.payout>0?"ПОБЕДА! +"+fmt(data.payout)+" МОНЕТ":"В СЛЕДУЮЩИЙ РАЗ ПОВЕЗЁТ!";
+  if(data.winningLines?.length){
+   const labels=data.winningLines.map(line=>["ВЕРХНЯЯ","СРЕДНЯЯ","НИЖНЯЯ","ДИАГОНАЛЬ ↘","ДИАГОНАЛЬ ↗"][line.id]).join(", ");
+   $("result").textContent="ПОБЕДА! +"+fmt(data.payout)+" · "+labels;
+  }else{
+   $("result").textContent="В СЛЕДУЮЩИЙ РАЗ ПОВЕЗЁТ!";
+  }
  }catch(error){
   strips.forEach(setIdleReel);
+  showWinningLines([]);
   toast(error.message||"Не удалось прокрутить барабаны");
   $("result").textContent="ПОПРОБУЙ ЕЩЁ РАЗ";
  }finally{
