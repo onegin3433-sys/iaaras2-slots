@@ -6,7 +6,7 @@ tg?.expand();
 const $=id=>document.getElementById(id);
 const symbols=["🍒","🍋","🍇","🍀","🔔","⭐","💎","7️⃣"];
 let balance=0,bet=10,busy=false;
-let soundEnabled=true,audioContext=null,spinSoundTimer=null;
+let soundEnabled=false,audioContext=null,spinSoundTimer=null;
 function audio(){
  const Ctx=window.AudioContext||window.webkitAudioContext;
  if(!Ctx)return null;
