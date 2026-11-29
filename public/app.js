@@ -162,7 +162,7 @@ function showWinningLines(lines){
   document.querySelector('.payline[data-line="'+line.id+'"]')?.classList.add("won","pulse");
   for(const [row,col] of cells){
    const strip=$("reel-"+col);
-   strip?.children[row]?.classList.add("winning-cell");
+   strip?.children[16+row]?.classList.add("winning-cell");
   }
  }
 }
