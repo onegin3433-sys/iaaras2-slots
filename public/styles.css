@@ -210,3 +210,27 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
  from{box-shadow:inset 0 0 0 2px #39e69b,0 0 7px 2px #39e69b66;transform:scale(1.04)}
  to{box-shadow:inset 0 0 0 3px #baffd8,0 0 16px 5px #39e69bcc;transform:scale(1.10)}
 }
+
+
+/* Winner treatment: enlarge the actual symbol/photo, not only its background cell. */
+.reels .reel-cell.winning-cell{
+ z-index:8!important;
+ background:radial-gradient(circle,#b8ffd9 0%,#66e6a5aa 52%,transparent 78%)!important;
+ box-shadow:inset 0 0 0 3px #39e69b,0 0 15px 5px #39e69b99!important;
+ animation:winner-cell-glow .65s ease-in-out infinite alternate!important;
+}
+.reels .reel-cell.winning-cell .reel-symbol-image{
+ width:96%!important;
+ height:96%!important;
+ max-width:96%!important;
+ max-height:96%!important;
+ transform:scale(1.12)!important;
+ filter:drop-shadow(0 0 8px #39e69b)!important;
+}
+.reels .reel-cell.winning-cell:not(:has(.reel-symbol-image)){
+ font-size:clamp(42px,12vw,60px)!important;
+}
+@keyframes winner-cell-glow{
+ from{box-shadow:inset 0 0 0 2px #39e69b,0 0 8px 2px #39e69b66}
+ to{box-shadow:inset 0 0 0 3px #baffd8,0 0 17px 6px #39e69bcc}
+}
