@@ -359,3 +359,22 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
  border-radius:50%!important;
  animation:none!important;scale:1!important;transform:none!important;
 }
+
+
+/* Correct crop for the photographic cherry skin on winning cells.
+   Do not disable its pulse: animate the existing symbol-pulse wrapper.
+   Keep the bitmap square and apply the circular mask to the bitmap itself. */
+.reels .reel-cell.winning-cell .cherry-symbol-image{
+ display:block!important;
+ width:86%!important;height:auto!important;
+ aspect-ratio:1/1!important;
+ max-width:86%!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;
+ border-radius:50%!important;
+ clip-path:circle(50% at 50% 50%)!important;
+ -webkit-clip-path:circle(50% at 50% 50%)!important;
+ animation:inherit!important;
+}
+.reels .reel-cell.winning-cell .symbol-pulse{
+ overflow:visible!important;
+}
