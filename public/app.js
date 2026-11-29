@@ -113,14 +113,14 @@ function startReels(){
  const strips=[];
  for(let i=0;i<3;i++){
   const strip=$("reel-"+i);
-  const loop=Array.from({length:6},randomSymbol);
+  const loop=Array.from({length:12},randomSymbol);
   strip.innerHTML=cellsHTML([...loop,...loop]);
+  if(strip._spinAnimation){strip._spinAnimation.cancel();strip._spinAnimation=null;}
   strip.classList.remove("stopping");
-  strip.style.transform="";
+  strip.style.transition="none";
+  strip.style.transform="translate3d(0,0,0)";
+  void strip.offsetHeight;
   strip.classList.add("spinning");
-  const distance=strip.scrollHeight/2;
-  if(strip._spinAnimation)strip._spinAnimation.cancel();
-  strip._spinAnimation=strip.animate([{transform:"translate3d(0,0,0)"},{transform:`translate3d(0,-${distance}px,0)`}],{duration:260,iterations:Infinity,easing:"linear"});
   strips.push(strip);
  }
  return strips;
@@ -129,11 +129,20 @@ async function stopReel(strip,column){
  strip.classList.remove("spinning");
  strip.classList.add("stopping");
  if(strip._spinAnimation){strip._spinAnimation.cancel();strip._spinAnimation=null;}
+ const sequence=Array.from({length:16},randomSymbol);
+ sequence.push(randomSymbol(),...column,randomSymbol());
+ strip.innerHTML=cellsHTML(sequence);
+ strip.style.transition="none";
  strip.style.transform="translate3d(0,0,0)";
- strip.innerHTML=cellsHTML(column);
- await wait(360);
+ void strip.offsetHeight;
+ const cellHeight=strip.parentElement.clientHeight/3;
+ const duration=1150;
+ strip.style.transition="transform "+duration+"ms cubic-bezier(.12,.72,.12,1)";
+ strip.style.transform="translate3d(0,"+(-16*cellHeight)+"px,0)";
+ await wait(duration+80);
  strip.classList.remove("stopping");
- strip.style.transform="";
+ strip.style.transition="";
+ if(navigator.vibrate)navigator.vibrate(14);
 }
 function showWinningLines(lines){
  document.querySelectorAll(".payline").forEach(line=>line.classList.remove("won"));
@@ -181,6 +190,7 @@ $("spin").addEventListener("click",async()=>{
   balance=data.coins;
   if(data.winningLines?.length){
    if(soundEnabled)winSound();
+   if(navigator.vibrate)navigator.vibrate([90,45,150]);
    const labels=data.winningLines.map(line=>[tr("upper"),tr("middle"),tr("lower"),tr("diagDown"),tr("diagUp")][line.id]).join(", ");
    $("result").textContent=tr("win")+" +"+fmt(data.payout)+" · "+labels;
   }else{
