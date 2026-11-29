@@ -133,3 +133,14 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 @media(max-width:360px){.bottom-nav{gap:5px;padding-left:8px;padding-right:8px}.nav-item{padding:7px 2px 6px}.nav-item .nav-label{font-size:7px;letter-spacing:0}}
 
 .reel-cell .reel-symbol-image{display:block;width:86%;height:86%;max-width:100%;max-height:100%;object-fit:contain;border-radius:9px;box-shadow:0 2px 7px #38223d55;transform:none}
+
+
+/* Fixed three-window reel redesign: no scrolling strip and no clipped fourth symbol. */
+.reel{height:calc(var(--cell-height)*3);display:block;overflow:hidden;padding:0}
+.reel-strip{height:100%;width:100%;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));align-items:stretch;transform:none!important;animation:none!important;will-change:auto}
+.reel-cell{height:auto;min-height:0;min-width:0;flex:initial;display:grid;place-items:center;overflow:hidden;line-height:1}
+.reel-strip.spinning .reel-cell{animation:fixed-cell-spin .18s linear infinite}
+.reel-strip.stopping .reel-cell{animation:fixed-cell-stop .42s cubic-bezier(.2,.75,.25,1) both}
+@keyframes fixed-cell-spin{0%{filter:blur(0);transform:translateY(-3px);opacity:.72}50%{filter:blur(1.2px);transform:translateY(3px);opacity:.9}100%{filter:blur(0);transform:translateY(-3px);opacity:.72}}
+@keyframes fixed-cell-stop{0%{opacity:.25;transform:translateY(-10px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.reel-cell .reel-symbol-image{width:84%;height:84%;object-fit:contain;display:block;border-radius:10px;box-shadow:0 3px 9px #38223d44;transform:none}
