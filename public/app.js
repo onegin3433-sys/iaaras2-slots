@@ -173,6 +173,20 @@ $("spin").addEventListener("click",async()=>{
   render();
  }
 });
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+async function openTop(){
+ $("top-modal").classList.remove("hidden");
+ const list=$("top-list");
+ list.innerHTML='<div class="top-loading">ЗАГРУЗКА РЕЙТИНГА…</div>';
+ try{
+  const data=await api("/api/top");
+  if(!data.players?.length){list.innerHTML='<div class="top-empty">ПОКА НЕТ ИГРОКОВ В РЕЙТИНГЕ</div>';return;}
+  list.innerHTML=data.players.map(p=>'<div class="top-row"><span class="top-rank">'+(p.rank<=3?["🥇","🥈","🥉"][p.rank-1]:p.rank)+'</span><span class="top-player"><b>'+escapeHTML(p.name)+'</b>'+(p.username?'<small>@'+escapeHTML(p.username)+'</small>':'')+'</span><strong>'+fmt(p.coins)+' ✦</strong></div>').join("");
+ }catch(error){list.innerHTML='<div class="top-empty">'+escapeHTML(error.message||"Не удалось загрузить рейтинг")+'</div>';}
+}
+$("nav-top").addEventListener("click",openTop);
+$("top-modal").addEventListener("click",event=>{if(event.target===$("top-modal"))$("top-modal").classList.add("hidden");});
+document.querySelectorAll("[data-close-top]").forEach(button=>button.addEventListener("click",()=>$("top-modal").classList.add("hidden")));
 function openShop(){$("shop-modal").classList.remove("hidden");}
 $("shop-open").addEventListener("click",openShop);
 $("nav-shop").addEventListener("click",openShop);
