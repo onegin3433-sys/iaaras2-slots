@@ -324,3 +324,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
  animation:neon-line-pulse .72s ease-in-out infinite alternate!important;
 }
 @keyframes neon-line-pulse{from{opacity:.62;stroke-width:3}to{opacity:1;stroke-width:6}}
+
+/* Lemon portrait: show only the neon circular badge, hide square corners. */
+.reel-cell .lemon-symbol-image{clip-path:circle(49% at 50% 50%);border-radius:50%;object-fit:cover;}
