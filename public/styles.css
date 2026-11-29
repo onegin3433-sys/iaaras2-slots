@@ -33,9 +33,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .reel-strip.spinning{animation:reel-spin .24s linear infinite}
 .reel-strip.stopping{animation:none}
 @keyframes reel-spin{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-.paylines{position:absolute;z-index:3;inset:11px;width:calc(100% - 22px);height:calc(100% - 22px);pointer-events:none;overflow:visible}
-.payline{fill:none;stroke:#d9a64b;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.36;vector-effect:non-scaling-stroke}
-.payline.won{stroke:#35d995;stroke-width:3.4;opacity:1;filter:drop-shadow(0 0 3px #35d995)}
 .result{text-align:center;min-height:30px;color:var(--gold2);font-size:9px;line-height:1.5;letter-spacing:1px;font-weight:800;padding:0 3px}
 .bet-row{display:flex;align-items:center;justify-content:center;gap:25px;margin:14px 0}
 .bet-adjust{width:38px;height:38px;border-radius:50%;border:1px solid #a47b4b;background:#2b1b39;color:var(--gold);font-size:21px}
@@ -64,34 +61,27 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:360px){.machine{padding:14px 10px}.reels{gap:6px;padding:8px}.reel{--cell-height:58px}}
 
-/* Payline visibility and sound controls */
-.payline{stroke:#ffcf70;stroke-width:2.5;opacity:.88;filter:drop-shadow(0 0 2px #f5b84c);stroke-dasharray:2.5 1.8}
-.payline.won{stroke:#36ffad;stroke-width:4.5;opacity:1;stroke-dasharray:none;filter:drop-shadow(0 0 5px #24ff9b) drop-shadow(0 0 11px #24ff9b)}
-.payline.pulse{animation:line-win-pulse .65s ease-in-out infinite alternate}
 @keyframes line-win-pulse{from{stroke-width:3;opacity:.75}to{stroke-width:6;opacity:1}}
-.reel-cell.winning-cell{position:relative;z-index:4;filter:drop-shadow(0 0 7px #18d98b);background:radial-gradient(ellipse,#9affd4aa 0%,transparent 68%);animation:cell-win .55s ease-in-out infinite alternate}
 @keyframes cell-win{from{transform:scale(1)}to{transform:scale(1.12)}}
-.payline-legend{display:flex;justify-content:space-between;align-items:center;margin:13px 3px -8px;color:#f8d99a;font-size:8px;font-weight:900;letter-spacing:1px}
-.payline-legend>span:first-child{display:flex;align-items:center;gap:6px}
 .legend-dot{width:8px;height:8px;border-radius:50%;background:#ffcf70;box-shadow:0 0 7px #ffcf70}
 .machine-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .machine-controls .machine-note{text-align:left;flex:1}
 .sound-toggle{flex:none;border:1px solid #8f6b43;border-radius:9px;padding:9px 10px;background:#241631;color:#ffe2a0;font-size:8px;font-weight:900;letter-spacing:.7px}
 .sound-toggle.muted{color:#aaa0b5;border-color:#665a70}
 
-/* Lines are drawn behind the reel symbols, not across their faces */
 .reels{isolation:isolate}
-.paylines{z-index:3}
 .reel-cell{position:relative;z-index:4}
 .reel:before,.reel:after{z-index:1}
-.payline{stroke:#ffcf70;stroke-width:2.8;opacity:.9;stroke-dasharray:3 2;filter:drop-shadow(0 0 2px #f5b84c)}
-.payline.won{stroke:#28f5a0;stroke-width:5;opacity:1;stroke-dasharray:none;filter:drop-shadow(0 0 5px #24ff9b) drop-shadow(0 0 10px #24ff9b)}
-.payline.pulse{animation:line-win-pulse .65s ease-in-out infinite alternate}
-.reel-cell.winning-cell{filter:drop-shadow(0 0 8px #12c982);background:radial-gradient(ellipse,#9affd4aa 0%,transparent 70%);animation:cell-win .55s ease-in-out infinite alternate}
 
-/* Payline guide is a separate panel BELOW the reels, never over symbols */
 .reels{isolation:auto;overflow:hidden}
-.paylines{display:block;position:relative;inset:auto;width:100%;height:76px;margin:-3px 0 8px;overflow:visible;pointer-events:none;background:linear-gradient(90deg,#120b1d,#24152e 50%,#120b1d);border:1px solid #684a36;border-radius:10px}
-.payline{fill:none;stroke:#f2c46b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:.95;stroke-dasharray:none;filter:drop-shadow(0 0 2px #f5b84c);vector-effect:non-scaling-stroke}
-.payline.won{stroke:#28f5a0;stroke-width:5.5;opacity:1;filter:drop-shadow(0 0 5px #24ff9b) drop-shadow(0 0 10px #24ff9b)}
+
+
+/* Definitive five-payline guide: a compact block BELOW the reels. */
+.reels{position:relative;isolation:auto;overflow:hidden}
+.paylines{display:block;position:relative;inset:auto;z-index:1;width:100%;height:52px;margin:8px 0 10px;padding:0;overflow:hidden;pointer-events:none;background:linear-gradient(90deg,#120b1d,#24152e 50%,#120b1d);border:1px solid #684a36;border-radius:9px}
+.payline{fill:none;stroke:#f2c46b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9;vector-effect:non-scaling-stroke}
+.payline.won{stroke:#28f5a0;stroke-width:4;opacity:1;filter:drop-shadow(0 0 4px #24ff9b)}
 .payline.pulse{animation:line-win-pulse .65s ease-in-out infinite alternate}
+@keyframes line-win-pulse{from{stroke-width:3;opacity:.75}to{stroke-width:5;opacity:1}}
+.reel-cell.winning-cell{filter:drop-shadow(0 0 8px #12c982);background:radial-gradient(ellipse,#9affd4aa 0%,transparent 70%);animation:cell-win .55s ease-in-out infinite alternate}
+@keyframes cell-win{from{transform:scale(1)}to{transform:scale(1.12)}}
