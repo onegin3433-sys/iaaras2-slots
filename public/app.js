@@ -182,7 +182,9 @@ $("spin").addEventListener("click",async()=>{
  const strips=startReels();
  if(soundEnabled){audio();startSpinSound();}
  try{
-  const data=await api("/api/spin",{bet,requestId:crypto.randomUUID()});
+  const cherryBoostPending=localStorage.getItem("iaaras2_cherry_boost_used")!=="1";
+  const data=await api("/api/spin",{bet,requestId:crypto.randomUUID(),cherryBoost:cherryBoostPending});
+  if(cherryBoostPending)localStorage.setItem("iaaras2_cherry_boost_used","1");
   if(!Array.isArray(data.grid)||data.grid.length!==3||data.grid.some(row=>!Array.isArray(row)||row.length!==3))throw new Error(tr("badGrid"));
   await wait(Math.max(0,900-(Date.now()-spinStartedAt)));
   for(let col=0;col<3;col++){
