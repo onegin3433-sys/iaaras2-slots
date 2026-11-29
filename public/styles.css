@@ -88,3 +88,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .payline.won{stroke:#28f5a0;stroke-width:5;opacity:1;stroke-dasharray:none;filter:drop-shadow(0 0 5px #24ff9b) drop-shadow(0 0 10px #24ff9b)}
 .payline.pulse{animation:line-win-pulse .65s ease-in-out infinite alternate}
 .reel-cell.winning-cell{filter:drop-shadow(0 0 8px #12c982);background:radial-gradient(ellipse,#9affd4aa 0%,transparent 70%);animation:cell-win .55s ease-in-out infinite alternate}
+
+/* Payline guide is a separate panel BELOW the reels, never over symbols */
+.reels{isolation:auto;overflow:hidden}
+.paylines{display:block;position:relative;inset:auto;width:100%;height:76px;margin:-3px 0 8px;overflow:visible;pointer-events:none;background:linear-gradient(90deg,#120b1d,#24152e 50%,#120b1d);border:1px solid #684a36;border-radius:10px}
+.payline{fill:none;stroke:#f2c46b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:.95;stroke-dasharray:none;filter:drop-shadow(0 0 2px #f5b84c);vector-effect:non-scaling-stroke}
+.payline.won{stroke:#28f5a0;stroke-width:5.5;opacity:1;filter:drop-shadow(0 0 5px #24ff9b) drop-shadow(0 0 10px #24ff9b)}
+.payline.pulse{animation:line-win-pulse .65s ease-in-out infinite alternate}
