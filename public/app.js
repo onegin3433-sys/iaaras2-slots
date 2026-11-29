@@ -6,6 +6,35 @@ tg?.expand();
 const $=id=>document.getElementById(id);
 const symbols=["🍒","🍋","🍇","🍀","🔔","⭐","💎","7️⃣"];
 let balance=0,bet=10,busy=false;
+let soundEnabled=true,audioContext=null,spinSoundTimer=null;
+function audio(){
+ const Ctx=window.AudioContext||window.webkitAudioContext;
+ if(!Ctx)return null;
+ if(!audioContext)audioContext=new Ctx();
+ if(audioContext.state==="suspended")audioContext.resume();
+ return audioContext;
+}
+function tone(freq,duration=.09,type="sine",volume=.045,delay=0){
+ if(!soundEnabled)return;
+ const ctx=audio();if(!ctx)return;
+ const osc=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+delay;
+ osc.type=type;osc.frequency.setValueAtTime(freq,start);
+ gain.gain.setValueAtTime(.0001,start);
+ gain.gain.exponentialRampToValueAtTime(volume,start+.012);
+ gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+ osc.connect(gain);gain.connect(ctx.destination);
+ osc.start(start);osc.stop(start+duration+.02);
+}
+function startSpinSound(){
+ stopSpinSound();
+ let n=0;
+ spinSoundTimer=setInterval(()=>{tone(210+(n++%5)*24,.045,"square",.012);},115);
+}
+function stopSpinSound(){if(spinSoundTimer){clearInterval(spinSoundTimer);spinSoundTimer=null;}}
+function stopClickSound(){tone(520,.11,"triangle",.045);tone(780,.13,"sine",.035,.07);}
+function winSound(){[523,659,784,1047].forEach((f,i)=>tone(f,.24,"triangle",.065,i*.12));}
+function loseSound(){[330,247].forEach((f,i)=>tone(f,.2,"sine",.035,i*.13));}
+
 const fmt=n=>new Intl.NumberFormat("ru-RU").format(n);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function toast(message){
