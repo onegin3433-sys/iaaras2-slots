@@ -347,3 +347,15 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
  object-fit:contain!important;object-position:center!important;
  animation:none!important;scale:1!important;transform:none!important;
 }
+
+
+/* Winning portrait skin: keep the existing neon pulse on the wrapper,
+   but force this portrait to remain a true circle while it breathes. */
+.reels .reel-cell.winning-cell .cherry-symbol-image{
+ width:86%!important;height:86%!important;
+ aspect-ratio:1/1!important;
+ object-fit:cover!important;object-position:center!important;
+ clip-path:circle(50% at 50% 50%)!important;
+ border-radius:50%!important;
+ animation:none!important;scale:1!important;transform:none!important;
+}
