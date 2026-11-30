@@ -725,3 +725,10 @@ body{
 #game-loader .loader-art img{width:100%!important;height:100%!important;object-fit:contain!important}
 #game-loader .loader-caption{width:min(58vw,245px)!important}
 @media(max-width:480px){#game-loader .loader-art{width:min(62vw,225px)!important}#game-loader .loader-caption{width:min(62vw,225px)!important}}
+
+
+/* New slot-screen backdrop: deep midnight casino velvet with restrained neon halos. */
+body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transparent 48%),radial-gradient(ellipse at 8% 12%,rgba(20,111,150,.18) 0%,transparent 34%),radial-gradient(ellipse at 94% 70%,rgba(184,28,117,.14) 0%,transparent 36%),linear-gradient(155deg,#050914 0%,#0b1021 48%,#100817 100%)!important;background-attachment:fixed!important}
+.app{position:relative;isolation:isolate}
+.app:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 54%,rgba(27,65,108,.13),transparent 55%)}
+.machine{background:radial-gradient(ellipse at 50% 0%,rgba(57,41,104,.56),transparent 55%),linear-gradient(155deg,#101a31 0%,#111126 48%,#1b0d26 100%)!important;border-color:#4a8fa7!important;box-shadow:0 0 0 1px #a43b9b22,0 18px 44px #000b,0 0 30px #3b9eb522,inset 0 1px #ffffff16!important}
