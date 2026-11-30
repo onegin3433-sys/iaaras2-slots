@@ -87,6 +87,8 @@ function rewardToast(amount){
 function render(){
  $("balance").textContent=fmt(spins);
  $("points").textContent=fmt(points);
+ const spinCountLabel=$("spin").querySelector("small");
+ if(spinCountLabel)spinCountLabel.textContent="ОСТАЛОСЬ: "+fmt(spins)+" СПИНОВ";
  $("spin").disabled=busy||spins<1;
 }
 async function api(path,body){
