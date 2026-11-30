@@ -748,5 +748,16 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 @keyframes spin-reward-pop{0%{opacity:0;transform:translate(-50%,35px) scale(.72)}70%{opacity:1;transform:translate(-50%,-5px) scale(1.04)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
 
 /* Telegram profile avatar */
-.avatar{overflow:hidden;flex:0 0 31px;padding:0}
-.avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile{display:flex;align-items:center}
+.avatar{
+ display:block;position:relative;flex:0 0 32px;
+ width:32px;height:32px;box-sizing:border-box;
+ overflow:hidden;border-radius:50%;clip-path:circle(50%);
+ padding:0;line-height:0;
+}
+.avatar img{
+ position:absolute;inset:0;display:block;
+ width:100%;height:100%;max-width:none;max-height:none;
+ object-fit:cover;object-position:center;
+ border:0;border-radius:50%;clip-path:circle(50%);
+}
