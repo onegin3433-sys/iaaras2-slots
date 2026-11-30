@@ -24,6 +24,27 @@ async function tg(env,method,body){const r=await fetch("https://api.telegram.org
 async function webhook(req,env){if(!env.WEBHOOK_SECRET||req.headers.get("X-Telegram-Bot-Api-Secret-Token")!==env.WEBHOOK_SECRET)return new Response("Forbidden",{status:403});const u=await req.json();if(u.pre_checkout_query){const q=u.pre_checkout_query,[kind,userId,code]=String(q.invoice_payload||"").split(":");const product=PRODUCTS[code],valid=kind==="store"&&product&&String(q.from.id)===userId&&q.currency==="XTR"&&q.total_amount===product.stars;await tg(env,"answerPreCheckoutQuery",{pre_checkout_query_id:q.id,ok:!!valid,...(valid?{}:{error_message:"Платёж не прошёл проверку. Попробуй ещё раз."})});return json({ok:true})}const p=u.message?.successful_payment;if(p){const [kind,userId,code]=String(p.invoice_payload||"").split(":");const product=PRODUCTS[code];if(kind!=="store"||!product||String(u.message.from.id)!==userId||p.currency!=="XTR"||p.total_amount!==product.stars)return json({ok:false},400);const charge=p.telegram_payment_charge_id;const insert=await env.DB.prepare("INSERT OR IGNORE INTO payments(telegram_payment_charge_id,telegram_id,product_code,stars,coins,created_at) VALUES(?,?,?,?,0,?)").bind(charge,userId,code,product.stars,now()).run();if(insert.meta?.changes){if(product.vip)await env.DB.prepare("UPDATE users SET vip_active=1,updated_at=? WHERE telegram_id=?").bind(now(),userId).run();else await env.DB.prepare("UPDATE users SET spins=spins+?,updated_at=? WHERE telegram_id=?").bind(product.spins,now(),userId).run();}}return json({ok:true})}
 async function route(req,env){const url=new URL(req.url),path=url.pathname;if(path==="/telegram/webhook"&&req.method==="POST")return webhook(req,env);if(path==="/api/health")return json({ok:true,app:"IAARAS2 SLOTS"});if(path.startsWith("/api/")){const u=await auth(req,env);if(!u)return json({error:"Unauthorized"},401);const rewardSpins=await ensureUser(env,u);const id=String(u.id);
 if(path==="/api/me"&&req.method==="GET"){const r=await env.DB.prepare("SELECT spins,points,vip_active FROM users WHERE telegram_id=?").bind(id).first();return json({spins:r.spins,points:r.points,vip:!!r.vip_active,rewardSpins})}
+if(path==="/api/referral/register"&&req.method==="POST"){
+ const b=await req.json().catch(()=>({})),referrerId=String(b.referrerId||"");
+ if(!/^\\d{1,24}$/.test(referrerId)||referrerId===id)return json({rewarded:false,reason:"invalid_referrer"},400);
+ const referrer=await env.DB.prepare("SELECT telegram_id FROM users WHERE telegram_id=?").bind(referrerId).first();
+ if(!referrer)return json({rewarded:false,reason:"referrer_not_found"},404);
+ const t=now();
+ const results=await env.DB.batch([
+  env.DB.prepare("INSERT OR IGNORE INTO referrals(referred_id,referrer_id,created_at,bonus_milestones_paid) SELECT ?,?,?,0 WHERE ?<>?").bind(id,referrerId,t,id,referrerId),
+  env.DB.prepare("UPDATE users SET spins=spins+30,updated_at=? WHERE telegram_id=? AND changes()=1").bind(t,referrerId),
+  env.DB.prepare("UPDATE users SET spins=spins+30,updated_at=? WHERE telegram_id=? AND changes()=1").bind(t,id)
+ ]);
+ const rewarded=!!results[0]?.meta?.changes;
+ const after=await env.DB.prepare("SELECT spins FROM users WHERE telegram_id=?").bind(id).first();
+ return json({rewarded,spins:after.spins});
+}
+if(path==="/api/referrals"&&req.method==="GET"){
+ const totals=await env.DB.prepare("SELECT COUNT(*) AS total,SUM(CASE WHEN (SELECT COUNT(*) FROM spins s WHERE s.telegram_id=r.referred_id)>0 THEN 1 ELSE 0 END) AS active,COALESCE(SUM((SELECT COALESCE(SUM(s.payout),0) FROM spins s WHERE s.telegram_id=r.referred_id)),0) AS points,COALESCE(SUM(30+5*r.bonus_milestones_paid),0) AS rewards FROM referrals r WHERE r.referrer_id=?").bind(id).first();
+ const rows=await env.DB.prepare("SELECT u.first_name,u.username,COALESCE((SELECT SUM(s.payout) FROM spins s WHERE s.telegram_id=r.referred_id),0) AS points,r.bonus_milestones_paid AS milestones FROM referrals r JOIN users u ON u.telegram_id=r.referred_id WHERE r.referrer_id=? ORDER BY r.created_at DESC LIMIT 100").bind(id).all();
+ return json({totalReferrals:totals.total||0,activeReferrals:totals.active||0,totalReferralPoints:totals.points||0,referralSpins:totals.rewards||0,referralLink:"https://t.me/Iaaras20bot?startapp=ref_"+id,referrals:(rows.results||[]).map(p=>({name:p.first_name||p.username||"Игрок",points:p.points||0,milestones:p.milestones||0}))});
+}
+
 if(path==="/api/shop/invoice"&&req.method==="POST"){const b=await req.json(),product=PRODUCTS[String(b.product||"")];if(!product)return json({error:"Неизвестный товар"},400);const payload="store:"+id+":"+String(b.product);const link=await tg(env,"createInvoiceLink",{title:product.title,description:product.vip?"VIP навсегда: двойной множитель на все выигрыши.":"Пакет дополнительных спинов для IAARAS2 SLOTS.",payload,provider_token:"",currency:"XTR",prices:[{label:product.title,amount:product.stars}]});return json({invoiceLink:link})}
 if(path==="/api/stats"&&req.method==="GET"){const u=await env.DB.prepare("SELECT spins,points,created_at FROM users WHERE telegram_id=?").bind(id).first();const s=await env.DB.prepare("SELECT COUNT(*) AS total_spins,SUM(CASE WHEN payout>0 THEN 1 ELSE 0 END) AS wins,COALESCE(SUM(payout),0) AS total_won,COALESCE(MAX(payout),0) AS biggest_win FROM spins WHERE telegram_id=?").bind(id).first();return json({spins:u.spins,points:u.points,joinedAt:u.created_at,totalSpins:s.total_spins||0,wins:s.wins||0,totalWon:s.total_won||0,biggestWin:s.biggest_win||0})}
 if(path==="/api/top"&&req.method==="GET"){const r=await env.DB.prepare("SELECT first_name,photo_url,points FROM users ORDER BY points DESC,created_at ASC LIMIT 50").all();return json({players:(r.results||[]).map((p,i)=>({rank:i+1,name:p.first_name||"Игрок",photoUrl:p.photo_url||"",points:p.points}))})}
@@ -44,6 +65,18 @@ if(path==="/api/spin"&&req.method==="POST"){
  ]);
  const saved=await env.DB.prepare("SELECT symbols,payout FROM spins WHERE id=? AND telegram_id=?").bind(rid,id).first();if(!saved)return json({error:"Недостаточно спинов"},400);
  let result;try{result=JSON.parse(saved.symbols)}catch{result=null}if(!result||Array.isArray(result))return json({error:"Этот запрос спина уже использован. Повтори попытку."},409);
+ const referral=await env.DB.prepare("SELECT referrer_id,bonus_milestones_paid FROM referrals WHERE referred_id=?").bind(id).first();
+ if(referral){
+  const earned=await env.DB.prepare("SELECT COALESCE(SUM(payout),0) AS points FROM spins WHERE telegram_id=?").bind(id).first();
+  const milestones=Math.floor((earned.points||0)/500);
+  if(milestones>referral.bonus_milestones_paid){
+   const extra=(milestones-referral.bonus_milestones_paid)*5,t=now();
+   await env.DB.batch([
+    env.DB.prepare("UPDATE referrals SET bonus_milestones_paid=? WHERE referred_id=? AND bonus_milestones_paid=?").bind(milestones,id,referral.bonus_milestones_paid),
+    env.DB.prepare("UPDATE users SET spins=spins+?,updated_at=? WHERE telegram_id=? AND changes()=1").bind(extra,t,referral.referrer_id)
+   ]);
+  }
+ }
  const after=await env.DB.prepare("SELECT spins,points FROM users WHERE telegram_id=?").bind(id).first();return json({grid:result.grid,winningLines:result.winningLines,payout:saved.payout,spins:after.spins,points:after.points,vip});
 }
 return json({error:"Not found"},404)}if(env.ASSETS)return env.ASSETS.fetch(req);return new Response("Not found",{status:404})}
