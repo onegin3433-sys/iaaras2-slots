@@ -747,17 +747,18 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 .toast.reward-toast.show{animation:spin-reward-pop .42s cubic-bezier(.16,1.4,.4,1) forwards;}
 @keyframes spin-reward-pop{0%{opacity:0;transform:translate(-50%,35px) scale(.72)}70%{opacity:1;transform:translate(-50%,-5px) scale(1.04)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
 
-/* Telegram profile avatar */
-.profile{display:flex;align-items:center}
+/* Telegram profile avatar: compact and aligned with the player name */
+.topbar{gap:8px}
+.profile{display:flex;align-items:center;gap:5px;flex:0 0 auto;min-width:0;margin-left:0}
+.profile #player-name{display:block;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .avatar{
- display:block;position:relative;flex:0 0 32px;
- width:32px;height:32px;box-sizing:border-box;
- overflow:hidden;border-radius:50%;clip-path:circle(50%);
- padding:0;line-height:0;
+ display:block;position:relative;flex:0 0 23px;
+ width:23px;height:23px;min-width:23px;box-sizing:border-box;
+ overflow:hidden;border:1px solid var(--cyber-pink);
+ border-radius:50%;padding:0;line-height:0;
 }
 .avatar img{
  position:absolute;inset:0;display:block;
- width:100%;height:100%;max-width:none;max-height:none;
- object-fit:cover;object-position:center;
- border:0;border-radius:50%;clip-path:circle(50%);
+ width:100%;height:100%;object-fit:cover;object-position:center;
+ border:0;border-radius:50%;
 }
