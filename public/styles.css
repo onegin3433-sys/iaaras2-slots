@@ -1188,7 +1188,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#211536 0%,#080611 72%)!import
  filter:blur(25px) saturate(1.9)!important;
  animation:app-smoke-cloud-two 21s ease-in-out infinite alternate!important;
 }
-.app>*{position:relative;z-index:1}
 @keyframes app-smoke-base{
  from{background-position:0% 50%,100% 50%,50% 0%,50% 100%}
  to{background-position:18% 35%,82% 65%,58% 18%,42% 82%}
