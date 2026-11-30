@@ -307,7 +307,7 @@ async function loadTop(period=topPeriod){
   const data=await api("/api/top?period="+encodeURIComponent(period));
   if(request!==topRequest)return;
   if(!data.players?.length){list.innerHTML='<div class="top-empty">'+tr("empty")+'</div>';return;}
-  list.innerHTML=data.players.map(p=>'<div class="top-row"><span class="top-rank">'+(p.rank<=3?["🥇","🥈","🥉"][p.rank-1]:p.rank)+'</span><span class="top-player"><span class="top-avatar">'+(p.photoUrl?'<img src="'+escapeHTML(p.photoUrl)+'" alt="" referrerpolicy="no-referrer">' :'♛')+'</span><b>'+escapeHTML(p.name)+'</b></span><strong>'+fmt(p.points)+' <img class="points-coin" src="/iaaras2-points-coin.webp" alt="" aria-hidden="true"> Points</strong></div>').join("");
+  list.innerHTML=data.players.map(p=>'<div class="top-row'+(p.vip?' top-row-vip':'')+'"><span class="top-rank">'+(p.rank<=3?["🥇","🥈","🥉"][p.rank-1]:p.rank)+'</span><span class="top-player"><span class="top-avatar">'+(p.photoUrl?'<img src="'+escapeHTML(p.photoUrl)+'" alt="" referrerpolicy="no-referrer">' :'♛')+'</span><b>'+escapeHTML(p.name)+(p.vip?'<span class="top-vip-badge">👑 VIP</span>':'')+'</b></span><strong>'+fmt(p.points)+' <img class="points-coin" src="/iaaras2-points-coin.webp" alt="" aria-hidden="true"> Points</strong></div>').join("");
  }catch(error){if(request===topRequest)list.innerHTML='<div class="top-empty">'+escapeHTML(error.message||tr("topError"))+'</div>';}
 }
 async function openTop(){
