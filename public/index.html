@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080d1b"><title>IAARAS2 SLOTS</title><link rel="stylesheet" href="/styles.css?v=loader-smaller-6"><script src="https://telegram.org/js/telegram-web-app.js"></script></head>
-<body><div id="game-loader" class="game-loader" aria-label="Загрузка игры"><div class="loader-art"><img src="/loading-cover.webp?v=loader-smaller-6" alt="IAARAS2 SLOTS"></div><div class="loader-caption"><span>LOADING GAME</span><b id="loader-percent">0%</b></div></div><main class="app"><header class="topbar"><div class="brand"><span class="brand-mark">✦</span><div><b>IAARAS2</b><small>SLOTS CLUB</small></div></div><select id="language-select" aria-label="Language" class="language-select"><option value="ru">🇷🇺 RU</option><option value="en">🇬🇧 EN</option><option value="es">🇪🇸 ES</option></select><div class="profile"><span class="avatar">♛</span><span id="player-name">ИГРОК</span></div></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080d1b"><title>IAARAS2 SLOTS</title><link rel="stylesheet" href="/styles.css?v=loader-smaller-fix-7"><script src="https://telegram.org/js/telegram-web-app.js"></script></head>
+<body><div id="game-loader" class="game-loader" aria-label="Загрузка игры"><div class="loader-art"><img src="/loading-cover.webp?v=loader-smaller-fix-7" alt="IAARAS2 SLOTS"></div><div class="loader-caption"><span>LOADING GAME</span><b id="loader-percent">0%</b></div></div><main class="app"><header class="topbar"><div class="brand"><span class="brand-mark">✦</span><div><b>IAARAS2</b><small>SLOTS CLUB</small></div></div><select id="language-select" aria-label="Language" class="language-select"><option value="ru">🇷🇺 RU</option><option value="en">🇬🇧 EN</option><option value="es">🇪🇸 ES</option></select><div class="profile"><span class="avatar">♛</span><span id="player-name">ИГРОК</span></div></header>
 <section class="hero"><div class="eyebrow">WELCOME TO THE CLUB</div><h1>IAARAS2 <span>SLOTS</span></h1><p>ТВОЯ УДАЧА НАЧИНАЕТСЯ ЗДЕСЬ</p><div class="balance-card"><div><small id="balance-label">ТВОЙ БАЛАНС</small><strong id="balance">••••</strong><small class="coin-label">✦ виртуальные монеты</small></div><button class="small-gold" id="shop-open">＋ ПОПОЛНИТЬ</button></div></section>
 <section class="machine"><div class="machine-top"><span>✦ ROYAL JACKPOT ✦</span><div class="machine-top-actions"><div class="utility-controls"><button class="utility-toggle muted" id="sound-toggle" type="button" aria-label="Звук выключен" title="Звук">🔇</button><button class="utility-toggle" id="vibration-toggle" type="button" aria-label="Вибрация включена" title="Вибрация">📳</button></div><span class="live-dot">● LIVE</span></div></div><div class="payline-legend"><span><i class="legend-dot"></i> 5 ЛИНИЙ ВЫИГРЫША</span><span>3 В РЯД = ПОБЕДА</span></div><div class="reels"><div class="reel"><div class="reel-strip" id="reel-0"><span class="reel-cell"><span class="symbol-pulse"><img class="reel-symbol-image lemon-symbol-image" src="/lemon.jpg" alt=""></span></span><span class="reel-cell"><span class="symbol-pulse"><img class="reel-symbol-image cherry-symbol-image" src="/cherry-transparent.webp" alt=""></span></span><span class="reel-cell"><span class="symbol-pulse"><img class="reel-symbol-image bell-symbol-image" src="/bell-girl-v3.webp" alt=""></span></span></div></div><div class="reel"><div class="reel-strip" id="reel-1"><span class="reel-cell"><span class="symbol-pulse"><img class="reel-symbol-image clover-symbol-image" src="/clover-girl.webp" alt=""></span></span><span class="reel-cell"><span class="symbol-pulse"><img class="reel-symbol-image grape-symbol-image" src="/grape.webp" alt=""></span></span><span class="reel-cell"><span class="symbol-pulse"><img class="reel-symbol-image joker-symbol-image" src="/joker-girl.webp" alt="JOKER"></span></span></div></div><div class="reel"><div class="reel-strip" id="reel-2"><span class="reel-cell"><span class="symbol-pulse"><img class="reel-symbol-image diamond-symbol-image" src="/diamond-girl.webp" alt=""></span></span><span class="reel-cell"><span class="symbol-pulse"><img class="reel-symbol-image seven-girl-symbol-image" src="/seven-girl.webp" alt=""></span></span><span class="reel-cell"><span class="symbol-pulse"><img class="reel-symbol-image bell-symbol-image" src="/bell-girl-v3.webp" alt=""></span></span></div></div><svg class="paylines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-label="Пять линий выигрыша"><path class="payline" data-line="0" d="M50 50 L150 50 L250 50"/><path class="payline" data-line="1" d="M50 150 L150 150 L250 150"/><path class="payline" data-line="2" d="M50 250 L150 250 L250 250"/><path class="payline" data-line="3" d="M50 50 L150 150 L250 250"/><path class="payline" data-line="4" d="M50 250 L150 150 L250 50"/></svg></div><div class="result" id="result">СОВПАДЕНИЕ ТРЁХ СИМВОЛОВ НА ЛИНИИ — ПОБЕДА</div>
 <div class="bet-row"><button class="bet-adjust" id="bet-minus">−</button><div class="bet-value"><small>ОБЩАЯ СТАВКА</small><b id="bet">10</b></div><button class="bet-adjust" id="bet-plus">＋</button></div><button class="spin-button" id="spin"><span>SPIN</span><small>КРУТИТЬ БАРАБАНЫ</small></button><div class="machine-controls"><p class="machine-note">Ставка делится на 5 линий · Игра ведётся только на виртуальные монеты</p></div></section>
@@ -16,7 +16,7 @@
  let progress=0, finished=false;
  const tick=setInterval(()=>{
    progress=Math.min(92,progress+Math.max(.7,(92-progress)*.035));
-   bar.style.width=progress+"%";
+   if(bar)bar.style.width=progress+"%";
    label.textContent=Math.floor(progress)+"%";
  },80);
  const image=document.querySelector(".game-loader .loader-art img");
@@ -37,7 +37,7 @@
      if(finished)return;
      finished=true;
      clearInterval(tick);
-     bar.style.width="100%";
+     if(bar)bar.style.width="100%";
      label.textContent="100%";
      setTimeout(()=>{
        overlay.classList.add("loader-hidden");
@@ -46,4 +46,4 @@
    },wait);
  });
 })();
-</script><script src="/app.js?v=loader-ring-2"></script></body></html>
+</script><script src="/app.js?v=loader-smaller-fix-7"></script></body></html>
