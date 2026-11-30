@@ -636,3 +636,25 @@ body{
 .utility-toggle.muted{color:#8190a8;border-color:#4b5870;box-shadow:none;opacity:.78}
 .utility-toggle:active{transform:scale(.94)}
 @media(max-width:380px){.machine-top-actions{gap:7px}.utility-toggle{width:32px;height:32px;font-size:15px}}
+
+/* Rules and payout table in the Profile tab */
+.rules-card{width:min(100%,560px);max-height:86vh;overflow-y:auto;text-align:left;padding:24px 20px}
+.rules-card h2{text-align:center;margin:5px 0 12px}
+.rules-card .eyebrow{text-align:center}
+.rules-intro{text-align:center;color:#c9d8eb;line-height:1.5;margin:0 0 20px}
+.rules-card h3{font-size:13px;letter-spacing:1.5px;color:#6deeff;margin:0 0 10px}
+.rules-how{padding:15px;border:1px solid #35dce955;border-radius:15px;background:linear-gradient(145deg,#0d1b2c,#160f2a)}
+.rules-how ol{padding-left:20px;margin:8px 0 14px;color:#d9e5f4;font-size:13px;line-height:1.55}
+.rules-how li{padding:3px 0}
+.rules-example{padding:11px;border-radius:10px;background:#111a31;color:#dbe7f8;font-size:13px;line-height:1.5}
+.rules-example strong{color:#65f4ff;font-size:17px}
+.rules-table-title{margin:20px 0 12px!important}
+.rules-symbols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.rules-symbol{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border:1px solid #35dce944;border-radius:13px;background:linear-gradient(160deg,#101d32,#160f2b);text-align:center}
+.rules-symbol img{width:clamp(42px,13vw,68px);height:clamp(42px,13vw,68px);object-fit:contain;filter:drop-shadow(0 0 7px #e52dd955)}
+.rules-symbol span{font-size:11px;color:#c8d6e8}
+.rules-symbol b{font-size:17px;color:#ff72e6;text-shadow:0 0 9px #f02ccf66}
+.rules-symbol.joker-rule b{font-size:12px;color:#6df5ff}
+.rules-joker{margin-top:14px;padding:13px;border:1px solid #b34bff66;border-radius:13px;background:#211333;color:#e5d7f7;font-size:13px;line-height:1.5}
+.rules-footnote{margin:14px 2px 0;color:#91a0b8;font-size:11px;line-height:1.5}
+@media(max-width:380px){.rules-card{padding:20px 14px}.rules-symbols{gap:6px}.rules-symbol{padding:8px 2px}.rules-symbol span{font-size:10px}}
