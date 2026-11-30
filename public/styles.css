@@ -614,3 +614,16 @@ body{
 .reel-symbol-image.joker-symbol-image{clip-path:none!important;-webkit-clip-path:none!important;border-radius:0!important;object-fit:contain!important;}
 
 .reels .reel-cell .seven-girl-symbol-image{clip-path:circle(49%)!important;-webkit-clip-path:circle(49%)!important;border-radius:50%!important;object-fit:cover!important;}
+
+/* Full-screen IAARAS2 branded startup loader */
+.game-loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:28px;background:radial-gradient(ellipse at 50% 42%,#24103a 0%,#0b0a19 48%,#03040b 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+.game-loader.loader-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-art{width:min(76vw,390px);aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%;padding:7px;background:conic-gradient(from 0deg,#ff20d8,#8d35ff,#28efff,#ff20d8);box-shadow:0 0 18px #ff20d8aa,0 0 42px #9b35ff77,0 0 80px #ff20d833;animation:loader-orbit 2.8s linear infinite}
+.loader-art:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid #ff2cdb55;box-shadow:0 0 15px #ff2cdb88,inset 0 0 15px #ff2cdb44}
+.loader-art img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#05030b}
+.loader-track{width:min(76vw,390px);height:5px;border-radius:9px;overflow:hidden;background:#25213c;box-shadow:0 0 10px #ff29d833}
+.loader-track span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#27eaff,#9c42ff,#ff25cf);box-shadow:0 0 12px #ff25cf;transition:width .12s linear}
+.loader-caption{width:min(76vw,390px);display:flex;justify-content:space-between;align-items:center;color:#bdefff;font-size:11px;letter-spacing:2px;font-weight:800}
+.loader-caption b{color:#ff65e8;font-size:12px;font-variant-numeric:tabular-nums}
+@keyframes loader-orbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.loader-art{animation:none}}
