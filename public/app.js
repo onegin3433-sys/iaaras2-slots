@@ -236,6 +236,7 @@ $("spin").addEventListener("click",async()=>{
    vibrate([90,45,150]);
    const labels=data.winningLines.map(line=>[tr("upper"),tr("middle"),tr("lower"),tr("diagDown"),tr("diagUp")][line.id]).join(", ");
    $("result").innerHTML=tr("win")+" +"+fmt(data.payout)+" <img class=\"points-coin\" src=\"/iaaras2-points-coin.webp\" alt=\"\" aria-hidden=\"true\"> Points · "+escapeHTML(labels);
+   const winFloat=$("win-float");if(winFloat){winFloat.innerHTML=`+${fmt(data.payout)} <img src="/iaaras2-points-coin.webp" alt=""> <span>IP</span>`;winFloat.classList.remove("show");void winFloat.offsetWidth;winFloat.classList.add("show");window.setTimeout(()=>winFloat.classList.remove("show"),1550);}
   }else{
    $("result").textContent=tr("next");
   }
