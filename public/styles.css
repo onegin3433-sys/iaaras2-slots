@@ -778,3 +778,6 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 .stats-item{min-width:0;padding:14px 11px;border:1px solid #31f5ff55;border-radius:12px;background:#0b1830aa}
 .stats-item small{display:block;min-height:28px;color:#a9bad4;font-size:9px;letter-spacing:1px}
 .stats-item b{display:block;margin-top:7px;color:var(--cyber-cyan);font-size:19px;overflow-wrap:anywhere}
+
+/* Telegram Stars shop and permanent VIP */
+.shop-card{max-height:86vh;overflow-y:auto}.shop-offers{display:grid;gap:9px;margin:18px 0}.shop-offer{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 15px;border:1px solid #31f5ff66;border-radius:13px;background:linear-gradient(105deg,#142641,#26132f);color:#eafaff;text-align:left;cursor:pointer}.shop-offer span{display:flex;flex-direction:column;gap:5px}.shop-offer b{font-size:13px;letter-spacing:.6px}.shop-offer small{font-size:10px;color:#a9bad4}.shop-offer strong{white-space:nowrap;color:#ffe08a;font-size:16px}.shop-offer:disabled{opacity:.55;cursor:default}.shop-offer.vip-offer{border-color:#ffcf6a99;background:linear-gradient(105deg,#35244a,#482b18);box-shadow:0 0 16px #ffcf6a22}.shop-offer.vip-offer b{color:#ffe08a}
