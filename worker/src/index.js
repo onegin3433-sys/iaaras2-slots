@@ -19,48 +19,28 @@ async function hmac(key,data){const k=await crypto.subtle.importKey("raw",new Te
 const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");
 async function verifyInitData(raw,token){if(!raw||!token)return null;const p=new URLSearchParams(raw),hash=p.get("hash");if(!hash)return null;p.delete("hash");const date=Number(p.get("auth_date"));if(!date||now()-date>86400||date>now()+60)return null;const check=[...p.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>k+"="+v).join("\n");const secret=await hmac("WebAppData",token);const key=await crypto.subtle.importKey("raw",secret,{name:"HMAC",hash:"SHA-256"},false,["sign"]);const expected=hex(new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(check))));if(expected!==hash)return null;try{return JSON.parse(p.get("user")||"null")}catch{return null}}
 async function auth(req,env){const u=await verifyInitData(req.headers.get("X-Telegram-Init-Data"),env.BOT_TOKEN);return u?.id?u:null}
-async function ensureUser(env,u){await env.DB.prepare("INSERT OR IGNORE INTO users(telegram_id,username,first_name,coins,created_at,updated_at) VALUES(?,?,?,1000,?,?)").bind(String(u.id),u.username||"",u.first_name||"Игрок",now(),now()).run();await env.DB.prepare("UPDATE users SET username=?,first_name=?,updated_at=? WHERE telegram_id=?").bind(u.username||"",u.first_name||"Игрок",now(),String(u.id)).run()}
+async function ensureUser(env,u){const id=String(u.id),t=now();await env.DB.prepare("INSERT OR IGNORE INTO users(telegram_id,username,first_name,coins,created_at,updated_at,spins,points,welcome_spins_granted) VALUES(?,?,?,0,?,?,30,0,1)").bind(id,u.username||"",u.first_name||"Игрок",t,t).run();await env.DB.prepare("UPDATE users SET username=?,first_name=?,updated_at=?,spins=spins+CASE WHEN welcome_spins_granted=0 THEN 30 ELSE 0 END,welcome_spins_granted=1 WHERE telegram_id=?").bind(u.username||"",u.first_name||"Игрок",t,id).run()}
 async function tg(env,method,body){const r=await fetch("https://api.telegram.org/bot"+env.BOT_TOKEN+"/"+method,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!d.ok)throw new Error(d.description||"Telegram API error");return d.result}
 async function webhook(req,env){if(!env.WEBHOOK_SECRET||req.headers.get("X-Telegram-Bot-Api-Secret-Token")!==env.WEBHOOK_SECRET)return new Response("Forbidden",{status:403});const u=await req.json();if(u.pre_checkout_query){await tg(env,"answerPreCheckoutQuery",{pre_checkout_query_id:u.pre_checkout_query.id,ok:true});return json({ok:true})}const p=u.message?.successful_payment;if(p){const [kind,userId,code]=String(p.invoice_payload||"").split(":");const product=PRODUCTS[code];if(kind!=="coins"||!product||String(u.message.from.id)!==userId||p.currency!=="XTR"||p.total_amount!==product.stars)return json({ok:false},400);const charge=p.telegram_payment_charge_id;await env.DB.batch([env.DB.prepare("INSERT OR IGNORE INTO payments(telegram_payment_charge_id,telegram_id,product_code,stars,coins,created_at) VALUES(?,?,?,?,?,?)").bind(charge,userId,code,product.stars,product.coins,now()),env.DB.prepare("UPDATE users SET coins=coins+?,updated_at=? WHERE telegram_id=? AND changes()=1").bind(product.coins,now(),userId)]);}return json({ok:true})}
 async function route(req,env){const url=new URL(req.url),path=url.pathname;if(path==="/telegram/webhook"&&req.method==="POST")return webhook(req,env);if(path==="/api/health")return json({ok:true,app:"IAARAS2 SLOTS"});if(path.startsWith("/api/")){const u=await auth(req,env);if(!u)return json({error:"Unauthorized"},401);await ensureUser(env,u);const id=String(u.id);
-if(path==="/api/me"&&req.method==="GET"){const r=await env.DB.prepare("SELECT coins,vip_until FROM users WHERE telegram_id=?").bind(id).first();return json({coins:r.coins,vipUntil:r.vip_until})}
-if(path==="/api/top"&&req.method==="GET"){const r=await env.DB.prepare("SELECT first_name,username,coins FROM users ORDER BY coins DESC,created_at ASC LIMIT 50").all();return json({players:(r.results||[]).map((p,i)=>({rank:i+1,name:p.first_name||p.username||"Игрок",username:p.username||"",coins:p.coins}))})}
+if(path==="/api/me"&&req.method==="GET"){const r=await env.DB.prepare("SELECT spins,points FROM users WHERE telegram_id=?").bind(id).first();return json({spins:r.spins,points:r.points})}
+if(path==="/api/top"&&req.method==="GET"){const r=await env.DB.prepare("SELECT first_name,username,points FROM users ORDER BY points DESC,created_at ASC LIMIT 50").all();return json({players:(r.results||[]).map((p,i)=>({rank:i+1,name:p.first_name||p.username||"Игрок",username:p.username||"",points:p.points}))})}
+if(path==="/api/bonus"&&req.method==="GET"){const r=await env.DB.prepare("SELECT spins,last_bonus_date,bonus_streak FROM users WHERE telegram_id=?").bind(id).first();const today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);const claimed=r.last_bonus_date===today;const nextDay=!r.last_bonus_date||r.last_bonus_date!==yesterday?1:Math.min(10,(r.bonus_streak||0)+1);return json({spins:r.spins,claimed,streak:r.bonus_streak||0,nextDay,bonusSpins:20+5*(nextDay-1),today})}
+if(path==="/api/bonus/claim"&&req.method==="POST"){const r=await env.DB.prepare("SELECT last_bonus_date,bonus_streak FROM users WHERE telegram_id=?").bind(id).first();const today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(r.last_bonus_date===today)return json({error:"Ежедневный бонус уже получен"},409);const streak=r.last_bonus_date===yesterday?Math.min(10,(r.bonus_streak||0)+1):1,amount=20+5*(streak-1),oldDate=r.last_bonus_date||"";const upd=await env.DB.prepare("UPDATE users SET spins=spins+?,last_bonus_date=?,bonus_streak=?,updated_at=? WHERE telegram_id=? AND COALESCE(last_bonus_date,'')=?").bind(amount,today,streak,now(),id,oldDate).run();if(!upd.meta?.changes)return json({error:"Бонус уже получен. Обнови экран."},409);const after=await env.DB.prepare("SELECT spins,points FROM users WHERE telegram_id=?").bind(id).first();return json({claimed:true,amount,streak,spins:after.spins,points:after.points})}
 if(path==="/api/spin"&&req.method==="POST"){
- const b=await req.json(),bet=Number(b.bet),rid=String(b.requestId||"");
- if(!Number.isInteger(bet)||bet<10||bet>1000||bet%10||!/^[\w-]{12,80}$/.test(rid))return json({error:"Некорректная ставка"},400);
- let cherryBoostUsed=false;
- if(b.cherryBoost===true){
-  await env.DB.prepare("CREATE TABLE IF NOT EXISTS cherry_boosts (telegram_id TEXT PRIMARY KEY, used_at INTEGER NOT NULL)").run();
-  await env.DB.prepare("INSERT OR IGNORE INTO cherry_boosts(telegram_id,used_at) VALUES(?,?)").bind(id,now()).run();
-  const marker=await env.DB.prepare("SELECT changes() AS inserted").first();
-  cherryBoostUsed=Number(marker?.inserted)===1;
- }
- const grid=Array.from({length:3},()=>Array.from({length:3},randomSymbol));
- if(cherryBoostUsed)grid[1]=["🍒","🍒","🍒"];
- const lineBet=bet/5;
- const winningLines=[];
- let payout=0;
- for(const line of PAYLINES){
-  const values=line.cells.map(([row,col])=>grid[row][col]);
-  const regular=values.filter(symbol=>symbol!==WILD_SYMBOL);
-  const target=regular.length?regular[0]:"7️⃣";
-  if(regular.every(symbol=>symbol===target)){
-   const linePayout=lineBet*MULTIPLIERS[target];
-   payout+=linePayout;
-   winningLines.push({id:line.id,symbol:target,wildCount:3-regular.length,payout:linePayout});
-  }
- }
+ const b=await req.json(),rid=String(b.requestId||"");
+ if(!/^[\\w-]{12,80}$/.test(rid))return json({error:"Некорректный запрос спина"},400);
+ const grid=Array.from({length:3},()=>Array.from({length:3},randomSymbol)),winningLines=[];
+ let payout=0;const lineValue=2;
+ for(const line of PAYLINES){const values=line.cells.map(([row,col])=>grid[row][col]),regular=values.filter(symbol=>symbol!==WILD_SYMBOL),target=regular.length?regular[0]:"7️⃣";if(regular.every(symbol=>symbol===target)){const linePayout=lineValue*MULTIPLIERS[target];payout+=linePayout;winningLines.push({id:line.id,symbol:target,wildCount:3-regular.length,payout:linePayout})}}
  const savedPayload=JSON.stringify({grid,winningLines});
  await env.DB.batch([
-  env.DB.prepare("INSERT OR IGNORE INTO spins(id,telegram_id,bet,symbols,payout,created_at) SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM users WHERE telegram_id=? AND coins>=?)").bind(rid,id,bet,savedPayload,payout,now(),id,bet),
-  env.DB.prepare("UPDATE users SET coins=coins-?+?,updated_at=? WHERE telegram_id=? AND changes()=1").bind(bet,payout,now(),id)
+  env.DB.prepare("INSERT OR IGNORE INTO spins(id,telegram_id,bet,symbols,payout,created_at) SELECT ?,?,0,?,?,? WHERE EXISTS(SELECT 1 FROM users WHERE telegram_id=? AND spins>=1)").bind(rid,id,savedPayload,payout,now(),id),
+  env.DB.prepare("UPDATE users SET spins=spins-1,points=points+?,updated_at=? WHERE telegram_id=? AND changes()=1").bind(payout,now(),id)
  ]);
- const saved=await env.DB.prepare("SELECT symbols,payout,bet FROM spins WHERE id=? AND telegram_id=?").bind(rid,id).first();
- if(!saved)return json({error:"Недостаточно монет"},400);
- const after=await env.DB.prepare("SELECT coins FROM users WHERE telegram_id=?").bind(id).first();
- let previous;try{previous=JSON.parse(saved.symbols)}catch{previous=null}
- if(Array.isArray(previous))return json({error:"Этот запрос спина уже использован. Повтори попытку."},409);
- return json({grid:previous.grid,winningLines:previous.winningLines,payout:saved.payout,coins:after.coins});
+ const saved=await env.DB.prepare("SELECT symbols,payout FROM spins WHERE id=? AND telegram_id=?").bind(rid,id).first();if(!saved)return json({error:"Недостаточно спинов"},400);
+ let result;try{result=JSON.parse(saved.symbols)}catch{result=null}if(!result||Array.isArray(result))return json({error:"Этот запрос спина уже использован. Повтори попытку."},409);
+ const after=await env.DB.prepare("SELECT spins,points FROM users WHERE telegram_id=?").bind(id).first();return json({grid:result.grid,winningLines:result.winningLines,payout:saved.payout,spins:after.spins,points:after.points});
 }
-if(path==="/api/invoice"&&req.method==="POST"){const b=await req.json(),product=PRODUCTS[b.product];if(!product)return json({error:"Неизвестный набор"},400);const invoiceLink=await tg(env,"createInvoiceLink",{title:product.title,description:"Виртуальные монеты для IAARAS2 SLOTS. Без денежного вывода.",payload:"coins:"+id+":"+b.product,provider_token:"",currency:"XTR",prices:[{label:product.title,amount:product.stars}]});return json({invoiceLink})}return json({error:"Not found"},404)}if(env.ASSETS)return env.ASSETS.fetch(req);return new Response("Not found",{status:404})}
+return json({error:"Not found"},404)}if(env.ASSETS)return env.ASSETS.fetch(req);return new Response("Not found",{status:404})}
 export default {fetch(req,env){return route(req,env).catch(e=>{console.error(e);return json({error:"Внутренняя ошибка сервера"},500)})}};
