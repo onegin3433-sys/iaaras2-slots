@@ -225,9 +225,9 @@ async function init(){
   const data=await api("/api/me");
   spins=data.spins;points=data.points;vipActive=!!data.vip;
   render();
-  const startParam=tg?.initDataUnsafe?.start_param||"";
+  const startParam=tg?.initDataUnsafe?.start_param||new URLSearchParams(window.location.search).get("startapp")||"";
   const referralMatch=startParam.match(/^ref_(\d{1,24})$/);
-  if(referralMatch)try{const referral=await api("/api/referral/register",{referrerId:referralMatch[1]});if(referral.rewarded){spins=referral.spins;render();rewardToast(30);}}catch(error){console.warn("Referral registration:",error.message);}
+  try{const referral=await api("/api/referral/register",referralMatch?{referrerId:referralMatch[1]}:{});if(referral.rewarded){spins=referral.spins;render();rewardToast(30);}}catch(error){console.warn("Referral registration:",error.message);}
   if(data.rewardSpins>0)rewardToast(data.rewardSpins);
  }catch(error){
   $("balance").textContent="—";
