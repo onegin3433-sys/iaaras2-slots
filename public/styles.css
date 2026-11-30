@@ -850,3 +850,9 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 .referral-progress{height:5px;margin-top:8px;border-radius:8px;background:#26344a;overflow:hidden}
 .referral-progress span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#26c8e8,#b23ac6)}
 #bonus-modal .referral-invite-card{margin-top:18px}
+
+/* IAARAS2 Points coin icon */
+.points-coin{display:inline-block;width:19px;height:19px;object-fit:contain;vertical-align:-4px;margin:0 3px;filter:drop-shadow(0 0 5px #46ff9a66)}
+.points-panel .points-coin{width:20px;height:20px;vertical-align:-5px}
+.top-row .points-coin,.referral-player .points-coin{width:17px;height:17px;vertical-align:-4px}
+#result .points-coin{width:20px;height:20px;vertical-align:-5px}
