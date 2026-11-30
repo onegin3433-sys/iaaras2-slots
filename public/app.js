@@ -30,7 +30,7 @@ function applyLanguage(){
 function setLanguage(value){language=value;localStorage.setItem("iaaras2-language",value);applyLanguage();}
 
 let balance=0,bet=10,busy=false;
-let soundEnabled=localStorage.getItem("iaaras2-sound")==="1",vibrationEnabled=localStorage.getItem("iaaras2-vibration")!=="0",audioContext=null,spinSoundTimer=null;
+let soundEnabled=localStorage.getItem("iaaras2-sound")!=="0",vibrationEnabled=localStorage.getItem("iaaras2-vibration")!=="0",audioContext=null,spinSoundTimer=null;
 function vibrate(pattern){if(vibrationEnabled&&navigator.vibrate)navigator.vibrate(pattern);}
 function refreshUtilityButtons(){const s=$("sound-toggle"),v=$("vibration-toggle");if(s){s.textContent=soundEnabled?"🔊":"🔇";s.classList.toggle("muted",!soundEnabled);s.setAttribute("aria-label",soundEnabled?"Звук включён":"Звук выключен");s.title=soundEnabled?"Звук включён":"Звук выключен";}if(v){v.textContent=vibrationEnabled?"📳":"📴";v.classList.toggle("muted",!vibrationEnabled);v.setAttribute("aria-label",vibrationEnabled?"Вибрация включена":"Вибрация выключена");v.title=vibrationEnabled?"Вибрация включена":"Вибрация выключена";}}
 function audio(){
