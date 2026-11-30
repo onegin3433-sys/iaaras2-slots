@@ -984,3 +984,25 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
   max-height:100%!important;margin:0!important;
  }
 }
+
+
+/* Final mobile fit: the machine card must wrap its controls, not fill leftover screen height. */
+@media (max-width:700px) and (max-height:950px){
+ .machine{
+  flex:0 0 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  align-self:stretch;
+  overflow:visible!important;
+ }
+ .reels{
+  flex:0 0 auto!important;
+  height:calc(var(--cell-height,68px)*3 + 14px)!important;
+  min-height:0!important;
+  max-height:none!important;
+ }
+ .reels .reel{
+  --cell-height:clamp(54px,15vw,68px)!important;
+ }
+}
