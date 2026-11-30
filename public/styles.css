@@ -15,10 +15,15 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .hero h1{font-size:clamp(29px,8vw,43px);letter-spacing:2px;margin:8px 0 4px;font-weight:900}
 .hero h1 span,h2 span{color:var(--gold)}
 .hero p{font-size:9px;letter-spacing:3px;color:#c4b4d5;margin:0 0 20px}
-.balance-card{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 16px;border:1px solid #735438;border-radius:15px;background:linear-gradient(110deg,#2b1c3b,#1a122b);box-shadow:0 8px 25px #0005}
+.balance-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;text-align:left;padding:17px 18px;border:1px solid #43ddec88;border-radius:19px;background:radial-gradient(ellipse at 100% 0%,#71318a55,transparent 58%),linear-gradient(115deg,#102b40,#211532 72%);box-shadow:0 8px 28px #0006,inset 0 1px #ffffff18;position:relative;overflow:hidden}
+.balance-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#3ceaff,#c53bda)}
 .balance-card small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px}
-.balance-card strong{display:block;color:var(--gold2);font-size:25px;margin:2px 0}
-.balance-card .coin-label{font-size:9px;letter-spacing:0;color:#c2a66d}
+.balance-main strong{display:block;color:#a8f8ff;font-size:32px;line-height:1.15;margin:5px 0 0;text-shadow:0 0 18px #42e9ff55}
+.points-panel{min-width:112px;padding:12px 13px;border:1px solid #bd68df88;border-radius:14px;background:linear-gradient(145deg,#38204cdd,#17152fdd);box-shadow:inset 0 1px #ffffff20;text-align:right}
+.balance-card .points-panel small{color:#d99aff;font-size:8px;letter-spacing:1.1px;white-space:nowrap}
+.points-panel strong{display:block;margin:4px 0 2px;color:#ffe08b;font-size:24px;line-height:1.1;text-shadow:0 0 14px #ffcf6655}
+.points-panel span{display:block;color:#aebbd2;font-size:7px;letter-spacing:1.2px}
+@media(max-width:370px){.balance-card{padding:13px 12px;gap:8px}.points-panel{min-width:100px;padding:10px 9px}.balance-main strong{font-size:28px}.points-panel strong{font-size:21px}}
 .small-gold{border:0;border-radius:9px;padding:11px 12px;background:linear-gradient(135deg,#ffe6a5,#c68a36);color:#29172b;font-weight:900;font-size:9px}
 .machine{margin-top:20px;padding:17px 15px 18px;border-radius:22px;border:1px solid #9c713e;background:linear-gradient(160deg,#382044,#1a102b 60%,#24132e);box-shadow:0 15px 40px #0007,inset 0 1px #ffffff20}
 .machine-top{display:flex;justify-content:space-between;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2px}
