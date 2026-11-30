@@ -58,15 +58,56 @@ function tone(freq,duration=.09,type="sine",volume=.045,delay=0){
  osc.connect(gain);gain.connect(ctx.destination);
  osc.start(start);osc.stop(start+duration+.02);
 }
+function noiseBurst(duration=.12,volume=.035,filterFreq=1800,delay=0){
+ if(!soundEnabled)return;
+ const ctx=audio();if(!ctx)return;
+ const length=Math.max(1,Math.floor(ctx.sampleRate*duration));
+ const buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+ for(let i=0;i<length;i++)data[i]=Math.random()*2-1;
+ const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),start=ctx.currentTime+delay;
+ source.buffer=buffer;filter.type="lowpass";filter.frequency.setValueAtTime(filterFreq,start);
+ gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume,start+.008);
+ gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+ source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+ source.start(start);source.stop(start+duration+.015);
+}
 function startSpinSound(){
  stopSpinSound();
+ if(!soundEnabled)return;
+ tone(92,.42,"sawtooth",.018);
+ noiseBurst(.38,.022,520,.015);
  let n=0;
- spinSoundTimer=setInterval(()=>{tone(210+(n++%5)*24,.045,"square",.012);},115);
+ spinSoundTimer=setInterval(()=>{
+  if(!soundEnabled){stopSpinSound();return;}
+  const step=n++%4;
+  tone(145+step*13,.035,"triangle",.012);
+  noiseBurst(.025,.009,2400);
+ },82);
 }
 function stopSpinSound(){if(spinSoundTimer){clearInterval(spinSoundTimer);spinSoundTimer=null;}}
-function stopClickSound(){tone(520,.11,"triangle",.045);tone(780,.13,"sine",.035,.07);}
-function winSound(){[523,659,784,1047].forEach((f,i)=>tone(f,.24,"triangle",.065,i*.12));}
-function loseSound(){[330,247].forEach((f,i)=>tone(f,.2,"sine",.035,i*.13));}
+function stopClickSound(){
+ // Heavy, short mechanical reel-lock with a bright metal tick.
+ noiseBurst(.075,.052,950,.0);
+ tone(118,.105,"sine",.075);
+ tone(1850,.035,"square",.018,.018);
+ tone(920,.055,"sine",.025,.035);
+}
+function winSound(){
+ // Premium coin cascade: warm bell notes, layered shimmer and falling coins.
+ [659,784,988,1318].forEach((f,i)=>{
+  tone(f,.34,"sine",.052,i*.105);
+  tone(f*2,.19,"triangle",.018,i*.105+.025);
+ });
+ [0,.16,.32,.48].forEach((d,i)=>{
+  noiseBurst(.16,.025,4200,d);
+  tone(2100+i*260,.12,"sine",.018,d+.025);
+ });
+}
+function loseSound(){
+ tone(196,.28,"sine",.035);
+ tone(147,.34,"triangle",.026,.16);
+ noiseBurst(.12,.012,650,.08);
+}
 
 const fmt=n=>new Intl.NumberFormat(language==="es"?"es-AR":language==="en"?"en-US":"ru-RU").format(n);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
