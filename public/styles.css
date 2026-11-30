@@ -810,3 +810,7 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 #bonus-modal #bonus-claim{min-height:44px;padding:10px}
 #bonus-modal #bonus-status{margin:7px 0;font-size:9px}
 #bonus-modal .bonus-ladder{margin-top:8px;padding:8px;font-size:10px;line-height:1.45}
+
+/* The separate daily-reward banner is redundant; countdown lives on the claim button. */
+#bonus-modal #bonus-reward{display:none!important}
+#bonus-modal #bonus-claim{font-size:clamp(11px,3vw,15px);letter-spacing:1px}
