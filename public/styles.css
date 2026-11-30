@@ -703,3 +703,9 @@ body{
 @keyframes iaaras-loading-ring{to{transform:rotate(360deg)}}
 @media(max-width:480px){#game-loader .loader-art{width:min(86vw,390px)}#game-loader.game-loader{gap:18px}}
 @media(prefers-reduced-motion:reduce){#game-loader .loader-art:after{animation:none}}
+
+/* Smaller loader artwork: reduce visible pixelation on low-resolution cover. */
+#game-loader .loader-art{width:min(68vw,320px)!important;max-width:320px!important;flex:0 0 auto}
+#game-loader .loader-art img{width:100%!important;height:100%!important;object-fit:contain!important}
+#game-loader .loader-caption{width:min(68vw,320px)!important}
+@media(max-width:480px){#game-loader .loader-art{width:min(72vw,290px)!important}#game-loader .loader-caption{width:min(72vw,290px)!important}}
