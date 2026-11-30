@@ -141,7 +141,12 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .top-period-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 7px}.top-period-tab{min-width:0;padding:10px 5px;border:1px solid #6b513c;border-radius:9px;background:linear-gradient(180deg,#2b1d3a,#1b1327);color:#cbb9d8;font:800 9px Manrope,system-ui,sans-serif;letter-spacing:.35px;cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}.top-period-tab.active{border-color:#f0c879;background:linear-gradient(180deg,#72502c,#3a2440);color:#ffe5a7;box-shadow:0 0 13px #d99b4540,inset 0 1px #fff3}.top-period-tab:active{transform:scale(.97)}.top-period-note{text-align:center;color:#b8a4c7;font-size:9px;line-height:1.4;margin:0 0 8px;min-height:13px}
 .top-list{max-height:52vh;overflow:auto;margin-top:16px;display:grid;gap:8px}.top-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #604631;border-radius:11px;background:linear-gradient(100deg,#2a1a38,#1b1229)}.top-rank{width:28px;flex:none;text-align:center;color:#f5d18a;font-weight:900}.top-player{min-width:0;flex:1;display:grid;gap:2px}.top-player b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-player small{font-size:9px;color:#a99dbb}.top-row>strong{font-size:11px;color:#ffe3a1;white-space:nowrap}.top-loading,.top-empty{text-align:center;padding:24px 8px;color:#c5b4d4;font-size:10px;letter-spacing:1px}.top-card h2{margin-bottom:4px}
 /* Language selector */
-.language-select{flex:none;min-width:58px;padding:7px 5px;border:1px solid #795b3d;border-radius:8px;background:#21152e;color:#ffe2a0;font:800 10px Manrope,system-ui,sans-serif;outline:none}.nav-label{display:block;font:inherit;}
+.header-actions{display:flex;align-items:center;gap:7px;flex:none}
+.language-select,.chat-link{box-sizing:border-box;min-height:34px;padding:7px 9px;border:1px solid #795b3d;border-radius:8px;background:#21152e;color:#ffe2a0;font:800 10px Manrope,system-ui,sans-serif;outline:none;white-space:nowrap}
+.language-select{min-width:58px}
+.chat-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-width:66px;letter-spacing:.35px}
+.chat-link:active{transform:scale(.97);filter:brightness(1.2)}
+.nav-label{display:block;font:inherit;}
 
 
 /* Compact, clearly separated bottom navigation */
