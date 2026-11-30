@@ -33,7 +33,32 @@ function applyLanguage(){
  refreshUtilityButtons();
  document.querySelectorAll("[data-rule]").forEach(el=>{const key=el.dataset.rule;const value=RULES_I18N[language]?.[key]??RULES_I18N.en[key];if(value!==undefined)el.innerHTML=value;});
  $("language-select").value=language;
+ localizeExtended();
 }
+
+const EXTRA_I18N={
+ru:{shopDesc:"Пополняй спины или открывай VIP с постоянным множителем ×2.",payLegal:"Оплата проходит через Telegram Stars. Спины и VIP начисляются только после подтверждения платежа.",bonusTitle:"БОНУСЫ И ЗАДАНИЯ",bonusDesc:"Забирай ежедневные спины и выполняй одноразовые задания.",streak:"ТВОЯ СЕРИЯ:",daily:"ЕЖЕДНЕВНЫЙ БОНУС",claim:"ЗАБРАТЬ БОНУС",subscribe:"ПОДПИШИСЬ НА КАНАЛ",subscribe2:"ПОДПИШИСЬ НА ВТОРОЙ КАНАЛ",join:"ВСТУПИ В НАШ ЧАТ",bot:"ПЕРЕЙДИ В НАШ БОТ",oneTime:"Одноразовое задание · награда выдаётся только один раз",invite:"ПРИГЛАСИ ДРУГА",profileTitle:"МОЙ ПРОФИЛЬ",profileDesc:"Выбери нужный раздел",stats:"СТАТИСТИКА",referrals:"МОИ РЕФЕРАЛЫ",rules:"ПРАВИЛА",topTitle:"ТОП ИГРОКОВ",all:"ВСЁ ВРЕМЯ",month:"ЗА МЕСЯЦ",week:"ЗА НЕДЕЛЮ",copy:"КОПИРОВАТЬ"},
+en:{shopDesc:"Top up your spins or unlock VIP with a permanent ×2 multiplier.",payLegal:"Payments are made with Telegram Stars. Spins and VIP are credited only after payment confirmation.",bonusTitle:"BONUSES & TASKS",bonusDesc:"Claim daily spins and complete one-time tasks.",streak:"YOUR STREAK:",daily:"DAILY BONUS",claim:"CLAIM BONUS",subscribe:"SUBSCRIBE TO THE CHANNEL",subscribe2:"SUBSCRIBE TO THE SECOND CHANNEL",join:"JOIN OUR CHAT",bot:"VISIT OUR BOT",oneTime:"One-time task · reward can only be claimed once",invite:"INVITE A FRIEND",profileTitle:"MY PROFILE",profileDesc:"Choose a section",stats:"STATISTICS",referrals:"MY REFERRALS",rules:"RULES",topTitle:"TOP PLAYERS",all:"ALL TIME",month:"THIS MONTH",week:"THIS WEEK",copy:"COPY"},
+es:{shopDesc:"Recargá tus giros o desbloqueá VIP con multiplicador permanente ×2.",payLegal:"Los pagos se realizan con Telegram Stars. Los giros y el VIP se acreditan solo después de confirmar el pago.",bonusTitle:"BONOS Y TAREAS",bonusDesc:"Reclamá giros diarios y completá tareas de una sola vez.",streak:"TU RACHA:",daily:"BONO DIARIO",claim:"RECLAMAR BONO",subscribe:"SUSCRIBITE AL CANAL",subscribe2:"SUSCRIBITE AL SEGUNDO CANAL",join:"UNITE A NUESTRO CHAT",bot:"VISITÁ NUESTRO BOT",oneTime:"Tarea única · la recompensa se puede reclamar una sola vez",invite:"INVITÁ A UN AMIGO",profileTitle:"MI PERFIL",profileDesc:"Elegí una sección",stats:"ESTADÍSTICAS",referrals:"MIS REFERIDOS",rules:"REGLAS",topTitle:"MEJORES JUGADORES",all:"HISTÓRICO",month:"ESTE MES",week:"ESTA SEMANA",copy:"COPIAR"}
+};
+const xt=k=>EXTRA_I18N[language]?.[k]||EXTRA_I18N.en[k]||k;
+function localizeExtended(){
+ const set=(sel,key)=>{const e=document.querySelector(sel);if(e)e.textContent=xt(key)};
+ set("#points-modal > .modal-card > p.muted","shopDesc");
+ set("#points-modal .legal","payLegal");
+ set("#bonus-modal h2","bonusTitle");
+ set("#bonus-modal > .modal-card > p.muted","bonusDesc");
+ set(".bonus-streak","streak");set(".bonus-daily-label","daily");set("#bonus-claim","claim");
+ const taskKeys=["subscribe","subscribe2","join","bot"];
+ document.querySelectorAll(".bonus-task-card .bonus-task-heading b").forEach((e,i)=>{if(taskKeys[i])e.textContent=xt(taskKeys[i])});
+ document.querySelectorAll(".bonus-task-card .bonus-task-heading small").forEach(e=>e.textContent=xt("oneTime"));
+ set(".referral-invite-title","invite");
+ set("#top-modal h2","topTitle");
+ document.querySelectorAll("[data-top-period]").forEach((e,i)=>e.textContent=xt(["all","month","week"][i]));
+ set("#profile-modal h2","profileTitle");set("#profile-modal .muted","profileDesc");
+ set("#profile-stats span","stats");set("#profile-referrals span","referrals");set("#profile-rules span","rules");
+}
+
 function setLanguage(value){language=value;localStorage.setItem("iaaras2-language",value);applyLanguage();}
 
 let spins=0,points=0,busy=false,vipActive=false;
@@ -251,7 +276,7 @@ function showWinningLines(lines){
 $("spin").addEventListener("click",async()=>{
  if(busy)return;
  if(!tg?.initData){toast(tr("openTelegram"));return;}
- if(spins<1){toast("Нет спинов. Забери ежедневный бонус!");return;}
+ if(spins<1){toast(language==="ru"?"Нет спинов. Забери ежедневный бонус!":language==="es"?"No te quedan giros. ¡Reclamá el bono diario!":"No spins left. Claim your daily bonus!");return;}
  busy=true;
  render();
  showWinningLines([]);
@@ -327,7 +352,7 @@ document.querySelectorAll(".shop-offer").forEach(button=>button.addEventListener
 let bonusCountdownTimer=null;
 function updateBonusCountdown(){const button=$("bonus-claim");if(!button||button.dataset.claimed!=="true")return;const now=new Date(),next=new Date();next.setUTCHours(24,0,0,0);const seconds=Math.max(0,Math.floor((next-now)/1000));const hh=String(Math.floor(seconds/3600)).padStart(2,"0"),mm=String(Math.floor(seconds%3600/60)).padStart(2,"0"),ss=String(seconds%60).padStart(2,"0");button.textContent="УЖЕ ПОЛУЧЕНО · "+hh+":"+mm+":"+ss;}
 async function loadReferralLink(){try{const data=await api("/api/referrals");for(const id of ["bonus-referral-link","referrals-link"])if($(id))$(id).value=data.referralLink;}catch(error){console.warn("Referral link:",error.message);}}
-async function copyReferralLink(inputId){const input=$(inputId);if(!input||!input.value||input.value==="ЗАГРУЗКА ССЫЛКИ")return;try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(input.value);else{input.focus();input.select();document.execCommand("copy");}toast("Реферальная ссылка скопирована");}catch{toast("Не удалось скопировать ссылку");}}
+async function copyReferralLink(inputId){const input=$(inputId);if(!input||!input.value||input.value==="ЗАГРУЗКА ССЫЛКИ")return;try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(input.value);else{input.focus();input.select();document.execCommand("copy");}toast(language==="ru"?"Реферальная ссылка скопирована":language==="es"?"Se copió el enlace de referido":"Referral link copied");}catch{toast(language==="ru"?"Не удалось скопировать ссылку":language==="es"?"No se pudo copiar el enlace":"Could not copy the link");}}
 $("bonus-referral-copy").addEventListener("click",()=>copyReferralLink("bonus-referral-link"));
 async function openBonus(){
  $("bonus-modal").classList.remove("hidden");
