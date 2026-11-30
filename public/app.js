@@ -36,7 +36,7 @@ function applyLanguage(){
 }
 function setLanguage(value){language=value;localStorage.setItem("iaaras2-language",value);applyLanguage();}
 
-let balance=0,bet=10,busy=false;
+let spins=0,points=0,busy=false;
 let soundEnabled=localStorage.getItem("iaaras2-sound")!=="0",vibrationEnabled=localStorage.getItem("iaaras2-vibration")!=="0",audioContext=null,spinSoundTimer=null;
 function vibrate(pattern){if(vibrationEnabled&&navigator.vibrate)navigator.vibrate(pattern);}
 function refreshUtilityButtons(){const s=$("sound-toggle"),v=$("vibration-toggle");if(s){s.textContent=soundEnabled?"🔊":"🔇";s.classList.toggle("muted",!soundEnabled);s.setAttribute("aria-label",soundEnabled?"Звук включён":"Звук выключен");s.title=soundEnabled?"Звук включён":"Звук выключен";}if(v){v.textContent=vibrationEnabled?"📳":"📴";v.classList.toggle("muted",!vibrationEnabled);v.setAttribute("aria-label",vibrationEnabled?"Вибрация включена":"Вибрация выключена");v.title=vibrationEnabled?"Вибрация включена":"Вибрация выключена";}}
@@ -78,11 +78,9 @@ function toast(message){
  setTimeout(()=>el.classList.remove("show"),2600);
 }
 function render(){
- $("balance").textContent=fmt(balance);
- $("bet").textContent=fmt(bet);
- $("bet-minus").disabled=busy||bet<=10;
- $("bet-plus").disabled=busy||bet>=1000;
- $("spin").disabled=busy;
+ $("balance").textContent=fmt(spins);
+ $("points").textContent=fmt(points);
+ $("spin").disabled=busy||spins<1;
 }
 async function api(path,body){
  const response=await fetch(path,{
@@ -98,7 +96,7 @@ async function init(){
  $("player-name").textContent=tg?.initDataUnsafe?.user?.first_name||"PLAYER";
  try{
   const data=await api("/api/me");
-  balance=data.coins;
+  spins=data.spins;points=data.points;
   render();
  }catch(error){
   $("balance").textContent="—";
@@ -183,12 +181,10 @@ function showWinningLines(lines){
   }
  }
 }
-$("bet-minus").addEventListener("click",()=>{if(!busy){bet=Math.max(10,bet-10);render();}});
-$("bet-plus").addEventListener("click",()=>{if(!busy){bet=Math.min(1000,bet+10);render();}});
 $("spin").addEventListener("click",async()=>{
  if(busy)return;
  if(!tg?.initData){toast(tr("openTelegram"));return;}
- if(balance<bet){toast(tr("insufficient"));return;}
+ if(spins<1){toast("Нет спинов. Забери ежедневный бонус!");return;}
  busy=true;
  render();
  showWinningLines([]);
@@ -197,9 +193,9 @@ $("spin").addEventListener("click",async()=>{
  const strips=startReels();
  if(soundEnabled){audio();startSpinSound();}
  try{
-  const cherryBoostPending=localStorage.getItem("iaaras2_cherry_boost_used")!=="1";
-  const data=await api("/api/spin",{bet,requestId:crypto.randomUUID(),cherryBoost:cherryBoostPending});
-  if(cherryBoostPending)localStorage.setItem("iaaras2_cherry_boost_used","1");
+  
+  const data=await api("/api/spin",{requestId:crypto.randomUUID()});
+  
   if(!Array.isArray(data.grid)||data.grid.length!==3||data.grid.some(row=>!Array.isArray(row)||row.length!==3))throw new Error(tr("badGrid"));
   await wait(Math.max(0,900-(Date.now()-spinStartedAt)));
   for(let col=0;col<3;col++){
@@ -209,12 +205,12 @@ $("spin").addEventListener("click",async()=>{
   }
   stopSpinSound();
   showWinningLines(data.winningLines);
-  balance=data.coins;
+  spins=data.spins;points=data.points;
   if(data.winningLines?.length){
    if(soundEnabled)winSound();
    vibrate([90,45,150]);
    const labels=data.winningLines.map(line=>[tr("upper"),tr("middle"),tr("lower"),tr("diagDown"),tr("diagUp")][line.id]).join(", ");
-   $("result").textContent=tr("win")+" +"+fmt(data.payout)+" · "+labels;
+   $("result").textContent=tr("win")+" +"+fmt(data.payout)+" Points · "+labels;
   }else{
    $("result").textContent=tr("next");
   }
@@ -242,18 +238,20 @@ async function openTop(){
 $("nav-top").addEventListener("click",openTop);
 $("top-modal").addEventListener("click",event=>{if(event.target===$("top-modal"))$("top-modal").classList.add("hidden");});
 document.querySelectorAll("[data-close-top]").forEach(button=>button.addEventListener("click",()=>$("top-modal").classList.add("hidden")));
-function openShop(){$("shop-modal").classList.remove("hidden");}
-$("shop-open").addEventListener("click",openShop);
-$("nav-shop").addEventListener("click",openShop);
-document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>$("shop-modal").classList.add("hidden")));
-$("shop-modal").addEventListener("click",event=>{if(event.target===$("shop-modal"))$("shop-modal").classList.add("hidden");});
-document.querySelectorAll("[data-pack]").forEach(button=>button.addEventListener("click",async()=>{
- try{
-  const data=await api("/api/invoice",{product:button.dataset.pack});
-  if(data.invoiceLink)tg.openInvoice(data.invoiceLink,status=>{if(status==="paid")init();else if(status==="failed")toast(tr("paidFail"));});
- }catch(error){toast(error.message);}
-}));
-$("nav-bonus").addEventListener("click",()=>toast(tr("bonuses")));
+function openPoints(){$("points-modal").classList.remove("hidden");$("points-total").textContent=fmt(points);}
+$("nav-shop").addEventListener("click",openPoints);
+$("points-modal").addEventListener("click",event=>{if(event.target===$("points-modal"))$("points-modal").classList.add("hidden");});
+document.querySelectorAll("[data-close-points]").forEach(button=>button.addEventListener("click",()=>$("points-modal").classList.add("hidden")));
+async function openBonus(){
+ $("bonus-modal").classList.remove("hidden");
+ $("bonus-status").textContent="ЗАГРУЗКА…";
+ try{const data=await api("/api/bonus");spins=data.spins;render();$("bonus-streak").textContent=data.claimed?data.streak:data.nextDay-1;$("bonus-reward").textContent=data.claimed?"Бонус уже получен сегодня":"Сегодня: +"+data.bonusSpins+" спинов";$("bonus-claim").disabled=data.claimed;$("bonus-claim").textContent=data.claimed?"УЖЕ ПОЛУЧЕНО":"ЗАБРАТЬ БОНУС";$("bonus-status").textContent=data.claimed?"Возвращайся завтра за новым бонусом":"Не пропускай дни — серия продолжается до 65 спинов";}
+ catch(error){$("bonus-status").textContent=error.message||"Не удалось загрузить бонус";}
+}
+$("nav-bonus").addEventListener("click",openBonus);
+$("bonus-claim").addEventListener("click",async()=>{const button=$("bonus-claim");button.disabled=true;try{const data=await api("/api/bonus/claim",{});spins=data.spins;points=data.points;render();$("bonus-streak").textContent=data.streak;$("bonus-reward").textContent="Получено: +"+data.amount+" спинов";$("bonus-status").textContent="Отлично! Следующий бонус будет больше, если зайдёшь завтра." ;button.textContent="ПОЛУЧЕНО";}catch(error){toast(error.message);button.disabled=false;openBonus();}});
+$("bonus-modal").addEventListener("click",event=>{if(event.target===$("bonus-modal"))$("bonus-modal").classList.add("hidden");});
+document.querySelectorAll("[data-close-bonus]").forEach(button=>button.addEventListener("click",()=>$("bonus-modal").classList.add("hidden")));
 $("nav-profile").addEventListener("click",()=>$("rules-modal").classList.remove("hidden"));
 $("rules-modal").addEventListener("click",event=>{if(event.target===$("rules-modal"))$("rules-modal").classList.add("hidden");});
 document.querySelectorAll("[data-close-rules]").forEach(button=>button.addEventListener("click",()=>$("rules-modal").classList.add("hidden")));
