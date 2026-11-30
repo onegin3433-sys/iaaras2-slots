@@ -70,6 +70,6 @@ jobs:
           jq -e '.ok == true' webhook-result.json
           curl --fail --silent --show-error "https://api.telegram.org/bot${BOT_TOKEN}/setChatMenuButton" \
             -H "Content-Type: application/json" \
-            -d "$(jq -n --arg url "$APP_URL" '{menu_button:{type:"web_app",text:"🎰 Играть",web_app:{url:$url}}}')" | tee menu-result.json
+            -d "$(jq -n --arg url "$APP_URL" '{menu_button:{type:"web_app",text:"Play ▶️",web_app:{url:$url}}}')" | tee menu-result.json
           jq -e '.ok == true' menu-result.json
           echo "Telegram webhook and Mini App menu button configured."
