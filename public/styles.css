@@ -1145,36 +1145,41 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 .rules-symbol img[src*="lemon-slot"]{object-fit:contain!important;border-radius:0!important;}
 
 
-/* Lightweight cyberpunk smoke ambience. Keep it on its own composited layer
-   so it cannot sit behind the body background or repaint the slot reels. */
-body{position:relative;isolation:isolate;overflow-x:hidden}
+/* Visible, slow cyberpunk smoke. Kept behind the app and isolated from reel animation. */
+html{background:#0c0816}
+body{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#0c0816)}
 body::before,body::after{
- content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ content:"";position:fixed;inset:-18%;z-index:0;display:block;pointer-events:none;
  background:
-  radial-gradient(ellipse 42% 34% at 12% 82%,rgba(0,231,255,.25),transparent 74%),
-  radial-gradient(ellipse 46% 38% at 88% 72%,rgba(219,35,255,.23),transparent 74%),
-  radial-gradient(ellipse 38% 30% at 54% 18%,rgba(106,73,255,.20),transparent 76%);
- opacity:.9;transform:translate3d(-2%,1%,0) scale(1.08);
- will-change:transform,opacity;
- animation:cyber-smoke-drift 24s ease-in-out infinite alternate;
+  radial-gradient(ellipse 18% 38% at 12% 72%,rgba(0,238,255,.48) 0%,rgba(0,238,255,.18) 38%,transparent 72%),
+  radial-gradient(ellipse 16% 42% at 32% 88%,rgba(0,190,255,.34) 0%,rgba(0,190,255,.12) 42%,transparent 72%),
+  radial-gradient(ellipse 20% 44% at 76% 76%,rgba(230,40,255,.44) 0%,rgba(230,40,255,.16) 42%,transparent 74%),
+  radial-gradient(ellipse 17% 38% at 92% 48%,rgba(255,45,190,.34) 0%,rgba(255,45,190,.12) 42%,transparent 72%),
+  radial-gradient(ellipse 25% 24% at 52% 28%,rgba(112,74,255,.28),transparent 74%);
+ filter:blur(24px) saturate(1.35);
+ opacity:.88;mix-blend-mode:screen;
+ transform:translate3d(-2%,2%,0) scale(1.04);
+ animation:cyber-smoke-flow 18s ease-in-out infinite alternate;
 }
 body::after{
  background:
-  radial-gradient(ellipse 34% 42% at 28% 58%,rgba(255,45,190,.19),transparent 74%),
-  radial-gradient(ellipse 38% 42% at 92% 34%,rgba(0,214,255,.20),transparent 76%),
-  radial-gradient(ellipse 42% 34% at 48% 96%,rgba(137,61,255,.20),transparent 76%);
- opacity:.78;transform:translate3d(2%,-1%,0) scale(1.1);
- animation:cyber-smoke-drift-two 31s ease-in-out infinite alternate;
+  radial-gradient(ellipse 12% 36% at 24% 38%,rgba(0,220,255,.30),transparent 74%),
+  radial-gradient(ellipse 15% 40% at 62% 86%,rgba(176,65,255,.38),transparent 74%),
+  radial-gradient(ellipse 14% 34% at 84% 22%,rgba(255,55,195,.34),transparent 74%),
+  radial-gradient(ellipse 26% 18% at 48% 62%,rgba(65,115,255,.22),transparent 76%);
+ opacity:.72;filter:blur(32px) saturate(1.4);
+ animation:cyber-smoke-flow-two 25s ease-in-out infinite alternate;
 }
 .app{position:relative;z-index:1}
-@keyframes cyber-smoke-drift{
- 0%{transform:translate3d(-3%,2%,0) scale(1.08)}
- 100%{transform:translate3d(3%,-2%,0) scale(1.14)}
+@keyframes cyber-smoke-flow{
+ 0%{transform:translate3d(-4%,3%,0) scale(1.02) rotate(-2deg)}
+ 50%{transform:translate3d(2%,-2%,0) scale(1.10) rotate(1deg)}
+ 100%{transform:translate3d(5%,1%,0) scale(1.06) rotate(3deg)}
 }
-@keyframes cyber-smoke-drift-two{
- 0%{transform:translate3d(3%,-2%,0) scale(1.1)}
- 100%{transform:translate3d(-3%,2%,0) scale(1.16)}
+@keyframes cyber-smoke-flow-two{
+ 0%{transform:translate3d(4%,-3%,0) scale(1.08) rotate(2deg)}
+ 100%{transform:translate3d(-5%,3%,0) scale(1.02) rotate(-3deg)}
 }
 @media(prefers-reduced-motion:reduce){
- body::before,body::after{animation:none;will-change:auto}
+ body::before,body::after{animation:none}
 }
