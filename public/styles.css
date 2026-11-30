@@ -856,3 +856,13 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 .points-panel .points-coin{width:20px;height:20px;vertical-align:-5px}
 .top-row .points-coin,.referral-player .points-coin{width:17px;height:17px;vertical-align:-4px}
 #result .points-coin{width:20px;height:20px;vertical-align:-5px}
+
+
+/* Brief floating win reward: transparent, coin-led, no banner. */
+.reels{position:relative}
+.win-float{position:absolute;z-index:12;left:50%;top:48%;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-35%) scale(.65);font-size:clamp(25px,7vw,38px);font-weight:1000;letter-spacing:.5px;color:#ffe58a;-webkit-text-stroke:.35px #fff3c2;text-shadow:0 0 5px #fff,0 0 13px #ffc83d,0 0 27px #ff9f1c;filter:drop-shadow(0 3px 3px #000b)}
+.win-float img{width:1em;height:1em;object-fit:contain;filter:drop-shadow(0 0 8px #43fff0)}
+.win-float span{font-size:.52em;color:#9efff4;letter-spacing:2px}
+.win-float.show{animation:win-reward-pop 1.5s cubic-bezier(.16,.8,.25,1) both}
+@keyframes win-reward-pop{0%{opacity:0;transform:translate(-50%,-15%) scale(.45)}15%{opacity:1;transform:translate(-50%,-55%) scale(1.16)}28%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1;transform:translate(-50%,-105%) scale(1)}100%{opacity:0;transform:translate(-50%,-145%) scale(.92)}}
+@media(prefers-reduced-motion:reduce){.win-float.show{animation:none;opacity:1;transform:translate(-50%,-50%)}}
