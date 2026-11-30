@@ -1112,3 +1112,24 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
  .balance-card .balance-main,.balance-card .points-panel{min-height:80px;padding:10px 9px}
  .balance-card .balance-main strong,.balance-card .points-panel strong{font-size:21px}
 }
+
+
+/* Equal-size dashboard tiles: split the available card width exactly in half. */
+.balance-card{
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ align-items:stretch;
+}
+.balance-card .balance-main,
+.balance-card .points-panel{
+ width:100%;
+ min-width:0;
+ height:88px;
+ min-height:88px;
+ box-sizing:border-box;
+}
+@media(max-width:370px){
+ .balance-card{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .balance-card .balance-main,.balance-card .points-panel{
+  width:100%;height:80px;min-height:80px;
+ }
+}
