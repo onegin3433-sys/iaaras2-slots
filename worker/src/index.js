@@ -25,9 +25,10 @@ async function webhook(req,env){if(!env.WEBHOOK_SECRET||req.headers.get("X-Teleg
 async function route(req,env){const url=new URL(req.url),path=url.pathname;if(path==="/telegram/webhook"&&req.method==="POST")return webhook(req,env);if(path==="/api/health")return json({ok:true,app:"IAARAS2 SLOTS"});if(path.startsWith("/api/")){const u=await auth(req,env);if(!u)return json({error:"Unauthorized"},401);const rewardSpins=await ensureUser(env,u);const id=String(u.id);
 if(path==="/api/me"&&req.method==="GET"){const r=await env.DB.prepare("SELECT spins,points,vip_active FROM users WHERE telegram_id=?").bind(id).first();return json({spins:r.spins,points:r.points,vip:!!r.vip_active,rewardSpins})}
 if(path==="/api/referral/register"&&req.method==="POST"){
- const b=await req.json().catch(()=>({}));
+ // The inviter is trusted only when it was recorded by the Telegram /start webhook.
+ // Never accept referrer IDs supplied by the Mini App client.
  const pending=await env.DB.prepare("SELECT referrer_id FROM pending_referrals WHERE referred_id=?").bind(id).first();
- const referrerId=String(b.referrerId||pending?.referrer_id||"");
+ const referrerId=String(pending?.referrer_id||"");
  if(!referrerId)return json({rewarded:false,reason:"no_pending_referral"});
  if(!/^\d{1,24}$/.test(referrerId)||referrerId===id){await env.DB.prepare("DELETE FROM pending_referrals WHERE referred_id=?").bind(id).run();return json({rewarded:false,reason:"invalid_referrer"});}
  const referrer=await env.DB.prepare("SELECT telegram_id FROM users WHERE telegram_id=?").bind(referrerId).first();
