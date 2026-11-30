@@ -272,7 +272,23 @@ $("nav-bonus").addEventListener("click",openBonus);
 $("bonus-claim").addEventListener("click",async()=>{const button=$("bonus-claim");button.disabled=true;try{const data=await api("/api/bonus/claim",{});spins=data.spins;points=data.points;render();$("bonus-streak").textContent=data.streak;$("bonus-reward").textContent="Получено: +"+data.amount+" спинов";$("bonus-status").textContent="Отлично! Следующий бонус будет больше, если зайдёшь завтра." ;button.textContent="ПОЛУЧЕНО";rewardToast(data.amount);}catch(error){toast(error.message);button.disabled=false;openBonus();}});
 $("bonus-modal").addEventListener("click",event=>{if(event.target===$("bonus-modal"))$("bonus-modal").classList.add("hidden");});
 document.querySelectorAll("[data-close-bonus]").forEach(button=>button.addEventListener("click",()=>$("bonus-modal").classList.add("hidden")));
-$("nav-profile").addEventListener("click",()=>$("rules-modal").classList.remove("hidden"));
+$("nav-profile").addEventListener("click",()=>$("profile-modal").classList.remove("hidden"));
+$("profile-modal").addEventListener("click",event=>{if(event.target===$("profile-modal"))$("profile-modal").classList.add("hidden");});
+document.querySelectorAll("[data-close-profile]").forEach(button=>button.addEventListener("click",()=>$("profile-modal").classList.add("hidden")));
+$("profile-rules").addEventListener("click",()=>{$("profile-modal").classList.add("hidden");$("rules-modal").classList.remove("hidden");});
+async function openStats(){
+ $("profile-modal").classList.add("hidden");
+ $("stats-modal").classList.remove("hidden");
+ const box=$("stats-content");box.innerHTML='<div class="top-loading">ЗАГРУЗКА…</div>';
+ try{
+  const d=await api("/api/stats");
+  const items=[["ОСТАЛОСЬ СПИНОВ",fmt(d.spins)],["IAARAS2 POINTS",fmt(d.points)],["ВСЕГО СПИНОВ",fmt(d.totalSpins)],["ВЫИГРЫШНЫХ СПИНОВ",fmt(d.wins)],["ВСЕГО ВЫИГРАНО",fmt(d.totalWon)+" Points"],["КРУПНЕЙШИЙ ВЫИГРЫШ",fmt(d.biggestWin)+" Points"]];
+  box.innerHTML=items.map(([label,value])=>'<div class="stats-item"><small>'+label+'</small><b>'+value+'</b></div>').join("");
+ }catch(error){box.innerHTML='<div class="top-empty">'+escapeHTML(error.message||"Не удалось загрузить статистику")+'</div>';}
+}
+$("profile-stats").addEventListener("click",openStats);
+$("stats-modal").addEventListener("click",event=>{if(event.target===$("stats-modal"))$("stats-modal").classList.add("hidden");});
+document.querySelectorAll("[data-close-stats]").forEach(button=>button.addEventListener("click",()=>$("stats-modal").classList.add("hidden")));
 $("rules-modal").addEventListener("click",event=>{if(event.target===$("rules-modal"))$("rules-modal").classList.add("hidden");});
 document.querySelectorAll("[data-close-rules]").forEach(button=>button.addEventListener("click",()=>$("rules-modal").classList.add("hidden")));
 const soundButton=$("sound-toggle");
