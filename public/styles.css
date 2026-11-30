@@ -658,3 +658,21 @@ body{
 .rules-joker{margin-top:14px;padding:13px;border:1px solid #b34bff66;border-radius:13px;background:#211333;color:#e5d7f7;font-size:13px;line-height:1.5}
 .rules-footnote{margin:14px 2px 0;color:#91a0b8;font-size:11px;line-height:1.5}
 @media(max-width:380px){.rules-card{padding:20px 14px}.rules-symbols{gap:6px}.rules-symbol{padding:8px 2px}.rules-symbol span{font-size:10px}}
+
+
+/* Rules payout icons: show only the circular portrait medallions, not square image backplates.
+   Cherry, grape and Joker already have the correct appearance and remain untouched. */
+.rules-symbol:nth-child(2) img,
+.rules-symbol:nth-child(4) img,
+.rules-symbol:nth-child(5) img,
+.rules-symbol:nth-child(6) img,
+.rules-symbol:nth-child(7) img{
+ width:clamp(42px,13vw,68px)!important;
+ height:clamp(42px,13vw,68px)!important;
+ aspect-ratio:1/1!important;
+ object-fit:cover!important;
+ object-position:center!important;
+ border-radius:50%!important;
+ clip-path:circle(50% at 50% 50%)!important;
+ -webkit-clip-path:circle(50% at 50% 50%)!important;
+}
