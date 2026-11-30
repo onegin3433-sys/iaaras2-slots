@@ -732,3 +732,12 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 .app{position:relative;isolation:isolate}
 .app:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 54%,rgba(27,65,108,.13),transparent 55%)}
 .machine{background:radial-gradient(ellipse at 50% 0%,rgba(57,41,104,.56),transparent 55%),linear-gradient(155deg,#101a31 0%,#111126 48%,#1b0d26 100%)!important;border-color:#4a8fa7!important;box-shadow:0 0 0 1px #a43b9b22,0 18px 44px #000b,0 0 30px #3b9eb522,inset 0 1px #ffffff16!important}
+
+/* Daily bonus and separate Iaaras2 Points display */
+.bonus-streak,.bonus-reward{margin:14px 0;padding:14px;border:1px solid #31f5ff66;border-radius:13px;background:linear-gradient(120deg,#10233a,#24122f);text-align:center;color:#dffaff}
+.bonus-streak b{color:#ff72e6;font-size:22px}
+.bonus-reward{font-size:20px;font-weight:900;color:#b8fbff}
+.bonus-ladder{margin-top:14px;padding:12px;border-radius:12px;background:#0b1222;color:#a9bad4;font-size:12px;line-height:1.8;text-align:center}
+#bonus-claim{width:100%;margin:8px 0}
+#bonus-claim:disabled{opacity:.55}
+.balance-card .coin-label b{color:#b8fbff;font-size:16px;margin-left:4px}
