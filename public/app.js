@@ -74,11 +74,11 @@ function localizeExtended(){
  const set=(sel,key)=>{const e=document.querySelector(sel);if(e)e.textContent=xt(key)};
  set(".brand small","brand");set(".hero .eyebrow","heroEyebrow");set(".machine-top > span","jackpot");set(".live-dot","live");set(".points-panel > span","pointsWins");set("#spin > span","spinButton");set(".bonus-ladder","ladder");
  set("#points-modal h2","shopHeading");set("#points-modal > .modal-card > p.muted","shopDesc");set("#points-modal .legal","payLegal");
- set("#bonus-modal h2","bonusTitle");set("#bonus-modal > .modal-card > p.muted","bonusDesc");set(".bonus-streak","streak");set(".bonus-daily-label","daily");set("#bonus-claim","claimButton");
+ set("#bonus-modal h2","bonusTitle");set("#bonus-modal > .modal-card > p.muted","bonusDesc");const streak=document.querySelector(".bonus-streak");if(streak&&streak.firstChild)streak.firstChild.nodeValue=xt("streak")+" ";set(".bonus-daily-label","daily");set("#bonus-claim","claimButton");
  const tasks=["subscribe","subscribe2","join","bot"];
  document.querySelectorAll(".bonus-task-card .bonus-task-heading b").forEach((e,i)=>{if(tasks[i])e.textContent=xt(tasks[i])});
  document.querySelectorAll(".bonus-task-card .bonus-task-heading small").forEach(e=>e.textContent=xt("oneTime"));
- set(".referral-invite-title","invite");set("#referrals-modal h2","refTitle");set("#stats-modal h2","statsTitle");set("#referrals-modal .referral-list-title","yourPlayers");
+ set(".referral-invite-title","invite");const inviteText=document.querySelector(".referral-invite-card p");if(inviteText)inviteText.innerHTML=xt("refExplain");set("#referrals-modal h2","refTitle");set("#stats-modal h2","statsTitle");set("#referrals-modal .referral-list-title","yourPlayers");
  document.querySelectorAll(".bonus-channel-link").forEach((e,i)=>e.textContent=xt(i===2?"goChat":i===3?"goBot":"goChannel"));
  document.querySelectorAll(".bonus-task-check").forEach((e,i)=>e.textContent=xt(i===2?"checkJoin":i===3?"claim30":"check"));
  set("#top-modal h2","topTitle");
