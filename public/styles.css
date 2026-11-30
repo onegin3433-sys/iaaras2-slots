@@ -741,3 +741,8 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 #bonus-claim{width:100%;margin:8px 0}
 #bonus-claim:disabled{opacity:.55}
 .balance-card .coin-label b{color:#b8fbff;font-size:16px;margin-left:4px}
+
+/* Reward notification: prominent animated spin-award banner */
+.toast.reward-toast{z-index:1000;bottom:calc(104px + env(safe-area-inset-bottom));min-width:min(310px,90vw);padding:17px 22px;border:1px solid #ffe08a;border-radius:16px;background:linear-gradient(115deg,#56310b,#a65b12 48%,#55300c);color:#fff7d6;font-size:clamp(14px,4vw,17px);font-weight:1000;letter-spacing:.35px;text-align:center;box-shadow:0 0 0 1px #ffcf6a44,0 8px 35px #ff9f1c66,0 0 24px #ffcf6a55;transform:translate(-50%,35px) scale(.82);opacity:0;}
+.toast.reward-toast.show{animation:spin-reward-pop .42s cubic-bezier(.16,1.4,.4,1) forwards;}
+@keyframes spin-reward-pop{0%{opacity:0;transform:translate(-50%,35px) scale(.72)}70%{opacity:1;transform:translate(-50%,-5px) scale(1.04)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
