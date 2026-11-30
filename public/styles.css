@@ -951,3 +951,36 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
  .result{min-height:19px;font-size:7px}
  .bottom-nav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
 }
+
+
+/* Fix: the reel viewport must stay exactly three symbols tall.
+   The paylines SVG is an overlay and must not stretch the reel area vertically. */
+@media (max-width:700px) and (max-height:950px){
+ .machine{min-height:0}
+ .reels{
+  flex:0 0 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  align-self:stretch;
+  align-items:stretch;
+  overflow:hidden!important;
+  margin:8px 0 7px!important;
+ }
+ .reels .reel{
+  --cell-height:clamp(54px,15vw,68px)!important;
+  height:calc(var(--cell-height)*3)!important;
+  min-height:calc(var(--cell-height)*3)!important;
+  max-height:calc(var(--cell-height)*3)!important;
+ }
+ .reels .reel-strip{height:auto!important;min-height:0!important}
+ .reels .reel-cell{
+  flex:0 0 var(--cell-height)!important;
+  height:var(--cell-height)!important;
+  min-height:var(--cell-height)!important;
+ }
+ .reels .paylines{
+  position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;
+  max-height:100%!important;margin:0!important;
+ }
+}
