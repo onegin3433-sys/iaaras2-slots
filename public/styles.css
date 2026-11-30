@@ -870,3 +870,8 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 
 /* Premium VIP highlight in leaderboards */
 .top-row-vip{position:relative;overflow:hidden;border-color:#d6ad58;background:linear-gradient(105deg,#51351f 0%,#38213f 48%,#21152f 100%);box-shadow:0 0 12px #e6b75b35,inset 0 1px #fff2}.top-row-vip:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#fff0a8,#d69a39,#fff0a8);box-shadow:0 0 10px #ffd36b}.top-row-vip .top-rank{color:#ffe49a;text-shadow:0 0 8px #f4c45c80}.top-row-vip .top-player b{display:flex;align-items:center;gap:6px;min-width:0}.top-vip-badge{display:inline-flex;align-items:center;gap:3px;flex:none;padding:3px 6px;border:1px solid #e8c36c;border-radius:20px;background:linear-gradient(110deg,#f3d88b,#bd8538);color:#39213b;font-size:8px;font-weight:1000;letter-spacing:.5px;line-height:1;text-shadow:none;box-shadow:0 0 9px #f4cc6a55}
+
+/* VIP status beside the player name on the home screen */
+.header-vip-badge{display:inline-flex;align-items:center;gap:3px;padding:4px 7px;border:1px solid #e8c36c;border-radius:20px;background:linear-gradient(110deg,#f3d88b,#bd8538);color:#39213b;font-size:8px;font-weight:1000;letter-spacing:.55px;line-height:1;white-space:nowrap;box-shadow:0 0 10px #f4cc6a66;text-shadow:none}
+.header-vip-badge[hidden]{display:none}
+.profile:has(.header-vip-badge:not([hidden])){gap:6px}
