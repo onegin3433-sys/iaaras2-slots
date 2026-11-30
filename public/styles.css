@@ -1145,40 +1145,62 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 .rules-symbol img[src*="lemon-slot"]{object-fit:contain!important;border-radius:0!important;}
 
 
-/* CYBERPUNK SMOKE — dedicated fixed layer, independent from reels and app layout. */
-html{background:#080611!important}
-body{position:relative;isolation:isolate;overflow-x:hidden;background:transparent!important}
-.cyber-smoke{
- position:fixed!important;inset:0!important;z-index:0!important;display:block!important;
- pointer-events:none!important;overflow:hidden!important;opacity:1!important;
- background:
-  radial-gradient(ellipse 42% 34% at 2% 48%,rgba(0,245,255,.62),transparent 74%),
-  radial-gradient(ellipse 36% 42% at 100% 58%,rgba(255,35,205,.58),transparent 72%),
-  radial-gradient(ellipse 44% 30% at 50% 2%,rgba(139,55,255,.46),transparent 75%),
-  radial-gradient(ellipse 38% 30% at 48% 100%,rgba(0,160,255,.38),transparent 76%);
- animation:smoke-drift 13s ease-in-out infinite alternate!important;
+/* CYBERPUNK SMOKE v4: paint the animated fog on the app surface itself.
+   This avoids WebView stacking/compositing issues with fixed pseudo-elements. */
+html,body{background:#080611!important}
+body{background:radial-gradient(ellipse at 50% 0%,#211536 0%,#080611 72%)!important}
+.app{
+ position:relative!important;
+ isolation:isolate!important;
+ background-color:transparent!important;
+ background-image:
+  radial-gradient(ellipse 52% 38% at 0% 38%,rgba(0,238,255,.52) 0%,rgba(0,238,255,.18) 45%,transparent 78%),
+  radial-gradient(ellipse 48% 42% at 100% 58%,rgba(255,35,205,.48) 0%,rgba(255,35,205,.16) 48%,transparent 78%),
+  radial-gradient(ellipse 56% 34% at 52% 0%,rgba(140,55,255,.42) 0%,transparent 76%),
+  radial-gradient(ellipse 44% 34% at 48% 100%,rgba(0,170,255,.34) 0%,transparent 78%)!important;
+ background-size:150% 150%,150% 150%,160% 160%,150% 150%!important;
+ background-position:0% 50%,100% 50%,50% 0%,50% 100%!important;
+ animation:app-smoke-base 18s ease-in-out infinite alternate!important;
 }
-.cyber-smoke:before,.cyber-smoke:after{
- content:"";position:absolute;inset:-22%;display:block;
+.app:before,.app:after{
+ content:""!important;
+ display:block!important;
+ position:absolute!important;
+ inset:-8%!important;
+ z-index:-1!important;
+ pointer-events:none!important;
+ border-radius:inherit!important;
  background:
-  radial-gradient(ellipse 18% 44% at 15% 65%,rgba(0,238,255,.78),transparent 70%),
-  radial-gradient(ellipse 16% 40% at 35% 82%,rgba(40,100,255,.58),transparent 72%),
-  radial-gradient(ellipse 20% 46% at 78% 66%,rgba(245,35,210,.72),transparent 72%),
-  radial-gradient(ellipse 15% 38% at 91% 35%,rgba(255,70,170,.62),transparent 72%),
-  radial-gradient(ellipse 22% 30% at 52% 38%,rgba(145,65,255,.48),transparent 74%);
- filter:blur(17px) saturate(1.7);
- animation:smoke-cloud-one 17s ease-in-out infinite alternate;
+  radial-gradient(ellipse 19% 46% at 12% 66%,rgba(0,245,255,.72),transparent 72%),
+  radial-gradient(ellipse 18% 42% at 35% 88%,rgba(30,120,255,.56),transparent 74%),
+  radial-gradient(ellipse 21% 48% at 80% 65%,rgba(245,35,215,.68),transparent 73%),
+  radial-gradient(ellipse 16% 40% at 91% 30%,rgba(255,65,180,.58),transparent 73%),
+  radial-gradient(ellipse 25% 32% at 53% 38%,rgba(150,65,255,.5),transparent 76%)!important;
+ filter:blur(19px) saturate(1.8)!important;
+ opacity:1!important;
+ animation:app-smoke-cloud 15s ease-in-out infinite alternate!important;
 }
-.cyber-smoke:after{
+.app:after{
  background:
-  radial-gradient(ellipse 13% 38% at 25% 28%,rgba(0,230,255,.62),transparent 72%),
-  radial-gradient(ellipse 17% 42% at 67% 78%,rgba(190,55,255,.66),transparent 72%),
-  radial-gradient(ellipse 15% 36% at 84% 18%,rgba(255,50,195,.62),transparent 72%);
- filter:blur(23px) saturate(1.8);
- animation:smoke-cloud-two 22s ease-in-out infinite alternate;
+  radial-gradient(ellipse 15% 40% at 25% 24%,rgba(0,230,255,.58),transparent 74%),
+  radial-gradient(ellipse 18% 44% at 68% 80%,rgba(190,55,255,.62),transparent 74%),
+  radial-gradient(ellipse 16% 38% at 86% 16%,rgba(255,50,195,.58),transparent 74%)!important;
+ filter:blur(25px) saturate(1.9)!important;
+ animation:app-smoke-cloud-two 21s ease-in-out infinite alternate!important;
 }
-.app{position:relative;z-index:1}
-@keyframes smoke-drift{from{background-position:0 0,0 0,0 0,0 0}to{background-position:8% -5%, -7% 6%, 4% 8%, -5% -7%}}
-@keyframes smoke-cloud-one{from{transform:translate3d(-4%,2%,0) scale(.96) rotate(-3deg)}to{transform:translate3d(5%,-3%,0) scale(1.08) rotate(4deg)}}
-@keyframes smoke-cloud-two{from{transform:translate3d(5%,-4%,0) scale(1.05) rotate(3deg)}to{transform:translate3d(-5%,4%,0) scale(.98) rotate(-4deg)}}
-@media(prefers-reduced-motion:reduce){.cyber-smoke,.cyber-smoke:before,.cyber-smoke:after{animation:none!important}}
+.app>*{position:relative;z-index:1}
+@keyframes app-smoke-base{
+ from{background-position:0% 50%,100% 50%,50% 0%,50% 100%}
+ to{background-position:18% 35%,82% 65%,58% 18%,42% 82%}
+}
+@keyframes app-smoke-cloud{
+ from{transform:translate3d(-3%,2%,0) scale(.96) rotate(-2deg)}
+ to{transform:translate3d(4%,-3%,0) scale(1.07) rotate(3deg)}
+}
+@keyframes app-smoke-cloud-two{
+ from{transform:translate3d(4%,-3%,0) scale(1.04) rotate(2deg)}
+ to{transform:translate3d(-4%,3%,0) scale(.98) rotate(-3deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .app,.app:before,.app:after{animation:none!important}
+}
