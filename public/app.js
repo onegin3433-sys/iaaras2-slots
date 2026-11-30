@@ -247,7 +247,9 @@ document.querySelectorAll("[data-pack]").forEach(button=>button.addEventListener
  }catch(error){toast(error.message);}
 }));
 $("nav-bonus").addEventListener("click",()=>toast(tr("bonuses")));
-$("nav-profile").addEventListener("click",()=>toast(tr("profileSoon")));
+$("nav-profile").addEventListener("click",()=>$("rules-modal").classList.remove("hidden"));
+$("rules-modal").addEventListener("click",event=>{if(event.target===$("rules-modal"))$("rules-modal").classList.add("hidden");});
+document.querySelectorAll("[data-close-rules]").forEach(button=>button.addEventListener("click",()=>$("rules-modal").classList.add("hidden")));
 const soundButton=$("sound-toggle");
 soundButton.addEventListener("click",()=>{
  soundEnabled=!soundEnabled;
