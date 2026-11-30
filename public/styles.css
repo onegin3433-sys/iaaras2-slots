@@ -1143,3 +1143,37 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 /* Lemon portrait uses its own transparent neon-ring artwork. Keep the whole ring visible. */
 .reels .reel-cell .lemon-symbol-image{width:86%!important;height:86%!important;max-width:100%!important;max-height:100%!important;aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important;clip-path:none!important;-webkit-clip-path:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;}
 .rules-symbol img[src*="lemon-slot"]{object-fit:contain!important;border-radius:0!important;}
+
+
+/* Cyberpunk vapor ambience — decorative background only; game UI and reels stay untouched. */
+body{position:relative;isolation:isolate;overflow-x:hidden}
+body::before,body::after{
+ content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(ellipse 24% 38% at 18% 82%,rgba(0,231,255,.19),transparent 72%),
+  radial-gradient(ellipse 30% 42% at 78% 72%,rgba(219,35,255,.18),transparent 72%),
+  radial-gradient(ellipse 25% 35% at 55% 22%,rgba(106,73,255,.16),transparent 74%);
+ filter:blur(32px);opacity:.85;transform:translate3d(0,0,0);
+ animation:cyber-smoke-drift 19s ease-in-out infinite alternate;
+}
+body::after{
+ background:
+  radial-gradient(ellipse 18% 32% at 30% 55%,rgba(255,45,190,.13),transparent 72%),
+  radial-gradient(ellipse 22% 36% at 88% 38%,rgba(0,214,255,.14),transparent 74%),
+  radial-gradient(ellipse 28% 30% at 48% 92%,rgba(137,61,255,.16),transparent 74%);
+ filter:blur(46px);opacity:.72;
+ animation:cyber-smoke-drift-two 25s ease-in-out infinite alternate;
+}
+.app{position:relative;z-index:1}
+@keyframes cyber-smoke-drift{
+ 0%{transform:translate3d(-3%,2%,0) scale(1) rotate(-2deg)}
+ 50%{transform:translate3d(2%,-2%,0) scale(1.08) rotate(2deg)}
+ 100%{transform:translate3d(4%,1%,0) scale(1.03) rotate(-1deg)}
+}
+@keyframes cyber-smoke-drift-two{
+ 0%{transform:translate3d(3%,-2%,0) scale(1.05) rotate(2deg)}
+ 100%{transform:translate3d(-4%,3%,0) scale(1.12) rotate(-3deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after{animation:none}
+}
