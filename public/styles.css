@@ -1255,3 +1255,22 @@ body{background:radial-gradient(ellipse at 50% 0%,#211536 0%,#080611 72%)!import
 /* Keep payline strokes behind reel symbols, while above the smoke layer. */
 .reels>.paylines{z-index:1!important;pointer-events:none}
 .reels>.reel{z-index:2!important}
+
+
+/* Performance pass: keep reel motion on the compositor; avoid per-frame filters. */
+.reels .reel-strip.spinning .reel-cell{
+ animation:reel-cell-light-motion .18s linear infinite!important;
+ filter:none!important;
+ will-change:transform,opacity;
+}
+@keyframes reel-cell-light-motion{
+ 0%{transform:translate3d(0,-2px,0);opacity:.88}
+ 50%{transform:translate3d(0,2px,0);opacity:1}
+ 100%{transform:translate3d(0,-2px,0);opacity:.88}
+}
+/* CSS-only smoke: remove SVG turbulence/displacement, a major WebView paint cost. */
+.reel-smoke:before,.reel-smoke:after{
+ filter:none!important;
+ will-change:transform;
+}
+.reel-smoke:after{filter:none!important}
