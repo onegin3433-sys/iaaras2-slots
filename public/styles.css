@@ -1141,5 +1141,5 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 
 
 /* Lemon portrait uses its own transparent neon-ring artwork. Keep the whole ring visible. */
-.reels .reel-cell .lemon-symbol-image{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important;clip-path:none!important;-webkit-clip-path:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;}
+.reels .reel-cell .lemon-symbol-image{width:86%!important;height:86%!important;max-width:100%!important;max-height:100%!important;aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important;clip-path:none!important;-webkit-clip-path:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;}
 .rules-symbol img[src*="lemon-slot"]{object-fit:contain!important;border-radius:0!important;}
