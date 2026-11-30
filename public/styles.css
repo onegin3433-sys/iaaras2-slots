@@ -52,6 +52,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#
 .modal.hidden{display:none}
 /* Keep the long bonuses panel fully scrollable on mobile screens. */
 #bonus-modal{display:block;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px}
+#bonus-modal.hidden{display:none}
 #bonus-modal .modal-card{margin:0 auto;max-height:none}
 .modal-card{position:relative;width:min(100%,420px);padding:25px 18px;border:1px solid #987044;border-radius:20px;background:linear-gradient(150deg,#30203e,#140d23);box-shadow:0 20px 70px #000b}
 .close{position:absolute;right:14px;top:10px;border:0;background:none;color:#fff;font-size:27px}
