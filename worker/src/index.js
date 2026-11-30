@@ -26,7 +26,7 @@ async function route(req,env){const url=new URL(req.url),path=url.pathname;if(pa
 if(path==="/api/me"&&req.method==="GET"){const r=await env.DB.prepare("SELECT spins,points,vip_active FROM users WHERE telegram_id=?").bind(id).first();return json({spins:r.spins,points:r.points,vip:!!r.vip_active,rewardSpins})}
 if(path==="/api/referral/register"&&req.method==="POST"){
  const b=await req.json().catch(()=>({})),referrerId=String(b.referrerId||"");
- if(!/^\\d{1,24}$/.test(referrerId)||referrerId===id)return json({rewarded:false,reason:"invalid_referrer"},400);
+ if(!/^\d{1,24}$/.test(referrerId)||referrerId===id)return json({rewarded:false,reason:"invalid_referrer"},400);
  const referrer=await env.DB.prepare("SELECT telegram_id FROM users WHERE telegram_id=?").bind(referrerId).first();
  if(!referrer)return json({rewarded:false,reason:"referrer_not_found"},404);
  const t=now();
