@@ -814,3 +814,20 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 /* The separate daily-reward banner is redundant; countdown lives on the claim button. */
 #bonus-modal #bonus-reward{display:none!important}
 #bonus-modal #bonus-claim{font-size:clamp(11px,3vw,15px);letter-spacing:1px}
+
+/* Referral program */
+.referral-invite-card{margin:12px 0 16px;padding:13px;border:1px solid #35e9f688;border-radius:14px;background:linear-gradient(135deg,#102b42,#2a1741)}
+.referral-invite-title{font-size:13px;font-weight:1000;letter-spacing:1px;color:#7cf7ff}
+.referral-invite-card p,.referral-explain{font-size:11px;line-height:1.5;color:#c3d2e7}
+.referral-invite-card p b{color:#ffe08a}
+.referral-link-row{display:flex;gap:7px;margin:10px 0;align-items:stretch}
+.referral-link-row input{min-width:0;flex:1;padding:10px 8px;border:1px solid #35e9f688;border-radius:9px;background:#071426;color:#bceff5;font-size:10px}
+.referral-link-row button{padding:9px 10px;border:0;border-radius:9px;background:linear-gradient(120deg,#159ed0,#862d9e);color:white;font-size:10px;font-weight:900}
+.referral-modal-card{max-height:85vh;overflow-y:auto}
+.referral-stats-grid{margin:12px 0}
+.referral-list-title{margin:18px 0 8px;font-size:12px;color:#7cf7ff;letter-spacing:1px}
+.referral-list{display:grid;gap:8px}
+.referral-player{display:grid;grid-template-columns:1fr auto;gap:4px;padding:10px;border:1px solid #35e9f655;border-radius:10px;background:#101b31}
+.referral-player span{font-size:12px;font-weight:800}
+.referral-player b{font-size:11px;color:#ffe08a}
+.referral-player small{grid-column:1/-1;color:#9eb0ca;font-size:10px}
