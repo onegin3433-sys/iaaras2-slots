@@ -252,7 +252,7 @@ async function openTop(){
  try{
   const data=await api("/api/top");
   if(!data.players?.length){list.innerHTML='<div class="top-empty">'+tr("empty")+'</div>';return;}
-  list.innerHTML=data.players.map(p=>'<div class="top-row"><span class="top-rank">'+(p.rank<=3?["🥇","🥈","🥉"][p.rank-1]:p.rank)+'</span><span class="top-player"><b>'+escapeHTML(p.name)+'</b>'+(p.username?'<small>@'+escapeHTML(p.username)+'</small>':'')+'</span><strong>'+fmt(p.points)+' Points</strong></div>').join("");
+  list.innerHTML=data.players.map(p=>'<div class="top-row"><span class="top-rank">'+(p.rank<=3?["🥇","🥈","🥉"][p.rank-1]:p.rank)+'</span><span class="top-player"><span class="top-avatar">'+(p.photoUrl?'<img src="'+escapeHTML(p.photoUrl)+'" alt="" referrerpolicy="no-referrer">' :'♛')+'</span><b>'+escapeHTML(p.name)+'</b></span><strong>'+fmt(p.points)+' Points</strong></div>').join("");
  }catch(error){list.innerHTML='<div class="top-empty">'+escapeHTML(error.message||tr("topError"))+'</div>';}
 }
 $("nav-top").addEventListener("click",openTop);
