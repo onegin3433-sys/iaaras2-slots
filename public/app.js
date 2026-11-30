@@ -70,7 +70,7 @@ Object.assign(EXTRA_I18N.en,{heroEyebrow:"WELCOME TO THE CLUB",spinWord:"SPINS",
 Object.assign(EXTRA_I18N.es,{heroEyebrow:"TE DAMOS LA BIENVENIDA AL CLUB",spinWord:"GIROS",loader:"CARGANDO EL JUEGO"});
 
 
-function localizeExtended(){
+function localizeExtended(){}
 function setLanguage(value){language=value;localStorage.setItem("iaaras2-language",value);applyLanguage();}
 
 let spins=0,points=0,busy=false,vipActive=false;
