@@ -831,3 +831,17 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 .referral-player span{font-size:12px;font-weight:800}
 .referral-player b{font-size:11px;color:#ffe08a}
 .referral-player small{grid-column:1/-1;color:#9eb0ca;font-size:10px}
+
+/* Clear per-referral progress cards */
+.referral-player{display:block;padding:12px}
+.referral-player-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.referral-player-head span{font-size:13px;font-weight:900;color:#f0f7ff}
+.referral-player-head b{font-size:10px;color:#75eaf5}
+.referral-player-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.referral-player-stats>div{padding:8px;border-radius:8px;background:#08172b}
+.referral-player-stats small{display:block;font-size:8px;line-height:1.35;color:#9eb0ca}
+.referral-player-stats strong{display:block;margin-top:4px;font-size:11px;color:#ffe08a}
+.referral-player-stats>div:last-child{grid-column:1/-1}
+.referral-progress{height:5px;margin-top:8px;border-radius:8px;background:#26344a;overflow:hidden}
+.referral-progress span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#26c8e8,#b23ac6)}
+#bonus-modal .referral-invite-card{margin-top:18px}
