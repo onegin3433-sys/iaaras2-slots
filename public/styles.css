@@ -715,3 +715,13 @@ body{
 #game-loader .loader-art img{width:100%!important;height:100%!important;object-fit:contain!important}
 #game-loader .loader-caption{width:min(62vw,270px)!important}
 @media(max-width:480px){#game-loader .loader-art{width:min(66vw,245px)!important}#game-loader .loader-caption{width:min(66vw,245px)!important}}
+
+
+/* Final reel symbol treatment: circular artwork only, no square/black image corners. */
+.reels .reel-cell .reel-symbol-image{background:transparent!important;border:0!important;border-radius:50%!important;clip-path:circle(49% at 50% 50%)!important;-webkit-clip-path:circle(49% at 50% 50%)!important;object-fit:cover!important;object-position:center!important;box-shadow:none!important;}
+.reels .reel-cell .joker-symbol-image{border-radius:50%!important;clip-path:circle(49% at 50% 50%)!important;-webkit-clip-path:circle(49% at 50% 50%)!important;object-fit:cover!important;}
+/* Slightly smaller loader art for improved perceived sharpness on phones. */
+#game-loader .loader-art{width:min(58vw,245px)!important;max-width:245px!important;flex:0 0 auto}
+#game-loader .loader-art img{width:100%!important;height:100%!important;object-fit:contain!important}
+#game-loader .loader-caption{width:min(58vw,245px)!important}
+@media(max-width:480px){#game-loader .loader-art{width:min(62vw,225px)!important}#game-loader .loader-caption{width:min(62vw,225px)!important}}
