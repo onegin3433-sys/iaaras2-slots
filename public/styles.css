@@ -709,3 +709,9 @@ body{
 #game-loader .loader-art img{width:100%!important;height:100%!important;object-fit:contain!important}
 #game-loader .loader-caption{width:min(68vw,320px)!important}
 @media(max-width:480px){#game-loader .loader-art{width:min(72vw,290px)!important}#game-loader .loader-caption{width:min(72vw,290px)!important}}
+
+/* Slightly smaller loader image */
+#game-loader .loader-art{width:min(62vw,270px)!important;max-width:270px!important;flex:0 0 auto}
+#game-loader .loader-art img{width:100%!important;height:100%!important;object-fit:contain!important}
+#game-loader .loader-caption{width:min(62vw,270px)!important}
+@media(max-width:480px){#game-loader .loader-art{width:min(66vw,245px)!important}#game-loader .loader-caption{width:min(66vw,245px)!important}}
