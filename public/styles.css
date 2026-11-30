@@ -687,3 +687,7 @@ body{
 .loader-caption{width:min(76vw,390px)}
 @keyframes loader-ring-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.loader-art:after{animation:none}}
+
+/* Keep the original loader artwork crisp and uncropped on mobile screens. */
+.game-loader .loader-art{overflow:visible!important}
+.game-loader .loader-art img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:0!important;clip-path:none!important;filter:none!important;transform:none!important;image-rendering:auto!important}
