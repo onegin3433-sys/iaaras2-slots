@@ -100,7 +100,19 @@ async function api(path,body){
  return data;
 }
 async function init(){
- $("player-name").textContent=tg?.initDataUnsafe?.user?.first_name||"PLAYER";
+ const user=tg?.initDataUnsafe?.user;
+ const fullName=[user?.first_name,user?.last_name].filter(Boolean).join(" ").trim();
+ $("player-name").textContent=fullName||user?.username||"PLAYER";
+ const avatar=$("player-avatar");
+ if(avatar&&user?.photo_url){
+  const photo=document.createElement("img");
+  photo.src=user.photo_url;
+  photo.alt="Аватар";
+  photo.referrerPolicy="no-referrer";
+  photo.onerror=()=>{photo.remove();avatar.textContent="♛";};
+  avatar.textContent="";
+  avatar.appendChild(photo);
+ }
  try{
   const data=await api("/api/me");
   spins=data.spins;points=data.points;
