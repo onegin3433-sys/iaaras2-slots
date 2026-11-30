@@ -117,6 +117,9 @@ async function init(){
   const data=await api("/api/me");
   spins=data.spins;points=data.points;vipActive=!!data.vip;
   render();
+  const startParam=tg?.initDataUnsafe?.start_param||"";
+  const referralMatch=startParam.match(/^ref_(\d{1,24})$/);
+  if(referralMatch)try{const referral=await api("/api/referral/register",{referrerId:referralMatch[1]});if(referral.rewarded){spins=referral.spins;render();rewardToast(30);}}catch(error){console.warn("Referral registration:",error.message);}
   if(data.rewardSpins>0)rewardToast(data.rewardSpins);
  }catch(error){
   $("balance").textContent="—";
@@ -265,8 +268,12 @@ document.querySelectorAll("[data-close-points]").forEach(button=>button.addEvent
 document.querySelectorAll(".shop-offer").forEach(button=>button.addEventListener("click",async()=>{if(button.disabled)return;const code=button.dataset.product;button.disabled=true;try{if(!tg?.openInvoice)throw new Error("Открой игру в Telegram, чтобы оплатить Stars");const data=await api("/api/shop/invoice",{product:code});tg.openInvoice(data.invoiceLink,status=>{if(status==="paid"){toast(code==="vip"?"VIP активирован! Перезапусти игру.":"Оплата прошла! Спины скоро появятся.");setTimeout(init,700);}else if(status==="failed")toast(tr("paidFail"));button.disabled=false;});}catch(error){toast(error.message||tr("paidFail"));button.disabled=false;}}));
 let bonusCountdownTimer=null;
 function updateBonusCountdown(){const button=$("bonus-claim");if(!button||button.dataset.claimed!=="true")return;const now=new Date(),next=new Date();next.setUTCHours(24,0,0,0);const seconds=Math.max(0,Math.floor((next-now)/1000));const hh=String(Math.floor(seconds/3600)).padStart(2,"0"),mm=String(Math.floor(seconds%3600/60)).padStart(2,"0"),ss=String(seconds%60).padStart(2,"0");button.textContent="УЖЕ ПОЛУЧЕНО · "+hh+":"+mm+":"+ss;}
+async function loadReferralLink(){try{const data=await api("/api/referrals");for(const id of ["bonus-referral-link","referrals-link"])if($(id))$(id).value=data.referralLink;}catch(error){console.warn("Referral link:",error.message);}}
+async function copyReferralLink(inputId){const input=$(inputId);if(!input||!input.value||input.value==="ЗАГРУЗКА ССЫЛКИ")return;try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(input.value);else{input.focus();input.select();document.execCommand("copy");}toast("Реферальная ссылка скопирована");}catch{toast("Не удалось скопировать ссылку");}}
+$("bonus-referral-copy").addEventListener("click",()=>copyReferralLink("bonus-referral-link"));
 async function openBonus(){
  $("bonus-modal").classList.remove("hidden");
+ loadReferralLink();
  $("bonus-status").textContent="ЗАГРУЗКА…";
  try{const data=await api("/api/bonus");spins=data.spins;render();$("bonus-streak").textContent=data.claimed?data.streak:data.nextDay-1;$("bonus-reward").textContent=data.claimed?"Бонус уже получен сегодня":"Сегодня: +"+data.bonusSpins+" спинов";$("bonus-claim").disabled=data.claimed;$("bonus-claim").dataset.claimed=data.claimed?"true":"false";$("bonus-claim").textContent=data.claimed?"УЖЕ ПОЛУЧЕНО":"ЗАБРАТЬ БОНУС";if(bonusCountdownTimer)clearInterval(bonusCountdownTimer);if(data.claimed){updateBonusCountdown();bonusCountdownTimer=setInterval(updateBonusCountdown,1000);}$("bonus-status").textContent=data.claimed?"Возвращайся завтра за новым бонусом":"Не пропускай дни — серия продолжается до 65 спинов";$("channel-task-status").textContent=data.channelTaskClaimed?"НАГРАДА ПОЛУЧЕНА: +30 СПИНОВ":"Подпишись и нажми «Проверить подписку»";$("channel-task-claim").disabled=data.channelTaskClaimed;$("channel-task-claim").textContent=data.channelTaskClaimed?"ПОЛУЧЕНО ✓":"ПРОВЕРИТЬ ПОДПИСКУ";$("private-channel-task-status").textContent=data.privateChannelTaskClaimed?"НАГРАДА ПОЛУЧЕНА: +30 СПИНОВ":"Подпишись и нажми «Проверить подписку»";$("private-channel-task-claim").disabled=data.privateChannelTaskClaimed;$("private-channel-task-claim").textContent=data.privateChannelTaskClaimed?"ПОЛУЧЕНО ✓":"ПРОВЕРИТЬ ПОДПИСКУ";$("chat-task-status").textContent=data.chatTaskClaimed?"НАГРАДА ПОЛУЧЕНА: +30 СПИНОВ":"Вступи в чат и нажми «Проверить участие»";$("chat-task-claim").disabled=data.chatTaskClaimed;$("chat-task-claim").textContent=data.chatTaskClaimed?"ПОЛУЧЕНО ✓":"ПРОВЕРИТЬ УЧАСТИЕ";$("bot-task-status").textContent=data.botTaskClaimed?"НАГРАДА ПОЛУЧЕНА: +30 СПИНОВ":"Перейди в бот и нажми «Забрать 30 спинов»";$("bot-task-claim").disabled=data.botTaskClaimed;$("bot-task-claim").textContent=data.botTaskClaimed?"ПОЛУЧЕНО ✓":"ЗАБРАТЬ 30 СПИНОВ";}
  catch(error){$("bonus-status").textContent=error.message||"Не удалось загрузить бонус";}
@@ -280,6 +287,18 @@ $("nav-profile").addEventListener("click",()=>$("profile-modal").classList.remov
 $("profile-modal").addEventListener("click",event=>{if(event.target===$("profile-modal"))$("profile-modal").classList.add("hidden");});
 document.querySelectorAll("[data-close-profile]").forEach(button=>button.addEventListener("click",()=>$("profile-modal").classList.add("hidden")));
 $("profile-rules").addEventListener("click",()=>{$("profile-modal").classList.add("hidden");$("rules-modal").classList.remove("hidden");});
+$("profile-referrals").addEventListener("click",openReferrals);
+async function openReferrals(){
+ $("profile-modal").classList.add("hidden");$("referrals-modal").classList.remove("hidden");
+ const box=$("referrals-content");box.innerHTML='<div class="top-loading">ЗАГРУЗКА…</div>';
+ try{
+  const d=await api("/api/referrals");
+  box.innerHTML='<div class="stats-grid referral-stats-grid"><div class="stats-item"><small>ПРИГЛАШЕНО</small><b>'+fmt(d.totalReferrals)+'</b></div><div class="stats-item"><small>АКТИВНЫЕ</small><b>'+fmt(d.activeReferrals)+'</b></div><div class="stats-item"><small>POINTS РЕФЕРАЛОВ</small><b>'+fmt(d.totalReferralPoints)+'</b></div><div class="stats-item"><small>ПОЛУЧЕНО БОНУСОВ</small><b>'+fmt(d.referralSpins)+'</b></div></div><p class="referral-explain">За каждого приглашённого: 30 спинов тебе и 30 ему. За каждые 500 Points, заработанные рефералом, ты получаешь ещё 5 спинов.</p><div class="referral-link-row"><input id="referrals-link" readonly value="'+escapeHTML(d.referralLink)+'"><button id="referrals-copy" type="button">КОПИРОВАТЬ</button></div><h3 class="referral-list-title">ТВОИ ИГРОКИ</h3>'+(d.referrals.length?'<div class="referral-list">'+d.referrals.map(p=>'<div class="referral-player"><span>'+escapeHTML(p.name)+'</span><b>'+fmt(p.points)+' Points</b><small>Бонусов за активность: '+fmt(p.milestones*5)+' спинов</small></div>').join("")+'</div>':'<div class="top-empty">ПОКА НЕТ ПРИГЛАШЁННЫХ ИГРОКОВ</div>');
+  $("referrals-copy").addEventListener("click",()=>copyReferralLink("referrals-link"));
+ }catch(error){box.innerHTML='<div class="top-empty">'+escapeHTML(error.message||"Не удалось загрузить рефералов")+'</div>';}
+}
+$("referrals-modal").addEventListener("click",event=>{if(event.target===$("referrals-modal"))$("referrals-modal").classList.add("hidden");});
+document.querySelectorAll("[data-close-referrals]").forEach(button=>button.addEventListener("click",()=>$("referrals-modal").classList.add("hidden")));
 async function openStats(){
  $("profile-modal").classList.add("hidden");
  $("stats-modal").classList.remove("hidden");
