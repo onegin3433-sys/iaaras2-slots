@@ -875,3 +875,79 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 .header-vip-badge{display:inline-flex;align-items:center;gap:3px;padding:4px 7px;border:1px solid #e8c36c;border-radius:20px;background:linear-gradient(110deg,#f3d88b,#bd8538);color:#39213b;font-size:8px;font-weight:1000;letter-spacing:.55px;line-height:1;white-space:nowrap;box-shadow:0 0 10px #f4cc6a66;text-shadow:none}
 .header-vip-badge[hidden]{display:none}
 .profile:has(.header-vip-badge:not([hidden])){gap:6px}
+
+
+/* Compact single-screen slot layout: hide only the welcome copy, keep balances and game controls. */
+.hero>.eyebrow,.hero>h1,.hero>p{display:none!important}
+@media (max-height: 950px) and (max-width: 700px){
+ html,body{height:100%;min-height:0;overflow:hidden!important}
+ body{height:100dvh;min-height:0;overscroll-behavior:none}
+ .app{
+  height:100dvh;min-height:0;max-height:100dvh;overflow:hidden;
+  display:flex;flex-direction:column;gap:0;
+  padding: max(7px,env(safe-area-inset-top)) 12px calc(76px + env(safe-area-inset-bottom));
+ }
+ .topbar{flex:0 0 38px;min-height:38px;gap:6px}
+ .brand-mark{font-size:25px}
+ .brand b{font-size:13px}
+ .brand small{font-size:8px;letter-spacing:2px}
+ .language-select{padding:6px 5px}
+ .profile{font-size:10px}
+ .hero{flex:0 0 auto;padding:7px 0 0;margin:0}
+ .balance-card{padding:9px 13px;gap:9px;border-radius:15px}
+ .balance-main strong{font-size:clamp(23px,6vw,29px);margin-top:2px}
+ .balance-card small{font-size:8px}
+ .points-panel{min-width:102px;padding:8px 10px}
+ .points-panel strong{font-size:21px}
+ .points-panel span{font-size:6px}
+ .points-panel .points-coin{width:16px;height:16px}
+ .machine{
+  flex:1 1 0;min-height:0;max-height:none;overflow:hidden;
+  display:flex;flex-direction:column;gap:0;
+  margin-top:9px;padding:11px 11px 10px;border-radius:18px;
+ }
+ .machine-top{flex:0 0 auto;font-size:9px;letter-spacing:1.4px}
+ .machine-top-actions{gap:7px}
+ .utility-toggle{width:34px;height:34px}
+ .payline-legend{flex:0 0 auto;margin:9px 2px 0;font-size:7px}
+ .reels{
+  flex:1 1 auto;min-height:135px;height:auto!important;
+  margin:9px 0 7px;padding:7px;gap:6px;
+  aspect-ratio:auto;
+ }
+ .reels .reel{
+  --cell-height:clamp(43px, calc((100dvh - 575px)/3), 72px)!important;
+  height:calc(var(--cell-height)*3)!important;
+  min-height:0!important;
+ }
+ .reels .reel-strip{height:max-content!important}
+ .reels .reel-cell{flex:0 0 var(--cell-height)!important;height:var(--cell-height)!important;min-height:var(--cell-height)!important;padding:2px 3px!important}
+ .reels .reel-cell .reel-symbol-image{width:90%!important;height:90%!important}
+ .result{flex:0 0 auto;min-height:22px;font-size:8px;padding:0 2px}
+ .spin-button{flex:0 0 auto;padding:8px 10px;border-radius:11px}
+ .spin-button span{font-size:19px;line-height:1.1}
+ .spin-button small{font-size:7px}
+ .machine-controls{flex:0 0 auto;min-height:0}
+ .machine-note{display:none!important}
+ .bottom-nav{
+  padding:6px 9px calc(6px + env(safe-area-inset-bottom));gap:5px;
+ }
+ .nav-item{padding:6px 2px 5px;gap:2px}
+ .nav-item>span:first-child{font-size:17px}
+ .nav-item .nav-label{font-size:7px}
+}
+@media (max-height: 740px) and (max-width: 700px){
+ .topbar{flex-basis:34px;min-height:34px}
+ .hero{padding-top:5px}
+ .balance-card{padding:7px 10px}
+ .machine{margin-top:6px;padding:8px 9px}
+ .machine-top{font-size:8px}
+ .utility-toggle{width:29px;height:29px}
+ .payline-legend{margin-top:6px}
+ .reels{min-height:120px;margin:6px 0;padding:5px;gap:4px}
+ .reels .reel{--cell-height:clamp(38px, calc((100dvh - 500px)/3), 60px)!important}
+ .spin-button{padding:6px 8px}
+ .spin-button span{font-size:17px}
+ .result{min-height:19px;font-size:7px}
+ .bottom-nav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+}
