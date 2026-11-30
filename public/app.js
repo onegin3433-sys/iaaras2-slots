@@ -105,6 +105,7 @@ async function init(){
   const data=await api("/api/me");
   spins=data.spins;points=data.points;
   render();
+  if(data.rewardSpins>0)rewardToast(data.rewardSpins);
  }catch(error){
   $("balance").textContent="—";
   toast(tr("openTelegram"));
