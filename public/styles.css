@@ -1274,3 +1274,27 @@ body{background:radial-gradient(ellipse at 50% 0%,#211536 0%,#080611 72%)!import
  will-change:transform;
 }
 .reel-smoke:after{filter:none!important}
+
+
+/* Final Telegram WebView smoothness pass: one moving layer per reel. */
+.app{animation:none!important;background-position:0 50%,100% 50%,50% 0%,50% 100%!important}
+.app:before,.app:after{display:none!important;content:none!important;animation:none!important;filter:none!important}
+.reels{contain:layout paint style!important}
+.reel-smoke{mix-blend-mode:normal!important;opacity:.42!important}
+.reel-smoke:before,.reel-smoke:after{
+ filter:none!important;
+ will-change:transform;
+ backface-visibility:hidden;
+}
+.reels .reel-strip{
+ transform:translate3d(0,0,0);
+ backface-visibility:hidden;
+ -webkit-backface-visibility:hidden;
+ will-change:transform;
+}
+.reels .reel-strip.spinning{animation:reel-roll .22s linear infinite!important}
+.reels .reel-strip.spinning .reel-cell{
+ animation:none!important;
+ filter:none!important;
+ will-change:auto!important;
+}
