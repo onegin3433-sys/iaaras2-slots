@@ -108,69 +108,68 @@ function audio(){
  const Ctx=window.AudioContext||window.webkitAudioContext;
  if(!Ctx)return null;
  if(!audioContext)audioContext=new Ctx();
- if(audioContext.state==="suspended")audioContext.resume();
+ if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
  return audioContext;
 }
-function tone(freq,duration=.09,type="sine",volume=.045,delay=0){
+function tone(freq,duration=.09,type="sine",volume=.045,delay=0,endFreq=null){
  if(!soundEnabled)return;
  const ctx=audio();if(!ctx)return;
  const osc=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+delay;
  osc.type=type;osc.frequency.setValueAtTime(freq,start);
+ if(endFreq)osc.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),start+duration);
  gain.gain.setValueAtTime(.0001,start);
- gain.gain.exponentialRampToValueAtTime(volume,start+.012);
+ gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),start+.008);
  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
  osc.connect(gain);gain.connect(ctx.destination);
- osc.start(start);osc.stop(start+duration+.02);
+ osc.start(start);osc.stop(start+duration+.025);
 }
 function noiseBurst(duration=.12,volume=.035,filterFreq=1800,delay=0){
  if(!soundEnabled)return;
  const ctx=audio();if(!ctx)return;
  const length=Math.max(1,Math.floor(ctx.sampleRate*duration));
  const buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
- for(let i=0;i<length;i++)data[i]=Math.random()*2-1;
+ for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
  const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),start=ctx.currentTime+delay;
  source.buffer=buffer;filter.type="lowpass";filter.frequency.setValueAtTime(filterFreq,start);
- gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume,start+.008);
+ gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),start+.006);
  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
  source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
- source.start(start);source.stop(start+duration+.015);
+ source.start(start);source.stop(start+duration+.02);
 }
 function startSpinSound(){
  stopSpinSound();
  if(!soundEnabled)return;
- tone(92,.42,"sawtooth",.018);
- noiseBurst(.38,.022,520,.015);
+ tone(74,.55,"sawtooth",.012,0,108);
+ noiseBurst(.48,.012,700,.015);
  let n=0;
  spinSoundTimer=setInterval(()=>{
   if(!soundEnabled){stopSpinSound();return;}
-  const step=n++%4;
-  tone(145+step*13,.035,"triangle",.012);
-  noiseBurst(.025,.009,2400);
- },82);
+  const step=n++%5;
+  tone(205+step*17,.026,"triangle",.012,0,130);
+  noiseBurst(.018,.012,3200);
+ },94);
 }
 function stopSpinSound(){if(spinSoundTimer){clearInterval(spinSoundTimer);spinSoundTimer=null;}}
 function stopClickSound(){
- // Heavy, short mechanical reel-lock with a bright metal tick.
- noiseBurst(.075,.052,950,.0);
- tone(118,.105,"sine",.075);
- tone(1850,.035,"square",.018,.018);
- tone(920,.055,"sine",.025,.035);
+ noiseBurst(.052,.038,2600);
+ tone(920,.075,"triangle",.035,0,420);
+ tone(2480,.045,"sine",.018,.012,1250);
 }
 function winSound(){
- // Premium coin cascade: warm bell notes, layered shimmer and falling coins.
- [659,784,988,1318].forEach((f,i)=>{
-  tone(f,.34,"sine",.052,i*.105);
-  tone(f*2,.19,"triangle",.018,i*.105+.025);
+ const notes=[784,988,1175,1568,1976];
+ notes.forEach((f,i)=>{
+  tone(f,.42,"sine",.038,i*.085,f*.985);
+  tone(f*2,.24,"triangle",.012,i*.085+.018,f*1.7);
  });
- [0,.16,.32,.48].forEach((d,i)=>{
-  noiseBurst(.16,.025,4200,d);
-  tone(2100+i*260,.12,"sine",.018,d+.025);
+ [0,.12,.24,.36,.48,.60].forEach((d,i)=>{
+  noiseBurst(.105,.014,5200,d);
+  tone(2600+(i%3)*360,.075,"sine",.012,d+.018,1700);
  });
 }
 function loseSound(){
- tone(196,.28,"sine",.035);
- tone(147,.34,"triangle",.026,.16);
- noiseBurst(.12,.012,650,.08);
+ tone(330,.22,"sine",.022,0,247);
+ tone(247,.30,"triangle",.016,.12,165);
+ noiseBurst(.08,.006,520,.08);
 }
 
 const fmt=n=>new Intl.NumberFormat(language==="es"?"es-AR":language==="en"?"en-US":"ru-RU").format(n);
@@ -344,6 +343,7 @@ $("spin").addEventListener("click",async()=>{
    $("result").innerHTML=tr("win")+" +"+fmt(data.payout)+" <img class=\"points-coin\" src=\"/iaaras2-points-coin.webp\" alt=\"\" aria-hidden=\"true\"> Points · "+escapeHTML(labels);
    const winFloat=$("win-float");if(winFloat){winFloat.innerHTML=`+${fmt(data.payout)} <img src="/iaaras2-points-coin.webp" alt=""> <span>IP</span>`;winFloat.classList.remove("show");void winFloat.offsetWidth;winFloat.classList.add("show");window.setTimeout(()=>winFloat.classList.remove("show"),1550);}
   }else{
+   if(soundEnabled)loseSound();
    $("result").textContent=tr("next");
   }
  }catch(error){
