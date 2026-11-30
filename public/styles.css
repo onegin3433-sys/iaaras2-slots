@@ -627,3 +627,12 @@ body{
 .loader-caption b{color:#ff65e8;font-size:12px;font-variant-numeric:tabular-nums}
 @keyframes loader-orbit{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.loader-art{animation:none}}
+
+/* Compact sound and vibration controls in the slot-machine header */
+.machine-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.machine-top-actions{display:flex;align-items:center;gap:12px}
+.utility-controls{display:flex;align-items:center;gap:7px}
+.utility-toggle{width:36px;height:36px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #31f5ff88;background:linear-gradient(145deg,#14243d,#25122f);color:#b8fbff;font-size:17px;line-height:1;box-shadow:0 0 10px #31f5ff22;cursor:pointer}
+.utility-toggle.muted{color:#8190a8;border-color:#4b5870;box-shadow:none;opacity:.78}
+.utility-toggle:active{transform:scale(.94)}
+@media(max-width:380px){.machine-top-actions{gap:7px}.utility-toggle{width:32px;height:32px;font-size:15px}}
