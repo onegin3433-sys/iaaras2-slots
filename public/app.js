@@ -136,43 +136,48 @@ function noiseBurst(duration=.12,volume=.035,filterFreq=1800,delay=0){
  source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
  source.start(start);source.stop(start+duration+.02);
 }
+const SFX_DATA="data:audio/ogg;base64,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";
+let sfxBuffer=null,sfxLoading=null,activeSfx=[];
+function loadSfx(){
+ if(sfxBuffer)return Promise.resolve(sfxBuffer);
+ if(sfxLoading)return sfxLoading;
+ sfxLoading=fetch(SFX_DATA).then(r=>r.arrayBuffer()).then(b=>audio().decodeAudioData(b)).then(buf=>(sfxBuffer=buf)).catch(e=>{console.warn("SFX load:",e);return null;}).finally(()=>{sfxLoading=null;});
+ return sfxLoading;
+}
+function playSfx(offset,duration,volume=1){
+ if(!soundEnabled)return;
+ const ctx=audio();if(!ctx)return;
+ loadSfx().then(buf=>{
+  if(!buf||!soundEnabled)return;
+  const source=ctx.createBufferSource(),gain=ctx.createGain();
+  source.buffer=buf;gain.gain.value=volume;source.connect(gain);gain.connect(ctx.destination);
+  activeSfx.push(source);source.onended=()=>{activeSfx=activeSfx.filter(x=>x!==source);};
+  try{source.start(0,offset,duration);}catch(e){console.warn("SFX playback:",e);}
+ });
+}
+
 function startSpinSound(){
  stopSpinSound();
  if(!soundEnabled)return;
- tone(74,.55,"sawtooth",.012,0,108);
- noiseBurst(.48,.012,700,.015);
+ playSfx(0,1.48,.72);
  let n=0;
  spinSoundTimer=setInterval(()=>{
   if(!soundEnabled){stopSpinSound();return;}
-  const step=n++%5;
-  tone(205+step*17,.026,"triangle",.012,0,130);
-  noiseBurst(.018,.012,3200);
- },94);
+  playSfx(0,1.48,.72);
+  n++;
+ },1500);
 }
-function stopSpinSound(){if(spinSoundTimer){clearInterval(spinSoundTimer);spinSoundTimer=null;}}
-function stopClickSound(){
- noiseBurst(.052,.038,2600);
- tone(920,.075,"triangle",.035,0,420);
- tone(2480,.045,"sine",.018,.012,1250);
+function stopSpinSound(){
+ if(spinSoundTimer){clearInterval(spinSoundTimer);spinSoundTimer=null;}
+ activeSfx.forEach(s=>{try{s.stop();}catch(e){}});
+ activeSfx=[];
 }
-function winSound(){
- const notes=[784,988,1175,1568,1976];
- notes.forEach((f,i)=>{
-  tone(f,.42,"sine",.038,i*.085,f*.985);
-  tone(f*2,.24,"triangle",.012,i*.085+.018,f*1.7);
- });
- [0,.12,.24,.36,.48,.60].forEach((d,i)=>{
-  noiseBurst(.105,.014,5200,d);
-  tone(2600+(i%3)*360,.075,"sine",.012,d+.018,1700);
- });
-}
-function loseSound(){
- tone(330,.22,"sine",.022,0,247);
- tone(247,.30,"triangle",.016,.12,165);
- noiseBurst(.08,.006,520,.08);
-}
+function stopClickSound(){playSfx(1.58,.26,.9);}
+function winSound(){playSfx(1.94,.29,1);setTimeout(()=>playSfx(2.33,.17,.95),260);}
+function loseSound(){playSfx(1.58,.26,.35);}
 
-const fmt=n=>new Intl.NumberFormat(language==="es"?"es-AR":language==="en"?"en-US":"ru-RU").format(n);
+
+const fmt=const fmt=n=>new Intl.NumberFormat(language==="es"?"es-AR":language==="en"?"en-US":"ru-RU").format(n);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function toast(message){
  const el=$("toast");
