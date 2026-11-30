@@ -63,29 +63,48 @@ Object.assign(EXTRA_I18N.ru,{loader:"ЗАГРУЗКА ИГРЫ",heroEyebrow:"Д�
 Object.assign(EXTRA_I18N.en,{loader:"LOADING GAME",heroEyebrow:"WELCOME TO THE CLUB",spinLeft:"LEFT: {n} SPINS",freeSpins:"FREE SPINS",soundEnabled:"Sound on",soundDisabled:"Sound off",vibEnabled:"Vibration on",vibDisabled:"Vibration off",avatar:"Avatar",vipActive:"VIP ACTIVE",vipMultiplier:"Permanent ×2 multiplier",purchased:"PURCHASED",openTelegramPay:"Open the game in Telegram to pay with Stars",vipActivated:"VIP activated! Restart the game.",paymentSuccess:"Payment successful! Spins will appear shortly.",alreadyClaimed:"ALREADY CLAIMED",bonusToday:"Today's bonus has already been claimed",todaySpins:"Today: +{n} spins",receivedSpins:"Received: +{n} spins",claimButton:"CLAIM BONUS",checkSubscription:"CHECK SUBSCRIPTION",checkMembership:"CHECK MEMBERSHIP",claim30Button:"CLAIM 30 SPINS",loading:"LOADING…",copy:"COPY",errorBonus:"Could not load the bonus",errorReferrals:"Could not load referrals",errorStats:"Could not load statistics",refCopied:"Referral link copied",refCopyFail:"Could not copy the link",noSpins:"No spins left. Claim your daily bonus!",bonusReceived:"Today's daily bonus has already been claimed",comeBack:"Come back tomorrow for a new bonus",nextBonus:"Great! Your next bonus will be bigger if you return tomorrow.",dayWord:"DAYS"});
 Object.assign(EXTRA_I18N.es,{loader:"CARGANDO EL JUEGO",heroEyebrow:"TE DAMOS LA BIENVENIDA AL CLUB",spinLeft:"TE QUEDAN: {n} GIROS",freeSpins:"GIROS GRATIS",soundEnabled:"Sonido activado",soundDisabled:"Sonido desactivado",vibEnabled:"Vibración activada",vibDisabled:"Vibración desactivada",avatar:"Avatar",vipActive:"VIP ACTIVO",vipMultiplier:"Multiplicador permanente ×2",purchased:"COMPRADO",openTelegramPay:"Abrí el juego en Telegram para pagar con Stars",vipActivated:"¡VIP activado! Reiniciá el juego.",paymentSuccess:"¡Pago realizado! Los giros aparecerán en breve.",alreadyClaimed:"YA RECLAMADO",bonusToday:"Ya reclamaste el bono de hoy",todaySpins:"Hoy: +{n} giros",receivedSpins:"Recibiste: +{n} giros",claimButton:"RECLAMAR BONO",checkSubscription:"VERIFICAR SUSCRIPCIÓN",checkMembership:"VERIFICAR PARTICIPACIÓN",claim30Button:"RECLAMAR 30 GIROS",loading:"CARGANDO…",copy:"COPIAR",errorBonus:"No se pudo cargar el bono",errorReferrals:"No se pudieron cargar los referidos",errorStats:"No se pudieron cargar las estadísticas",refCopied:"Se copió el enlace de referido",refCopyFail:"No se pudo copiar el enlace",noSpins:"No te quedan giros. ¡Reclamá el bono diario!",bonusReceived:"Ya reclamaste el bono diario de hoy",comeBack:"Volvé mañana por un nuevo bono",nextBonus:"¡Buenísimo! Tu próximo bono será mayor si volvés mañana.",dayWord:"DÍAS"});
 
+
+
+Object.assign(EXTRA_I18N.ru,{heroEyebrow:"ДОБРО ПОЖАЛОВАТЬ В КЛУБ",spinWord:"СПИНОВ",loader:"ЗАГРУЗКА ИГРЫ"});
+Object.assign(EXTRA_I18N.en,{heroEyebrow:"WELCOME TO THE CLUB",spinWord:"SPINS",loader:"LOADING GAME"});
+Object.assign(EXTRA_I18N.es,{heroEyebrow:"TE DAMOS LA BIENVENIDA AL CLUB",spinWord:"GIROS",loader:"CARGANDO EL JUEGO"});
+
+
 function localizeExtended(){
  const set=(sel,key)=>{const e=document.querySelector(sel);if(e)e.textContent=xt(key)};
- set(".brand small","brand");set(".machine-top > span","jackpot");set(".live-dot","live");set(".points-panel > span","pointsWins");set("#result","ruleMatch");set("#spin > span","spinButton");
- set(".bonus-ladder","ladder");
- set("#points-modal h2","shopHeading");set("#points-modal > .modal-card > p.muted","shopDesc");
- set("#points-modal .legal","payLegal");
- set("#bonus-modal h2","bonusTitle");
- set("#bonus-modal > .modal-card > p.muted","bonusDesc");
- set(".bonus-streak","streak");set(".bonus-daily-label","daily");set("#bonus-claim","claim");
- const taskKeys=["subscribe","subscribe2","join","bot"];
- document.querySelectorAll(".bonus-task-card .bonus-task-heading b").forEach((e,i)=>{if(taskKeys[i])e.textContent=xt(taskKeys[i])});
+ set(".brand small","brand");set(".hero .eyebrow","heroEyebrow");set(".machine-top > span","jackpot");set(".live-dot","live");set(".points-panel > span","pointsWins");set("#spin > span","spinButton");set(".bonus-ladder","ladder");
+ set("#points-modal h2","shopHeading");set("#points-modal > .modal-card > p.muted","shopDesc");set("#points-modal .legal","payLegal");
+ set("#bonus-modal h2","bonusTitle");set("#bonus-modal > .modal-card > p.muted","bonusDesc");set(".bonus-streak","streak");set(".bonus-daily-label","daily");set("#bonus-claim","claimButton");
+ const tasks=["subscribe","subscribe2","join","bot"];
+ document.querySelectorAll(".bonus-task-card .bonus-task-heading b").forEach((e,i)=>{if(tasks[i])e.textContent=xt(tasks[i])});
  document.querySelectorAll(".bonus-task-card .bonus-task-heading small").forEach(e=>e.textContent=xt("oneTime"));
- set(".referral-invite-title","invite");
- set(".referral-invite-card p","refExplain");
- set("#referrals-modal h2","refTitle");set("#stats-modal h2","statsTitle");
- set("#referrals-modal .referral-list-title","yourPlayers");
+ set(".referral-invite-title","invite");set("#referrals-modal h2","refTitle");set("#stats-modal h2","statsTitle");set("#referrals-modal .referral-list-title","yourPlayers");
  document.querySelectorAll(".bonus-channel-link").forEach((e,i)=>e.textContent=xt(i===2?"goChat":i===3?"goBot":"goChannel"));
  document.querySelectorAll(".bonus-task-check").forEach((e,i)=>e.textContent=xt(i===2?"checkJoin":i===3?"claim30":"check"));
- set("#bonus-status","dailyLegal");
  set("#top-modal h2","topTitle");
  document.querySelectorAll("[data-top-period]").forEach((e,i)=>e.textContent=xt(["all","month","week"][i]));
- set("#profile-modal h2","profileTitle");set("#profile-modal .muted","profileDesc");
- set("#profile-stats span","stats");set("#profile-referrals span","referrals");set("#profile-rules span","rules");
+ set("#profile-modal h2","profileTitle");set("#profile-modal .muted","profileDesc");set("#profile-stats span","stats");set("#profile-referrals span","referrals");set("#profile-rules span","rules");
+ document.querySelectorAll(".shop-offer").forEach((e)=>{const code=e.dataset.product,span=e.querySelector("span"),b=span?.querySelector("b"),small=span?.querySelector("small");if(!b||!small)return;if(code==="vip"){b.textContent=xt("vipForever");small.textContent=xt("vipDesc");}else{const n=code.split("_")[1];b.textContent=n+" "+xt("spinWord");small.textContent=xt("pack")+(n==="100"?"": " · "+xt("discount"+({200:5,300:10,400:15,500:20}[n])));}});
+ const loader=document.querySelector(".loader-caption span");if(loader)loader.textContent=xt("loader");
+ const player=$("player-avatar");if(player)player.setAttribute("aria-label",xt("avatar"));
+}
+
+ const set=(sel,key)=>{const e=document.querySelector(sel);if(e)e.textContent=xt(key)};
+ set(".brand small","brand");set(".hero .eyebrow","heroEyebrow");set(".machine-top > span","jackpot");set(".live-dot","live");set(".points-panel > span","pointsWins");set("#spin > span","spinButton");set(".bonus-ladder","ladder");
+ set("#points-modal h2","shopHeading");set("#points-modal > .modal-card > p.muted","shopDesc");set("#points-modal .legal","payLegal");
+ set("#bonus-modal h2","bonusTitle");set("#bonus-modal > .modal-card > p.muted","bonusDesc");set(".bonus-streak","streak");set(".bonus-daily-label","daily");set("#bonus-claim","claimButton");
+ const tasks=["subscribe","subscribe2","join","bot"];
+ document.querySelectorAll(".bonus-task-card .bonus-task-heading b").forEach((e,i)=>{if(tasks[i])e.textContent=xt(tasks[i])});
+ document.querySelectorAll(".bonus-task-card .bonus-task-heading small").forEach(e=>e.textContent=xt("oneTime"));
+ set(".referral-invite-title","invite");set("#referrals-modal h2","refTitle");set("#stats-modal h2","statsTitle");set("#referrals-modal .referral-list-title","yourPlayers");
+ document.querySelectorAll(".bonus-channel-link").forEach((e,i)=>e.textContent=xt(i===2?"goChat":i===3?"goBot":"goChannel"));
+ document.querySelectorAll(".bonus-task-check").forEach((e,i)=>e.textContent=xt(i===2?"checkJoin":i===3?"claim30":"check"));
+ set("#top-modal h2","topTitle");
+ document.querySelectorAll("[data-top-period]").forEach((e,i)=>e.textContent=xt(["all","month","week"][i]));
+ set("#profile-modal h2","profileTitle");set("#profile-modal .muted","profileDesc");set("#profile-stats span","stats");set("#profile-referrals span","referrals");set("#profile-rules span","rules");
+ document.querySelectorAll(".shop-offer").forEach((e)=>{const code=e.dataset.product,span=e.querySelector("span"),b=span?.querySelector("b"),small=span?.querySelector("small");if(!b||!small)return;if(code==="vip"){b.textContent=xt("vipForever");small.textContent=xt("vipDesc");}else{const n=code.split("_")[1];b.textContent=n+" "+xt("spinWord");small.textContent=xt("pack")+(n==="100"?"": " · "+xt("discount"+({200:5,300:10,400:15,500:20}[n])));}});
+ const loader=document.querySelector(".loader-caption span");if(loader)loader.textContent=xt("loader");
+ const player=$("player-avatar");if(player)player.setAttribute("aria-label",xt("avatar"));
 }
 
 function setLanguage(value){language=value;localStorage.setItem("iaaras2-language",value);applyLanguage();}
