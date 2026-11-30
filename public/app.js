@@ -71,6 +71,9 @@ Object.assign(EXTRA_I18N.es,{heroEyebrow:"TE DAMOS LA BIENVENIDA AL CLUB",spinWo
 
 
 function localizeExtended(){
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(key)el.textContent=xt(key);});
+ document.querySelectorAll("[data-i18n-html]").forEach(el=>{const key=el.dataset.i18nHtml;if(key)el.innerHTML=xt(key);});
+ document.querySelectorAll("[data-i18n-title]").forEach(el=>{const key=el.dataset.i18nTitle;if(key)el.title=xt(key);});
  const text=(selector,key)=>{const el=document.querySelector(selector);if(el)el.textContent=xt(key);};
  const html=(selector,key)=>{const el=document.querySelector(selector);if(el)el.innerHTML=xt(key);};
  text(".loader-caption span","loader");text(".hero .eyebrow","heroEyebrow");text(".points-panel span","pointsWins");text(".machine-top>span","jackpot");
@@ -86,7 +89,7 @@ function localizeExtended(){
  document.querySelectorAll("[data-top-period]").forEach(b=>{b.textContent=xt(b.dataset.topPeriod==="all"?"all":b.dataset.topPeriod);});
  text("#profile-modal .eyebrow","profileEyebrow");html("#profile-modal h2","profileTitle");text("#profile-modal .muted","profileDesc");
  text("#profile-stats span","stats");text("#profile-referrals span","referrals");text("#profile-rules span","rules");
- text("#referrals-modal h2","refTitle");text("#stats-modal h2","statsTitle");html("#rules-modal h2","rulesTitle");
+ html("#referrals-modal h2","refTitle");html("#stats-modal h2","statsTitle");html("#rules-modal h2","rulesTitle");
  const rulesAlt=["cherry","lemon","grape","clover","bell","diamond","seven","joker"];document.querySelectorAll(".rules-symbol img").forEach((img,i)=>{if(rulesAlt[i])img.alt=xt(rulesAlt[i]);});
  const periodLabel=document.querySelector(".top-period-tabs");if(periodLabel)periodLabel.setAttribute("aria-label",xt("periodLabel"));
  document.querySelectorAll(".shop-offer").forEach(el=>{const code=el.dataset.product;const b=el.querySelector("b"),small=el.querySelector("small");if(code==="vip"){if(b)b.textContent=xt("vipForever");if(small)small.textContent=xt("vipDesc");}else{const count=code?.split("_")[1];if(b)b.textContent=(count||"")+" "+xt("spinWord");if(small)small.textContent=xt(code==="spins_100"?"pack":code==="spins_200"?"discount5":code==="spins_300"?"discount10":code==="spins_400"?"discount15":"discount20");}});
