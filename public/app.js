@@ -71,42 +71,6 @@ Object.assign(EXTRA_I18N.es,{heroEyebrow:"TE DAMOS LA BIENVENIDA AL CLUB",spinWo
 
 
 function localizeExtended(){
- const set=(sel,key)=>{const e=document.querySelector(sel);if(e)e.textContent=xt(key)};
- set(".brand small","brand");set(".hero .eyebrow","heroEyebrow");set(".machine-top > span","jackpot");set(".live-dot","live");set(".points-panel > span","pointsWins");set("#spin > span","spinButton");set(".bonus-ladder","ladder");
- set("#points-modal h2","shopHeading");set("#points-modal > .modal-card > p.muted","shopDesc");set("#points-modal .legal","payLegal");
- set("#bonus-modal h2","bonusTitle");set("#bonus-modal > .modal-card > p.muted","bonusDesc");const streak=document.querySelector(".bonus-streak");if(streak&&streak.firstChild)streak.firstChild.nodeValue=xt("streak")+" ";set(".bonus-daily-label","daily");set("#bonus-claim","claimButton");
- const tasks=["subscribe","subscribe2","join","bot"];
- document.querySelectorAll(".bonus-task-card .bonus-task-heading b").forEach((e,i)=>{if(tasks[i])e.textContent=xt(tasks[i])});
- document.querySelectorAll(".bonus-task-card .bonus-task-heading small").forEach(e=>e.textContent=xt("oneTime"));
- set(".referral-invite-title","invite");const inviteText=document.querySelector(".referral-invite-card p");if(inviteText)inviteText.innerHTML=xt("refExplain");set("#referrals-modal h2","refTitle");set("#stats-modal h2","statsTitle");set("#referrals-modal .referral-list-title","yourPlayers");
- document.querySelectorAll(".bonus-channel-link").forEach((e,i)=>e.textContent=xt(i===2?"goChat":i===3?"goBot":"goChannel"));
- document.querySelectorAll(".bonus-task-check").forEach((e,i)=>e.textContent=xt(i===2?"checkJoin":i===3?"claim30":"check"));
- set("#top-modal h2","topTitle");
- document.querySelectorAll("[data-top-period]").forEach((e,i)=>e.textContent=xt(["all","month","week"][i]));
- set("#profile-modal h2","profileTitle");set("#profile-modal .muted","profileDesc");set("#profile-stats span","stats");set("#profile-referrals span","referrals");set("#profile-rules span","rules");
- document.querySelectorAll(".shop-offer").forEach((e)=>{const code=e.dataset.product,span=e.querySelector("span"),b=span?.querySelector("b"),small=span?.querySelector("small");if(!b||!small)return;if(code==="vip"){b.textContent=xt("vipForever");small.textContent=xt("vipDesc");}else{const n=code.split("_")[1];b.textContent=n+" "+xt("spinWord");small.textContent=xt("pack")+(n==="100"?"": " · "+xt("discount"+({200:5,300:10,400:15,500:20}[n])));}});
- const loader=document.querySelector(".loader-caption span");if(loader)loader.textContent=xt("loader");
- const player=$("player-avatar");if(player)player.setAttribute("aria-label",xt("avatar"));
-}
-
- const set=(sel,key)=>{const e=document.querySelector(sel);if(e)e.textContent=xt(key)};
- set(".brand small","brand");set(".hero .eyebrow","heroEyebrow");set(".machine-top > span","jackpot");set(".live-dot","live");set(".points-panel > span","pointsWins");set("#spin > span","spinButton");set(".bonus-ladder","ladder");
- set("#points-modal h2","shopHeading");set("#points-modal > .modal-card > p.muted","shopDesc");set("#points-modal .legal","payLegal");
- set("#bonus-modal h2","bonusTitle");set("#bonus-modal > .modal-card > p.muted","bonusDesc");set(".bonus-streak","streak");set(".bonus-daily-label","daily");set("#bonus-claim","claimButton");
- const tasks=["subscribe","subscribe2","join","bot"];
- document.querySelectorAll(".bonus-task-card .bonus-task-heading b").forEach((e,i)=>{if(tasks[i])e.textContent=xt(tasks[i])});
- document.querySelectorAll(".bonus-task-card .bonus-task-heading small").forEach(e=>e.textContent=xt("oneTime"));
- set(".referral-invite-title","invite");set("#referrals-modal h2","refTitle");set("#stats-modal h2","statsTitle");set("#referrals-modal .referral-list-title","yourPlayers");
- document.querySelectorAll(".bonus-channel-link").forEach((e,i)=>e.textContent=xt(i===2?"goChat":i===3?"goBot":"goChannel"));
- document.querySelectorAll(".bonus-task-check").forEach((e,i)=>e.textContent=xt(i===2?"checkJoin":i===3?"claim30":"check"));
- set("#top-modal h2","topTitle");
- document.querySelectorAll("[data-top-period]").forEach((e,i)=>e.textContent=xt(["all","month","week"][i]));
- set("#profile-modal h2","profileTitle");set("#profile-modal .muted","profileDesc");set("#profile-stats span","stats");set("#profile-referrals span","referrals");set("#profile-rules span","rules");
- document.querySelectorAll(".shop-offer").forEach((e)=>{const code=e.dataset.product,span=e.querySelector("span"),b=span?.querySelector("b"),small=span?.querySelector("small");if(!b||!small)return;if(code==="vip"){b.textContent=xt("vipForever");small.textContent=xt("vipDesc");}else{const n=code.split("_")[1];b.textContent=n+" "+xt("spinWord");small.textContent=xt("pack")+(n==="100"?"": " · "+xt("discount"+({200:5,300:10,400:15,500:20}[n])));}});
- const loader=document.querySelector(".loader-caption span");if(loader)loader.textContent=xt("loader");
- const player=$("player-avatar");if(player)player.setAttribute("aria-label",xt("avatar"));
-}
-
 function setLanguage(value){language=value;localStorage.setItem("iaaras2-language",value);applyLanguage();}
 
 let spins=0,points=0,busy=false,vipActive=false;
