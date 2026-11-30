@@ -1203,3 +1203,51 @@ body{background:radial-gradient(ellipse at 50% 0%,#211536 0%,#080611 72%)!import
 @media(prefers-reduced-motion:reduce){
  .app,.app:before,.app:after{animation:none!important}
 }
+
+
+/* Slot-window volumetric smoke: isolated below symbols and payline SVG. */
+.reels{isolation:isolate!important;position:relative!important}
+.reel-smoke{
+ position:absolute;inset:8px;z-index:1;overflow:hidden;pointer-events:none;
+ border-radius:10px;opacity:.96;contain:paint;
+ background:
+  radial-gradient(ellipse at 18% 72%,#00f5e866 0%,transparent 42%),
+  radial-gradient(ellipse at 78% 28%,#ed32f366 0%,transparent 44%),
+  radial-gradient(ellipse at 52% 55%,#873bff55 0%,transparent 48%);
+ mix-blend-mode:screen;
+}
+.reel-smoke:before,.reel-smoke:after{
+ content:"";position:absolute;inset:-28%;border-radius:48%;
+ background:
+  radial-gradient(ellipse at 24% 52%,#16f6edaa 0%,#16f6ed44 17%,transparent 39%),
+  radial-gradient(ellipse at 65% 38%,#d52bff99 0%,#d52bff40 19%,transparent 43%),
+  radial-gradient(ellipse at 48% 76%,#ff36b866 0%,transparent 38%),
+  radial-gradient(ellipse at 78% 70%,#673dff77 0%,transparent 42%);
+ filter:url(#slot-smoke-filter);
+ will-change:transform,background-position;
+}
+.reel-smoke:before{animation:slot-smoke-flow-a 13s ease-in-out infinite alternate}
+.reel-smoke:after{
+ inset:-35%;opacity:.7;filter:url(#slot-smoke-filter) blur(5px);
+ background:
+  radial-gradient(ellipse at 20% 65%,#8d4bff99 0%,transparent 42%),
+  radial-gradient(ellipse at 72% 25%,#12e9e9aa 0%,transparent 40%),
+  radial-gradient(ellipse at 55% 52%,#f52ba777 0%,transparent 44%);
+ animation:slot-smoke-flow-b 17s ease-in-out infinite alternate;
+}
+@keyframes slot-smoke-flow-a{
+ 0%{transform:translate3d(-5%,8%,0) rotate(-8deg) scale(.92);background-position:0 0}
+ 50%{transform:translate3d(4%,-3%,0) rotate(7deg) scale(1.08);background-position:35% 55%}
+ 100%{transform:translate3d(-2%,-9%,0) rotate(-4deg) scale(1.16);background-position:80% 20%}
+}
+@keyframes slot-smoke-flow-b{
+ 0%{transform:translate3d(7%,5%,0) rotate(9deg) scale(1.08)}
+ 50%{transform:translate3d(-6%,-5%,0) rotate(-7deg) scale(.96)}
+ 100%{transform:translate3d(3%,-11%,0) rotate(5deg) scale(1.12)}
+}
+.reels>.reel{position:relative!important;z-index:2!important;background:transparent!important}
+.reels>.paylines{z-index:5!important}
+.reels>.win-float{z-index:12!important}
+@media(prefers-reduced-motion:reduce){
+ .reel-smoke:before,.reel-smoke:after{animation:none}
+}
