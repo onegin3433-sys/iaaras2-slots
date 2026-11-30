@@ -1145,41 +1145,40 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 .rules-symbol img[src*="lemon-slot"]{object-fit:contain!important;border-radius:0!important;}
 
 
-/* Visible, slow cyberpunk smoke. Kept behind the app and isolated from reel animation. */
-html{background:#0c0816}
-body{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#0c0816)}
-body::before,body::after{
- content:"";position:fixed;inset:-18%;z-index:0;display:block;pointer-events:none;
+/* CYBERPUNK SMOKE — dedicated fixed layer, independent from reels and app layout. */
+html{background:#080611!important}
+body{position:relative;isolation:isolate;overflow-x:hidden;background:transparent!important}
+.cyber-smoke{
+ position:fixed!important;inset:0!important;z-index:0!important;display:block!important;
+ pointer-events:none!important;overflow:hidden!important;opacity:1!important;
  background:
-  radial-gradient(ellipse 18% 38% at 12% 72%,rgba(0,238,255,.48) 0%,rgba(0,238,255,.18) 38%,transparent 72%),
-  radial-gradient(ellipse 16% 42% at 32% 88%,rgba(0,190,255,.34) 0%,rgba(0,190,255,.12) 42%,transparent 72%),
-  radial-gradient(ellipse 20% 44% at 76% 76%,rgba(230,40,255,.44) 0%,rgba(230,40,255,.16) 42%,transparent 74%),
-  radial-gradient(ellipse 17% 38% at 92% 48%,rgba(255,45,190,.34) 0%,rgba(255,45,190,.12) 42%,transparent 72%),
-  radial-gradient(ellipse 25% 24% at 52% 28%,rgba(112,74,255,.28),transparent 74%);
- filter:blur(24px) saturate(1.35);
- opacity:.88;mix-blend-mode:screen;
- transform:translate3d(-2%,2%,0) scale(1.04);
- animation:cyber-smoke-flow 18s ease-in-out infinite alternate;
+  radial-gradient(ellipse 42% 34% at 2% 48%,rgba(0,245,255,.62),transparent 74%),
+  radial-gradient(ellipse 36% 42% at 100% 58%,rgba(255,35,205,.58),transparent 72%),
+  radial-gradient(ellipse 44% 30% at 50% 2%,rgba(139,55,255,.46),transparent 75%),
+  radial-gradient(ellipse 38% 30% at 48% 100%,rgba(0,160,255,.38),transparent 76%);
+ animation:smoke-drift 13s ease-in-out infinite alternate!important;
 }
-body::after{
+.cyber-smoke:before,.cyber-smoke:after{
+ content:"";position:absolute;inset:-22%;display:block;
  background:
-  radial-gradient(ellipse 12% 36% at 24% 38%,rgba(0,220,255,.30),transparent 74%),
-  radial-gradient(ellipse 15% 40% at 62% 86%,rgba(176,65,255,.38),transparent 74%),
-  radial-gradient(ellipse 14% 34% at 84% 22%,rgba(255,55,195,.34),transparent 74%),
-  radial-gradient(ellipse 26% 18% at 48% 62%,rgba(65,115,255,.22),transparent 76%);
- opacity:.72;filter:blur(32px) saturate(1.4);
- animation:cyber-smoke-flow-two 25s ease-in-out infinite alternate;
+  radial-gradient(ellipse 18% 44% at 15% 65%,rgba(0,238,255,.78),transparent 70%),
+  radial-gradient(ellipse 16% 40% at 35% 82%,rgba(40,100,255,.58),transparent 72%),
+  radial-gradient(ellipse 20% 46% at 78% 66%,rgba(245,35,210,.72),transparent 72%),
+  radial-gradient(ellipse 15% 38% at 91% 35%,rgba(255,70,170,.62),transparent 72%),
+  radial-gradient(ellipse 22% 30% at 52% 38%,rgba(145,65,255,.48),transparent 74%);
+ filter:blur(17px) saturate(1.7);
+ animation:smoke-cloud-one 17s ease-in-out infinite alternate;
+}
+.cyber-smoke:after{
+ background:
+  radial-gradient(ellipse 13% 38% at 25% 28%,rgba(0,230,255,.62),transparent 72%),
+  radial-gradient(ellipse 17% 42% at 67% 78%,rgba(190,55,255,.66),transparent 72%),
+  radial-gradient(ellipse 15% 36% at 84% 18%,rgba(255,50,195,.62),transparent 72%);
+ filter:blur(23px) saturate(1.8);
+ animation:smoke-cloud-two 22s ease-in-out infinite alternate;
 }
 .app{position:relative;z-index:1}
-@keyframes cyber-smoke-flow{
- 0%{transform:translate3d(-4%,3%,0) scale(1.02) rotate(-2deg)}
- 50%{transform:translate3d(2%,-2%,0) scale(1.10) rotate(1deg)}
- 100%{transform:translate3d(5%,1%,0) scale(1.06) rotate(3deg)}
-}
-@keyframes cyber-smoke-flow-two{
- 0%{transform:translate3d(4%,-3%,0) scale(1.08) rotate(2deg)}
- 100%{transform:translate3d(-5%,3%,0) scale(1.02) rotate(-3deg)}
-}
-@media(prefers-reduced-motion:reduce){
- body::before,body::after{animation:none}
-}
+@keyframes smoke-drift{from{background-position:0 0,0 0,0 0,0 0}to{background-position:8% -5%, -7% 6%, 4% 8%, -5% -7%}}
+@keyframes smoke-cloud-one{from{transform:translate3d(-4%,2%,0) scale(.96) rotate(-3deg)}to{transform:translate3d(5%,-3%,0) scale(1.08) rotate(4deg)}}
+@keyframes smoke-cloud-two{from{transform:translate3d(5%,-4%,0) scale(1.05) rotate(3deg)}to{transform:translate3d(-5%,4%,0) scale(.98) rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.cyber-smoke,.cyber-smoke:before,.cyber-smoke:after{animation:none!important}}
