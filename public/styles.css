@@ -1251,3 +1251,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#211536 0%,#080611 72%)!import
 @media(prefers-reduced-motion:reduce){
  .reel-smoke:before,.reel-smoke:after{animation:none}
 }
+
+/* Keep payline strokes behind reel symbols, while above the smoke layer. */
+.reels>.paylines{z-index:1!important;pointer-events:none}
+.reels>.reel{z-index:2!important}
