@@ -77,6 +77,13 @@ function toast(message){
  el.classList.add("show");
  setTimeout(()=>el.classList.remove("show"),2600);
 }
+function rewardToast(amount){
+ const el=$("toast");if(!el)return;
+ el.classList.remove("show");el.classList.add("reward-toast");
+ el.textContent="🎁  +"+fmt(amount)+" БЕСПЛАТНЫХ СПИНОВ!";
+ requestAnimationFrame(()=>el.classList.add("show"));
+ clearTimeout(el._rewardTimer);el._rewardTimer=setTimeout(()=>{el.classList.remove("show","reward-toast");},3600);
+}
 function render(){
  $("balance").textContent=fmt(spins);
  $("points").textContent=fmt(points);
@@ -249,7 +256,7 @@ async function openBonus(){
  catch(error){$("bonus-status").textContent=error.message||"Не удалось загрузить бонус";}
 }
 $("nav-bonus").addEventListener("click",openBonus);
-$("bonus-claim").addEventListener("click",async()=>{const button=$("bonus-claim");button.disabled=true;try{const data=await api("/api/bonus/claim",{});spins=data.spins;points=data.points;render();$("bonus-streak").textContent=data.streak;$("bonus-reward").textContent="Получено: +"+data.amount+" спинов";$("bonus-status").textContent="Отлично! Следующий бонус будет больше, если зайдёшь завтра." ;button.textContent="ПОЛУЧЕНО";}catch(error){toast(error.message);button.disabled=false;openBonus();}});
+$("bonus-claim").addEventListener("click",async()=>{const button=$("bonus-claim");button.disabled=true;try{const data=await api("/api/bonus/claim",{});spins=data.spins;points=data.points;render();$("bonus-streak").textContent=data.streak;$("bonus-reward").textContent="Получено: +"+data.amount+" спинов";$("bonus-status").textContent="Отлично! Следующий бонус будет больше, если зайдёшь завтра." ;button.textContent="ПОЛУЧЕНО";rewardToast(data.amount);}catch(error){toast(error.message);button.disabled=false;openBonus();}});
 $("bonus-modal").addEventListener("click",event=>{if(event.target===$("bonus-modal"))$("bonus-modal").classList.add("hidden");});
 document.querySelectorAll("[data-close-bonus]").forEach(button=>button.addEventListener("click",()=>$("bonus-modal").classList.add("hidden")));
 $("nav-profile").addEventListener("click",()=>$("rules-modal").classList.remove("hidden"));
