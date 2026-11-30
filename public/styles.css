@@ -768,3 +768,13 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(91,28,112,.24) 0%,transp
 .top-player b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top-avatar{display:grid;place-items:center;position:relative;flex:0 0 30px;width:30px;height:30px;overflow:hidden;border:1px solid var(--cyber-pink);border-radius:50%;box-sizing:border-box;color:var(--cyber-cyan);font-size:15px;line-height:1}
 .top-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+/* Profile menu and player statistics */
+.profile-menu-card,.stats-card{max-height:85vh;overflow-y:auto}
+.profile-action{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:15px 16px;border:1px solid #31f5ff66;border-radius:13px;background:linear-gradient(100deg,#152d49,#291536);color:#fff;font:800 13px Manrope,system-ui;letter-spacing:1px;text-align:left}
+.profile-action span{flex:1}
+.profile-action b{font-size:24px;color:var(--cyber-cyan)}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.stats-item{min-width:0;padding:14px 11px;border:1px solid #31f5ff55;border-radius:12px;background:#0b1830aa}
+.stats-item small{display:block;min-height:28px;color:#a9bad4;font-size:9px;letter-spacing:1px}
+.stats-item b{display:block;margin-top:7px;color:var(--cyber-cyan);font-size:19px;overflow-wrap:anywhere}
