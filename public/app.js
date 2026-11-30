@@ -126,6 +126,7 @@ function rewardToast(amount){
  clearTimeout(el._rewardTimer);el._rewardTimer=setTimeout(()=>{el.classList.remove("show","reward-toast");},3600);
 }
 function render(){
+ const vipBadge=$("player-vip-badge");if(vipBadge)vipBadge.hidden=!vipActive;
  $("balance").textContent=fmt(spins);
  $("points").textContent=fmt(points);
  const spinCountLabel=$("spin").querySelector("small");
