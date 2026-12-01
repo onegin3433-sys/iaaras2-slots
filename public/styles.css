@@ -1298,3 +1298,15 @@ body{background:radial-gradient(ellipse at 50% 0%,#211536 0%,#080611 72%)!import
  filter:none!important;
  will-change:auto!important;
 }
+
+/* Leaderboard responsive layout: keep long usernames from pushing scores off-screen. */
+.modal-card{box-sizing:border-box;min-width:0;max-width:100%}
+.top-card{width:min(100%,420px);min-width:0;overflow-x:hidden}
+.top-list{width:100%;min-width:0;box-sizing:border-box;overflow-x:hidden}
+.top-row{width:100%;min-width:0;box-sizing:border-box;gap:8px}
+.top-player{flex:1 1 0;min-width:0;overflow:hidden}
+.top-player b{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:hidden}
+.top-name{display:block;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-row>strong{flex:0 0 auto;max-width:34%;overflow:hidden;text-overflow:ellipsis;text-align:right;font-size:10px}
+.top-row>strong .points-coin{width:14px;height:14px;object-fit:contain;vertical-align:middle}
+@media(max-width:380px){.top-row{padding:10px 9px;gap:6px}.top-rank{width:22px}.top-avatar{flex-basis:27px;width:27px;height:27px}.top-row>strong{max-width:36%;font-size:9px}.top-player{gap:6px}}
