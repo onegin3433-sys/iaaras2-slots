@@ -177,7 +177,7 @@ function winSound(){playSfx(1.94,.29,1);setTimeout(()=>playSfx(2.33,.17,.95),260
 function loseSound(){playSfx(1.58,.26,.35);}
 
 
-const fmt=const fmt=n=>new Intl.NumberFormat(language==="es"?"es-AR":language==="en"?"en-US":"ru-RU").format(n);
+const fmt=n=>new Intl.NumberFormat(language==="es"?"es-AR":language==="en"?"en-US":"ru-RU").format(n);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function toast(message){
  const el=$("toast");
