@@ -27,8 +27,14 @@ if(path==="/api/me"&&req.method==="GET"){const r=await env.DB.prepare("SELECT sp
 if(path==="/api/referral/register"&&req.method==="POST"){
  // The inviter is trusted only when it was recorded by the Telegram /start webhook.
  // Never accept referrer IDs supplied by the Mini App client.
- const pending=await env.DB.prepare("SELECT referrer_id FROM pending_referrals WHERE referred_id=?").bind(id).first();
- const referrerId=String(pending?.referrer_id||"");
+ const pending=await env.DB.prepare("SELECT referrer_id,created_at FROM pending_referrals WHERE referred_id=?").bind(id).first();
+ const account=await env.DB.prepare("SELECT created_at FROM users WHERE telegram_id=?").bind(id).first();
+ // Only accounts created after opening the referral deep link qualify as new players.
+ if(!pending||!account||Number(account.created_at)<Number(pending.created_at)){
+  await env.DB.prepare("DELETE FROM pending_referrals WHERE referred_id=?").bind(id).run();
+  return json({rewarded:false,reason:"existing_player"});
+ }
+ const referrerId=String(pending.referrer_id||"");
  if(!referrerId)return json({rewarded:false,reason:"no_pending_referral"});
  if(!/^\d{1,24}$/.test(referrerId)||referrerId===id){await env.DB.prepare("DELETE FROM pending_referrals WHERE referred_id=?").bind(id).run();return json({rewarded:false,reason:"invalid_referrer"});}
  const referrer=await env.DB.prepare("SELECT telegram_id FROM users WHERE telegram_id=?").bind(referrerId).first();
