@@ -65,13 +65,25 @@ if(path==="/api/wheel/craft"&&req.method==="POST"){
  if(!Number.isInteger(photoId)||photoId<1||photoId>8)return json({error:"Нельзя создать эту фотографию"},400);
  const t=now();
  const results=await env.DB.batch([
-  env.DB.prepare("UPDATE wheel_photo_collection SET quantity=quantity-4,updated_at=? WHERE telegram_id=? AND photo_id=? AND quantity>=4").bind(t,id,photoId),
+  env.DB.prepare("UPDATE users SET points=COALESCE(points,0)-100,updated_at=? WHERE telegram_id=? AND COALESCE(points,0)>=100 AND EXISTS(SELECT 1 FROM wheel_photo_collection WHERE telegram_id=? AND photo_id=? AND quantity>=4)").bind(t,id,id,photoId),
+  env.DB.prepare("UPDATE wheel_photo_collection SET quantity=quantity-4,updated_at=? WHERE telegram_id=? AND photo_id=? AND quantity>=4 AND changes()=1").bind(t,id,photoId),
   env.DB.prepare("INSERT INTO wheel_photo_collection(telegram_id,photo_id,quantity,updated_at) SELECT ?,?,1,? WHERE changes()=1 ON CONFLICT(telegram_id,photo_id) DO UPDATE SET quantity=wheel_photo_collection.quantity+1,updated_at=excluded.updated_at").bind(id,photoId+1,t),
   env.DB.prepare("DELETE FROM wheel_photo_collection WHERE telegram_id=? AND photo_id=? AND quantity<=0").bind(id,photoId)
  ]);
- if(!results[0]?.meta?.changes)return json({error:"Нужно 4 одинаковые фотографии"},400);
- const rows=await env.DB.prepare("SELECT photo_id,quantity FROM wheel_photo_collection WHERE telegram_id=? ORDER BY photo_id").bind(id).all();
- return json({ok:true,collection:rows.results||[]});
+ if(!results[0]?.meta?.changes){
+  const [account,owned]=await Promise.all([
+   env.DB.prepare("SELECT points FROM users WHERE telegram_id=?").bind(id).first(),
+   env.DB.prepare("SELECT quantity FROM wheel_photo_collection WHERE telegram_id=? AND photo_id=?").bind(id,photoId).first()
+  ]);
+  if(Number(account?.points||0)<100)return json({error:"Для крафта нужно 100 IP.",points:account?.points||0},400);
+  if(Number(owned?.quantity||0)<4)return json({error:"Нужно 4 одинаковые фотографии."},400);
+  return json({error:"Не удалось выполнить крафт. Попробуй ещё раз."},409);
+ }
+ const [rows,account]=await Promise.all([
+  env.DB.prepare("SELECT photo_id,quantity FROM wheel_photo_collection WHERE telegram_id=? ORDER BY photo_id").bind(id).all(),
+  env.DB.prepare("SELECT points FROM users WHERE telegram_id=?").bind(id).first()
+ ]);
+ return json({ok:true,points:account?.points||0,collection:rows.results||[]});
 }
 if(path==="/api/wheel/spin"&&req.method==="POST"){
  if(!wheelAdmin)return json({error:"Forbidden"},403);
