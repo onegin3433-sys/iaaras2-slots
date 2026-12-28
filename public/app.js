@@ -428,6 +428,16 @@ function renderWheelAlbum(album=[]){
  $("wheel-album-count").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" / 7";
  grid.innerHTML=items.length?items.map(x=>'<div class="wheel-album-item"><img loading="lazy" src="https://iaaras2-games-test.onegin343.workers.dev/media/wheel/'+String(x.photo_id).padStart(2,"0")+'.webp" alt="Photo '+x.photo_id+'"><span>PHOTO '+x.photo_id+(Number(x.quantity)>1?' ×'+fmt(x.quantity):"")+'</span></div>').join(""):'<p class="wheel-album-empty">'+wheelCopy().empty+'</p>';
 }
+async function loadWheelCollection(){
+ const data=await api("/api/wheel/collection");
+ const items=data.collection||[],grid=$("wheel-collection-grid");
+ $("wheel-collection-summary").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" ФОТО · 9 УРОВНЕЙ";
+ grid.innerHTML=Array.from({length:9},(_,i)=>{const id=i+1,item=items.find(x=>Number(x.photo_id)===id),qty=Number(item?.quantity||0),craftable=id<9&&qty>=4;return '<article class="wheel-collection-item"><img src="https://iaaras2-games-test.onegin343.workers.dev/media/wheel/'+String(id).padStart(2,"0")+'.webp" alt="Фото '+id+'" loading="lazy"><b>ФОТО №'+id+'</b><span>В наличии: '+qty+'</span>'+(id<9?'<button type="button" data-craft-photo="'+id+'" '+(craftable?'':'disabled')+'>СОЗДАТЬ №'+(id+1)+' · 4 ШТ.</button>':'<small>МАКСИМАЛЬНЫЙ УРОВЕНЬ</small>')+'</article>';}).join("");
+ grid.querySelectorAll("[data-craft-photo]").forEach(btn=>btn.addEventListener("click",async()=>{btn.disabled=true;try{const result=await api("/api/wheel/craft",{photoId:Number(btn.dataset.craftPhoto)});renderWheelAlbum(result.collection||[]);await loadWheelCollection();$("wheel-craft-status").textContent="Крафт выполнен: создана фотография следующего уровня.";}catch(e){$("wheel-craft-status").textContent=e.message||"Не удалось выполнить крафт";btn.disabled=false;}}));
+}
+$("wheel-collection-open").addEventListener("click",async()=>{$("wheel-collection-modal").classList.remove("hidden");$("wheel-craft-status").textContent="ЗАГРУЗКА КОЛЛЕКЦИИ…";try{await loadWheelCollection();}catch(e){$("wheel-craft-status").textContent=e.message||"Ошибка загрузки";}});
+$("wheel-collection-close").addEventListener("click",()=>$("wheel-collection-modal").classList.add("hidden"));
+$("wheel-collection-modal").addEventListener("click",e=>{if(e.target===$("wheel-collection-modal"))$("wheel-collection-modal").classList.add("hidden");});
 // Test-only admin grant UI handler.
 async function claimTestPoints(){if(!isAdmin)return;const button=$("wheel-test-credit");if(!button)return;button.disabled=true;try{const result=await api("/api/admin/test-credit",{});await loadWheel();$("wheel-result").textContent=result.granted?"✅ +10 000 IP для тестирования":"ℹ️ Тестовые 10 000 IP уже были начислены";button.textContent=result.granted?"10 000 IP ДОБАВЛЕНО":"ТЕСТОВЫЙ БОНУС УЖЕ ПОЛУЧЕН";}catch(error){$("wheel-result").textContent=error.message||tr("request");button.disabled=false;}}
 async function loadWheel(){const data=await api("/api/wheel");points=data.points;spins=data.spins;render();$("wheel-points").textContent=fmt(points);renderWheelAlbum(data.album||[]);}
