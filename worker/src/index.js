@@ -46,9 +46,9 @@ if(path==="/api/wheel/spin"&&req.method==="POST"){
  const previous=await env.DB.prepare("SELECT prize_key,prize_type,prize_value,prize_label FROM wheel_spins WHERE request_id=? AND telegram_id=?").bind(requestId,id).first();
  if(previous){const account=await env.DB.prepare("SELECT points,spins FROM users WHERE telegram_id=?").bind(id).first();return json({prize:{key:previous.prize_key,type:previous.prize_type,value:previous.prize_value,label:previous.prize_label},points:account?.points||0,spins:account?.spins||0,replayed:true});}
  const prizes=[
-  {key:"points-100",type:"points",value:100,label:"100 IP",weight:13},{key:"points-250",type:"points",value:250,label:"250 IP",weight:11},{key:"points-500",type:"points",value:500,label:"500 IP",weight:9},
-  {key:"spins-10",type:"spins",value:10,label:"10 SPINS",weight:13},{key:"spins-25",type:"spins",value:25,label:"25 SPINS",weight:11},{key:"spins-50",type:"spins",value:50,label:"50 SPINS",weight:9},
-  {key:"photo-1",type:"photo",value:1,label:"PHOTO 1",weight:8},{key:"photo-2",type:"photo",value:2,label:"PHOTO 2",weight:6},{key:"photo-3",type:"photo",value:3,label:"PHOTO 3",weight:5},{key:"photo-4",type:"photo",value:4,label:"PHOTO 4",weight:4},{key:"photo-5",type:"photo",value:5,label:"PHOTO 5",weight:3},{key:"photo-6",type:"photo",value:6,label:"PHOTO 6",weight:2},{key:"photo-7",type:"photo",value:7,label:"PHOTO 7",weight:1}
+  {key:"points-100",type:"points",value:100,label:"100 IP",weight:25},{key:"points-250",type:"points",value:250,label:"250 IP",weight:20},{key:"points-500",type:"points",value:500,label:"500 IP",weight:15},
+  {key:"spins-10",type:"spins",value:10,label:"10 SPINS",weight:25},{key:"spins-25",type:"spins",value:25,label:"25 SPINS",weight:20},{key:"spins-50",type:"spins",value:50,label:"50 SPINS",weight:15},
+  {key:"photo-1",type:"photo",value:1,label:"PHOTO 1",weight:20},{key:"photo-2",type:"photo",value:2,label:"PHOTO 2",weight:11},{key:"photo-3",type:"photo",value:3,label:"PHOTO 3",weight:8},{key:"photo-4",type:"photo",value:4,label:"PHOTO 4",weight:6},{key:"photo-5",type:"photo",value:5,label:"PHOTO 5",weight:3},{key:"photo-6",type:"photo",value:6,label:"PHOTO 6",weight:1},{key:"photo-7",type:"photo",value:7,label:"PHOTO 7",weight:0}
  ];
  const total=prizes.reduce((sum,p)=>sum+p.weight,0);let roll=crypto.getRandomValues(new Uint32Array(1))[0]/0x100000000*total,prize=prizes[prizes.length-1];
  for(const item of prizes){roll-=item.weight;if(roll<0){prize=item;break;}}
