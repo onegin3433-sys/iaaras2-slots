@@ -209,10 +209,21 @@ export default {
     if (request.method === "GET" && url.pathname.startsWith("/media/")) {
       const key = safeKey(url.pathname);
       if (!key) return new Response("Not found", { status: 404 });
+      const match = /^\/media\/wheel\/(0[1-9])\.webp$/.exec(url.pathname);
+      const token = url.searchParams.get("token") || "";
+      const parts = token.split(".");
+      if (!match || parts.length !== 3 || !env.BOT_TOKEN) return new Response("Forbidden", { status: 403 });
+      const userId = parts[0], expires = Number(parts[1]), signature = parts[2];
+      const now = Math.floor(Date.now()/1000);
+      if (!/^\d+$/.test(userId) || !Number.isInteger(expires) || expires < now || expires > now + 120) return new Response("Forbidden", { status: 403 });
+      const payload = userId + ":" + Number(match[1]) + ":" + expires;
+      const cryptoKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.BOT_TOKEN), {name:"HMAC",hash:"SHA-256"}, false, ["sign"]);
+      const expected = Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, new TextEncoder().encode(payload))),x=>x.toString(16).padStart(2,"0")).join("");
+      if (expected !== signature) return new Response("Forbidden", { status: 403 });
       try {
         const object = await b2GetObject(env, key);
         const headers = new Headers({
-          "Cache-Control": "public, max-age=3600",
+          "Cache-Control": "private, no-store",
           "X-Content-Type-Options": "nosniff"
         });
         const type = object.headers.get("content-type");
