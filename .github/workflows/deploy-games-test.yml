@@ -1,6 +1,9 @@
 name: Deploy IAARAS2 Games test Worker
 
 on:
+  push:
+    branches:
+      - feature/iaaras2-games-foundation
   workflow_dispatch:
 
 jobs:
