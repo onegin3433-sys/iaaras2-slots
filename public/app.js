@@ -446,7 +446,8 @@ async function spinWheel(){
  finally{wheelBusy=false;button.disabled=false;}
 }
 $("nav-wheel").addEventListener("click",openWheel);
-$("wheel-spin").addEventListener("click",spinWheel);\n$("wheel-test-credit").addEventListener("click",claimTestPoints);
+$("wheel-spin").addEventListener("click",spinWheel);
+$("wheel-test-credit").addEventListener("click",claimTestPoints);
 $("wheel-modal").addEventListener("click",event=>{if(event.target===$("wheel-modal")&&!wheelBusy)$("wheel-modal").classList.add("hidden");});
 document.querySelectorAll("[data-close-wheel]").forEach(button=>button.addEventListener("click",()=>{if(!wheelBusy)$("wheel-modal").classList.add("hidden");}));
 window.addEventListener("resize",()=>{if(!$("wheel-modal").classList.contains("hidden"))drawWheel();});
