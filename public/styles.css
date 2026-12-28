@@ -1327,3 +1327,36 @@ body{background:radial-gradient(ellipse at 50% 0%,#211536 0%,#080611 72%)!import
 #top-modal .top-row>strong{display:flex;align-items:center;justify-content:flex-end;gap:3px;max-width:112px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9px}
 #top-modal .top-row>strong .points-coin{width:13px;height:13px;flex:0 0 13px;object-fit:contain}
 @media(max-width:360px){#top-modal .top-card{padding:22px 10px}#top-modal .top-row{grid-template-columns:21px minmax(0,1fr) auto;gap:6px;padding:9px 7px}#top-modal .top-rank{width:21px}#top-modal .top-avatar{flex-basis:26px;width:26px;height:26px}#top-modal .top-row>strong{max-width:92px;font-size:8px}}
+
+/* IAARAS2 admin prize wheel — cyan / violet / magenta club neon. */
+#wheel-modal{display:block;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:14px}
+#wheel-modal.hidden{display:none}
+#wheel-modal .wheel-card{width:min(100%,440px);max-height:none;margin:0 auto 18px;padding:24px 16px 20px;border-color:#bd68df88;background:radial-gradient(ellipse at 50% 0%,#3b1b59 0%,#1a102b 52%,#100a1d 100%);box-shadow:0 0 24px #a33bff24,0 20px 70px #000b}
+.wheel-card h2{text-align:center;font-size:clamp(21px,6vw,27px);letter-spacing:1px}
+.wheel-card .wheel-subtitle{text-align:center;margin:4px 0 12px}
+.wheel-balance-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #bd68df66;border-radius:12px;background:#17112acc;color:#bfaed1;font-size:8px;letter-spacing:1.2px}
+.wheel-balance-row b{display:flex;align-items:center;gap:5px;color:#a8f8ff;font-size:14px;letter-spacing:.3px}
+.wheel-balance-row img{width:18px;height:18px;object-fit:contain}
+.wheel-stage{position:relative;width:min(78vw,330px);aspect-ratio:1;margin:18px auto 12px;display:grid;place-items:center}
+.wheel-disc{position:relative;width:100%;height:100%;border-radius:50%;border:5px solid #b8f5ff;box-shadow:0 0 0 3px #8c4ce4,0 0 0 7px #26133d,0 0 24px #29dffb88,0 0 42px #bd32e477;transition:transform 5.2s cubic-bezier(.11,.72,.08,1);overflow:hidden}
+.wheel-disc:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffffff22 0deg 1deg,transparent 1deg 27.692deg);pointer-events:none}
+.wheel-labels{position:absolute;inset:0}
+.wheel-label{position:absolute;left:50%;top:50%;width:68px;margin-left:-34px;margin-top:-7px;text-align:center;color:#fff;font-size:7px;line-height:1.1;font-weight:900;letter-spacing:.3px;text-shadow:0 1px 3px #000;white-space:nowrap;transform-origin:center;pointer-events:none}
+.wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 25%,#fff0bd,#d99b42 55%,#6b3b91 100%);border:4px solid #f7d98e;box-shadow:0 0 0 4px #251438,0 0 18px #f4c86a99;color:#2a1538;font-size:24px;font-weight:900;z-index:2}
+.wheel-hub small{display:block;font-size:6px;letter-spacing:1px}
+.wheel-pointer{position:absolute;z-index:4;top:-7px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:25px solid #ffe6a5;filter:drop-shadow(0 0 5px #ffdb77)}
+.wheel-result{min-height:38px;margin:6px 0 10px;text-align:center;color:#a8f8ff;font-size:11px;line-height:1.45;font-weight:900;letter-spacing:1px;text-shadow:0 0 12px #42e9ff55}
+.wheel-spin-button{max-width:100%;background:linear-gradient(100deg,#43e8ef,#a77aff 52%,#f04ac8);color:#160e29;box-shadow:0 4px 0 #533078,0 8px 18px #0007}
+.wheel-spin-button:disabled{opacity:.55}
+.wheel-album{margin-top:20px;padding-top:14px;border-top:1px solid #ffffff22}
+.wheel-album-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#e5c7ff;font-size:9px;letter-spacing:1.4px}
+.wheel-album-heading span{color:#8cefff}
+.wheel-album-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wheel-album-item{min-width:0;padding:5px;border:1px solid #8e55bd88;border-radius:10px;background:linear-gradient(145deg,#2c1a42,#171126);text-align:center}
+.wheel-album-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}
+.wheel-album-item span{display:block;margin-top:5px;color:#e7d4ff;font-size:7px;font-weight:900;overflow-wrap:anywhere}
+.wheel-album-empty{grid-column:1/-1;margin:0;padding:15px 8px;text-align:center;color:#9e91ae;font-size:9px;border:1px dashed #76528f;border-radius:10px}
+.wheel-won-photo{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px auto 0;color:#ffe6a5}
+.wheel-won-photo img{width:62px;height:62px;object-fit:cover;border-radius:9px;border:1px solid #a8f8ff;box-shadow:0 0 12px #42e9ff66}
+.wheel-legal{text-align:center}
+@media(max-width:370px){#wheel-modal{padding:9px}#wheel-modal .wheel-card{padding:22px 12px 16px}.wheel-stage{width:min(78vw,290px)}.wheel-label{font-size:6px;width:60px;margin-left:-30px}.wheel-hub{width:54px;height:54px}.wheel-album-grid{gap:5px}}

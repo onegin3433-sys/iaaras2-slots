@@ -403,9 +403,53 @@ async function openBonus(){
  catch(error){$("bonus-status").textContent=error.message||xt("errorBonus");}
 }
 $("profile-bonus").addEventListener("click",()=>{$("profile-modal").classList.add("hidden");openBonus();});
-$("nav-wheel").addEventListener("click",()=>{if(!isAdmin)return;$("wheel-modal").classList.remove("hidden");});
-$("wheel-modal").addEventListener("click",event=>{if(event.target===$("wheel-modal"))$("wheel-modal").classList.add("hidden");});
-document.querySelectorAll("[data-close-wheel]").forEach(button=>button.addEventListener("click",()=>$("wheel-modal").classList.add("hidden")));
+
+const WHEEL_PRIZES=[
+ {key:"points-100",label:"100 IP",type:"points",value:100},{key:"points-250",label:"250 IP",type:"points",value:250},{key:"points-500",label:"500 IP",type:"points",value:500},
+ {key:"spins-10",label:"10 SPINS",type:"spins",value:10},{key:"spins-25",label:"25 SPINS",type:"spins",value:25},{key:"spins-50",label:"50 SPINS",type:"spins",value:50},
+ {key:"photo-1",label:"PHOTO 1",type:"photo",value:1},{key:"photo-2",label:"PHOTO 2",type:"photo",value:2},{key:"photo-3",label:"PHOTO 3",type:"photo",value:3},{key:"photo-4",label:"PHOTO 4",type:"photo",value:4},{key:"photo-5",label:"PHOTO 5",type:"photo",value:5},{key:"photo-6",label:"PHOTO 6",type:"photo",value:6},{key:"photo-7",label:"PHOTO 7",type:"photo",value:7}
+];
+const WHEEL_TEXT={
+ ru:{title:"КОЛЕСО <span>УДАЧИ</span>",subtitle:"13 наград · одна прокрутка — 300 IP",balance:"ТВОЙ БАЛАНС",spin:"КРУТИТЬ",cost:"300 IAARAS2 POINTS",album:"АЛЬБОМ ФОТО",empty:"Выигранные фотографии появятся здесь.",legal:"Колесо доступно только администратору.",ready:"УДАЧИ!",need:"Для прокрутки нужно 300 IP.",won:"ТВОЙ ПРИЗ",photo:"Фото добавлено в альбом!",spins:"спинов",ip:"IP"},
+ en:{title:"WHEEL <span>OF FORTUNE</span>",subtitle:"13 rewards · one spin costs 300 IP",balance:"YOUR BALANCE",spin:"SPIN",cost:"300 IAARAS2 POINTS",album:"PHOTO ALBUM",empty:"Photos won on the wheel will appear here.",legal:"This wheel is available to the administrator only.",ready:"GOOD LUCK!",need:"You need 300 IP to spin.",won:"YOUR PRIZE",photo:"Photo added to your album!",spins:"spins",ip:"IP"},
+ es:{title:"RULETA <span>DE LA SUERTE</span>",subtitle:"13 premios · cada giro cuesta 300 IP",balance:"TU SALDO",spin:"GIRAR",cost:"300 IAARAS2 POINTS",album:"ÁLBUM DE FOTOS",empty:"Las fotos ganadas aparecerán aquí.",legal:"Esta ruleta está disponible solo para el administrador.",ready:"¡BUENA SUERTE!",need:"Necesitás 300 IP para girar.",won:"TU PREMIO",photo:"¡Foto agregada al álbum!",spins:"giros",ip:"IP"}
+};
+let wheelRotation=0,wheelBusy=false;
+function wheelCopy(){return WHEEL_TEXT[language]||WHEEL_TEXT.en;}
+function drawWheel(){
+ const labels=$("wheel-labels"),disc=$("wheel-disc");if(!labels||!disc)return;
+ const step=360/WHEEL_PRIZES.length,colors=["#19c9d6","#7044a8","#c42eaa","#245c91","#8d54c6","#bd3d80","#1b8997","#51317d","#9b347e","#236c83","#7044a8","#9c3d6c","#245c91"];
+ disc.style.background="conic-gradient("+WHEEL_PRIZES.map((p,i)=>colors[i]+" "+(i*step)+"deg "+((i+1)*step)+"deg").join(",")+")";
+ labels.innerHTML=WHEEL_PRIZES.map((p,i)=>'<span class="wheel-label" style="transform:rotate('+(i*step+step/2)+'deg) translateY(-'+(disc.clientWidth*.365)+'px) rotate(90deg)">'+p.label+'</span>').join("");
+ const c=wheelCopy();$("wheel-title").innerHTML=c.title;$("wheel-subtitle").textContent=c.subtitle;$("wheel-balance-label").textContent=c.balance;$("wheel-spin-label").textContent=c.spin;$("wheel-cost-label").textContent=c.cost;$("wheel-album-title").textContent=c.album;$("wheel-album-empty").textContent=c.empty;$("wheel-legal").textContent=c.legal;
+}
+function renderWheelAlbum(album=[]){
+ const grid=$("wheel-album-grid");if(!grid)return;const items=album.filter(x=>Number(x.photo_id)>=1&&Number(x.photo_id)<=7&&Number(x.quantity)>0);
+ $("wheel-album-count").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" / 7";
+ grid.innerHTML=items.length?items.map(x=>'<div class="wheel-album-item"><img loading="lazy" src="https://iaaras2-games-test.onegin343.workers.dev/media/wheel/'+String(x.photo_id).padStart(2,"0")+'.webp" alt="Photo '+x.photo_id+'"><span>PHOTO '+x.photo_id+(Number(x.quantity)>1?' ×'+fmt(x.quantity):"")+'</span></div>').join(""):'<p class="wheel-album-empty">'+wheelCopy().empty+'</p>';
+}
+async function loadWheel(){const data=await api("/api/wheel");points=data.points;spins=data.spins;render();$("wheel-points").textContent=fmt(points);renderWheelAlbum(data.album||[]);}
+async function openWheel(){if(!isAdmin)return;$("wheel-modal").classList.remove("hidden");drawWheel();$("wheel-result").textContent=wheelCopy().ready;try{await loadWheel();}catch(error){$("wheel-result").textContent=error.message||tr("request");}}
+async function spinWheel(){
+ if(wheelBusy||!isAdmin)return;if(points<300){$("wheel-result").textContent=wheelCopy().need;return;}
+ const button=$("wheel-spin");wheelBusy=true;button.disabled=true;$("wheel-result").textContent=language==="ru"?"КОЛЕСО ВРАЩАЕТСЯ…":"SPINNING…";
+ const requestId=crypto.randomUUID?crypto.randomUUID():("wheel-"+Date.now()+"-"+Math.random().toString(36).slice(2));
+ try{
+  const result=await api("/api/wheel/spin",{requestId}),index=WHEEL_PRIZES.findIndex(p=>p.key===result.prize.key);if(index<0)throw new Error(tr("request"));
+  const step=360/WHEEL_PRIZES.length,target=(360-(index*step+step/2)+360)%360;
+  wheelRotation+=360*6+((target-(wheelRotation%360)+360)%360);$("wheel-disc").style.transform="rotate("+wheelRotation+"deg)";
+  await wait(5250);points=result.points;spins=result.spins;render();$("wheel-points").textContent=fmt(points);renderWheelAlbum(result.album||[]);
+  const prize=result.prize;if(prize.type==="photo"){$("wheel-result").innerHTML=wheelCopy().photo+'<div class="wheel-won-photo"><img src="https://iaaras2-games-test.onegin343.workers.dev/media/wheel/'+String(prize.value).padStart(2,"0")+'.webp" alt="Photo '+prize.value+'"><b>PHOTO '+prize.value+'</b></div>';}
+  else{$("wheel-result").textContent=wheelCopy().won+": "+(prize.type==="spins"?"+"+fmt(prize.value)+" "+wheelCopy().spins:"+"+fmt(prize.value)+" "+wheelCopy().ip);winSound();}
+ }catch(error){$("wheel-result").textContent=error.message||tr("request");try{await loadWheel();}catch{}}
+ finally{wheelBusy=false;button.disabled=false;}
+}
+$("nav-wheel").addEventListener("click",openWheel);
+$("wheel-spin").addEventListener("click",spinWheel);
+$("wheel-modal").addEventListener("click",event=>{if(event.target===$("wheel-modal")&&!wheelBusy)$("wheel-modal").classList.add("hidden");});
+document.querySelectorAll("[data-close-wheel]").forEach(button=>button.addEventListener("click",()=>{if(!wheelBusy)$("wheel-modal").classList.add("hidden");}));
+window.addEventListener("resize",()=>{if(!$("wheel-modal").classList.contains("hidden"))drawWheel();});
+
 async function claimChannelTask(buttonId,statusId,task){const button=$(buttonId);button.disabled=true;try{const data=await api("/api/bonus/task/claim",{task});spins=data.spins;render();button.textContent=xt("received");$(statusId).textContent=data.alreadyClaimed?xt("alreadyReward"):xt("rewardAdded");if(data.amount)rewardToast(data.amount);}catch(error){$(statusId).textContent=error.message||xt("checkFail");button.disabled=false;}}$("channel-task-claim").addEventListener("click",()=>claimChannelTask("channel-task-claim","channel-task-status","subscribe_iaaras20"));$("private-channel-task-claim").addEventListener("click",()=>claimChannelTask("private-channel-task-claim","private-channel-task-status","subscribe_private_channel"));$("chat-task-claim").addEventListener("click",()=>claimChannelTask("chat-task-claim","chat-task-status","join_chat_iaaras2"));$("bot-task-claim").addEventListener("click",()=>claimChannelTask("bot-task-claim","bot-task-status","visit_iaaras20bot"));
 $("bonus-claim").addEventListener("click",async()=>{const button=$("bonus-claim");button.disabled=true;try{const data=await api("/api/bonus/claim",{});spins=data.spins;points=data.points;render();$("bonus-streak").textContent=data.streak;$("bonus-reward").textContent=xt("receivedSpins").replace("{n}",fmt(data.amount));$("bonus-status").textContent=xt("bonusNext");button.dataset.claimed="true";updateBonusCountdown();if(bonusCountdownTimer)clearInterval(bonusCountdownTimer);bonusCountdownTimer=setInterval(updateBonusCountdown,1000);rewardToast(data.amount);}catch(error){toast(error.message);button.disabled=false;openBonus();}});
 $("bonus-modal").addEventListener("click",event=>{const closeButton=event.target.closest("[data-close-bonus]");if(closeButton){event.preventDefault();event.stopPropagation();$("bonus-modal").classList.add("hidden");return;}if(event.target===$("bonus-modal"))$("bonus-modal").classList.add("hidden");},true);
