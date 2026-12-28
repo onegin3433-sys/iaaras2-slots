@@ -358,6 +358,7 @@ async function runSingleSpin(){
  }finally{
   busy=false;
   render();
+  if(autoSpinRunning)$("spin").disabled=true;
  }
 });
 
@@ -366,8 +367,8 @@ $("spin").addEventListener("click",runSingleSpin);
 let autoSpinRemaining=0,autoSpinStopRequested=false,autoSpinRunning=false;
 function setAutoSpinUI(running){
  $("auto-spin").hidden=running;
- $("auto-spin-options").hidden=running;
- $("auto-spin-stop").hidden=!running;
+ $("auto-spin-options").hidden=true;
+ $("auto-spin-stop").hidden=!running;$("auto-spin-stop").disabled=false;
  $("auto-spin-status").textContent=running?"АВТОСПИН: "+fmt(autoSpinRemaining)+" ОСТАЛОСЬ":"";
 }
 async function runAutoSpins(count){
