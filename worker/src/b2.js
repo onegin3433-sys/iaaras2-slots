@@ -25,7 +25,7 @@ function canonicalPath(path) {
   return path.split("/").map((part, index) => index === 0 ? "" : encode(decodeURIComponent(part))).join("/");
 }
 function amzDate(date) {
-  return date.toISOString().replace(/[-:]/g, "").replace(/\\.\\d{3}/, "");
+  return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 }
 
 export async function b2ListPrefix(env, prefix = "iaaras2/") {
@@ -43,10 +43,10 @@ export async function b2ListPrefix(env, prefix = "iaaras2/") {
   const timestamp = amzDate(date);
   const payloadHash = EMPTY_SHA256;
   const canonicalHeaders = [
-    "host:" + url.host + "\n",
-    "x-amz-content-sha256:" + payloadHash + "\n",
-    "x-amz-date:" + timestamp + "\n"
-  ].join("");
+    "host:" + url.host,
+    "x-amz-content-sha256:" + payloadHash,
+    "x-amz-date:" + timestamp
+  ].join("\n");
   const signedHeaders = "host;x-amz-content-sha256;x-amz-date";
   const canonicalRequest = [
     "GET",
