@@ -46,7 +46,7 @@ export async function b2ListPrefix(env, prefix = "iaaras2/") {
     "host:" + url.host,
     "x-amz-content-sha256:" + payloadHash,
     "x-amz-date:" + timestamp
-  ].join("\n");
+  ].join("\n") + "\n";
   const signedHeaders = "host;x-amz-content-sha256;x-amz-date";
   const canonicalRequest = [
     "GET",
