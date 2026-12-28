@@ -10,29 +10,68 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1b222c;padding:12px;
 small{color:#aab3c2}
 </style></head><body>
 <h2>IAARAS2 — загрузка фото колеса</h2>
-<p>Выбери ровно 9 изображений в нужном порядке. Первое станет сектором 1, последнее — сектором 9.</p>
+<p>Выбери один ZIP-архив с девятью фотографиями. Архив уже должен содержать файлы 01.webp–09.webp в нужном порядке.</p>
 <input id="token" type="password" autocomplete="off" placeholder="B2_TEST_TOKEN">
-<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-<small>Поддерживаются JPG, PNG и WebP. До 8 МБ на изображение.</small>
+<input id="archive" type="file" accept=".zip,application/zip">
+<small>Один архив ZIP, до 8 МБ суммарно. Фото внутри — JPG, PNG или WebP.</small>
 <button id="upload">Загрузить 9 фото в приватный B2</button>
 <pre id="out">Ожидаю загрузку…</pre>
 <script>
 document.getElementById("upload").addEventListener("click",async()=>{
  const token=document.getElementById("token").value;
- const files=[...document.getElementById("files").files];
+ const archive=document.getElementById("archive").files[0];
  const out=document.getElementById("out");
  if(!token){out.textContent="Введи B2_TEST_TOKEN.";return}
- if(files.length!==9){out.textContent="Нужно выбрать ровно 9 изображений. Сейчас выбрано: "+files.length;return}
- if(files.some(f=>f.size>8*1024*1024)){out.textContent="Каждый файл должен быть не больше 8 МБ.";return}
- const form=new FormData();files.forEach(f=>form.append("files",f,f.name));
- out.textContent="Загружаю…";
+ if(!archive||!archive.name.toLowerCase().endsWith(".zip")){out.textContent="Выбери ZIP-архив с девятью фото.";return}
+ if(archive.size>8*1024*1024){out.textContent="Архив должен быть не больше 8 МБ.";return}
+ const form=new FormData();form.append("archive",archive,archive.name);
+ out.textContent="Загружаю архив и проверяю 9 фотографий…";
  try{
   const r=await fetch("/upload",{method:"POST",headers:{Authorization:"Bearer "+token},body:form});
   const body=await r.text();out.textContent="HTTP "+r.status+"\\n"+body;
-  if(r.ok){document.getElementById("token").value="";document.getElementById("files").value=""}
+  if(r.ok){document.getElementById("token").value="";document.getElementById("archive").value=""}
  }catch(e){out.textContent="Ошибка: "+e.message}
 });
 </script></body></html>`;
+function unzipStoredImages(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const files = new Map();
+  let offset = 0;
+  while (offset + 4 <= bytes.length && view.getUint32(offset, true) === 0x04034b50) {
+    if (offset + 30 > bytes.length) throw new Error("Truncated ZIP local header");
+    const flags = view.getUint16(offset + 6, true);
+    const method = view.getUint16(offset + 8, true);
+    const compressedSize = view.getUint32(offset + 18, true);
+    const nameLength = view.getUint16(offset + 26, true);
+    const extraLength = view.getUint16(offset + 28, true);
+    if ((flags & 0x08) !== 0) throw new Error("ZIP data descriptors are not supported");
+    if (method !== 0) throw new Error("ZIP must use Store/no compression");
+    const nameStart = offset + 30;
+    const dataStart = nameStart + nameLength + extraLength;
+    const dataEnd = dataStart + compressedSize;
+    if (dataEnd > bytes.length) throw new Error("Truncated ZIP entry");
+    const name = new TextDecoder().decode(bytes.subarray(nameStart, nameStart + nameLength));
+    if (/^0[1-9]\\.(webp|png|jpe?g)$/i.test(name)) {
+      if (files.has(name)) throw new Error("Duplicate ZIP entry: " + name);
+      files.set(name, bytes.slice(dataStart, dataEnd));
+    }
+    offset = dataEnd;
+  }
+  if (files.size !== 9) throw new Error("Archive must contain exactly 01–09 image files; found " + files.size);
+  const ordered = [];
+  for (let i = 1; i <= 9; i++) {
+    const prefix = String(i).padStart(2, "0") + ".";
+    const match = [...files.keys()].find(name => name.startsWith(prefix));
+    if (!match) throw new Error("Missing image " + prefix + "(webp/png/jpg)");
+    const ext = match.split(".").pop().toLowerCase();
+    const type = ext === "webp" ? "image/webp" : ext === "png" ? "image/png" : "image/jpeg";
+    const data = files.get(match);
+    if (data.length < 1 || data.length > 8 * 1024 * 1024) throw new Error("Invalid image size: " + match);
+    ordered.push({ name: match, data, type });
+  }
+  return ordered;
+}
+
 
 function unauthorized() { return new Response("Unauthorized", { status: 401 }); }
 function safeKey(path) {
@@ -55,17 +94,17 @@ export default {
       if (!env.B2_TEST_TOKEN || token !== "Bearer " + env.B2_TEST_TOKEN) return unauthorized();
       try {
         const form = await request.formData();
-        const files = form.getAll("files");
-        if (files.length !== 9) return Response.json({ ok: false, error: "Select exactly 9 images" }, { status: 400 });
+        const archive = form.get("archive");
+        if (!(archive instanceof File) || archive.size < 1 || archive.size > 8 * 1024 * 1024 || !archive.name.toLowerCase().endsWith(".zip")) {
+          return Response.json({ ok: false, error: "Upload one ZIP archive (max 8 MB)" }, { status: 400 });
+        }
+        const images = unzipStoredImages(new Uint8Array(await archive.arrayBuffer()));
         const uploaded = [];
-        for (let i = 0; i < files.length; i++) {
-          const file = files[i];
-          if (!(file instanceof File) || !["image/webp", "image/png", "image/jpeg"].includes(file.type) || file.size < 1 || file.size > 8 * 1024 * 1024) {
-            return Response.json({ ok: false, error: "Invalid image at position " + (i + 1) }, { status: 400 });
-          }
+        for (let i = 0; i < images.length; i++) {
+          const file = images[i];
           const ext = file.type === "image/webp" ? "webp" : file.type === "image/png" ? "png" : "jpg";
           const key = "iaaras2/wheel/" + String(i + 1).padStart(2, "0") + "." + ext;
-          uploaded.push(await b2PutObject(env, key, new Uint8Array(await file.arrayBuffer()), file.type));
+          uploaded.push(await b2PutObject(env, key, file.data, file.type));
         }
         const listing = await b2ListPrefix(env, "iaaras2/wheel/");
         return Response.json({ ok: true, uploaded, objectCount: listing.objectCount });
