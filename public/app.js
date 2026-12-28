@@ -407,26 +407,26 @@ $("profile-bonus").addEventListener("click",()=>{$("profile-modal").classList.ad
 const WHEEL_PRIZES=[
  {key:"points-100",label:"100 IP",type:"points",value:100},{key:"points-250",label:"250 IP",type:"points",value:250},{key:"points-500",label:"500 IP",type:"points",value:500},
  {key:"spins-10",label:"10 SPINS",type:"spins",value:10},{key:"spins-25",label:"25 SPINS",type:"spins",value:25},{key:"spins-50",label:"50 SPINS",type:"spins",value:50},
- {key:"photo-1",label:"PHOTO 1",type:"photo",value:1},{key:"photo-2",label:"PHOTO 2",type:"photo",value:2},{key:"photo-3",label:"PHOTO 3",type:"photo",value:3},{key:"photo-4",label:"PHOTO 4",type:"photo",value:4},{key:"photo-5",label:"PHOTO 5",type:"photo",value:5},{key:"photo-6",label:"PHOTO 6",type:"photo",value:6},{key:"photo-7",label:"PHOTO 7",type:"photo",value:7}
+ {key:"photo-1",label:"PHOTO 1",type:"photo",value:1},{key:"photo-2",label:"PHOTO 2",type:"photo",value:2},{key:"photo-3",label:"PHOTO 3",type:"photo",value:3}
 ];
 const WHEEL_TEXT={
- ru:{title:"КОЛЕСО <span>УДАЧИ</span>",subtitle:"13 наград · одна прокрутка — 300 IP",balance:"ТВОЙ БАЛАНС",spin:"КРУТИТЬ",cost:"300 IAARAS2 POINTS",album:"АЛЬБОМ ФОТО",empty:"Выигранные фотографии появятся здесь.",legal:"Колесо доступно только администратору.",ready:"УДАЧИ!",need:"Для прокрутки нужно 300 IP.",won:"ТВОЙ ПРИЗ",photo:"Фото добавлено в альбом!",spins:"спинов",ip:"IP"},
- en:{title:"WHEEL <span>OF FORTUNE</span>",subtitle:"13 rewards · one spin costs 300 IP",balance:"YOUR BALANCE",spin:"SPIN",cost:"300 IAARAS2 POINTS",album:"PHOTO ALBUM",empty:"Photos won on the wheel will appear here.",legal:"This wheel is available to the administrator only.",ready:"GOOD LUCK!",need:"You need 300 IP to spin.",won:"YOUR PRIZE",photo:"Photo added to your album!",spins:"spins",ip:"IP"},
- es:{title:"RULETA <span>DE LA SUERTE</span>",subtitle:"13 premios · cada giro cuesta 300 IP",balance:"TU SALDO",spin:"GIRAR",cost:"300 IAARAS2 POINTS",album:"ÁLBUM DE FOTOS",empty:"Las fotos ganadas aparecerán aquí.",legal:"Esta ruleta está disponible solo para el administrador.",ready:"¡BUENA SUERTE!",need:"Necesitás 300 IP para girar.",won:"TU PREMIO",photo:"¡Foto agregada al álbum!",spins:"giros",ip:"IP"}
+ ru:{title:"КОЛЕСО <span>УДАЧИ</span>",subtitle:"9 наград · одна прокрутка — 300 IP",balance:"ТВОЙ БАЛАНС",spin:"КРУТИТЬ",cost:"300 IAARAS2 POINTS",album:"АЛЬБОМ ФОТО",empty:"Выигранные фотографии появятся здесь.",legal:"Колесо доступно только администратору.",ready:"УДАЧИ!",need:"Для прокрутки нужно 300 IP.",won:"ТВОЙ ПРИЗ",photo:"Фото добавлено в альбом!",spins:"спинов",ip:"IP"},
+ en:{title:"WHEEL <span>OF FORTUNE</span>",subtitle:"9 rewards · one spin costs 300 IP",balance:"YOUR BALANCE",spin:"SPIN",cost:"300 IAARAS2 POINTS",album:"PHOTO ALBUM",empty:"Photos won on the wheel will appear here.",legal:"This wheel is available to the administrator only.",ready:"GOOD LUCK!",need:"You need 300 IP to spin.",won:"YOUR PRIZE",photo:"Photo added to your album!",spins:"spins",ip:"IP"},
+ es:{title:"RULETA <span>DE LA SUERTE</span>",subtitle:"9 premios · cada giro cuesta 300 IP",balance:"TU SALDO",spin:"GIRAR",cost:"300 IAARAS2 POINTS",album:"ÁLBUM DE FOTOS",empty:"Las fotos ganadas aparecerán aquí.",legal:"Esta ruleta está disponible solo para el administrador.",ready:"¡BUENA SUERTE!",need:"Necesitás 300 IP para girar.",won:"TU PREMIO",photo:"¡Foto agregada al álbum!",spins:"giros",ip:"IP"}
 };
 let wheelRotation=0,wheelBusy=false;
 function wheelCopy(){return WHEEL_TEXT[language]||WHEEL_TEXT.en;}
 function drawWheel(){
  const labels=$("wheel-labels"),disc=$("wheel-disc");if(!labels||!disc)return;
- const step=360/WHEEL_PRIZES.length,colors=["#19c9d6","#7044a8","#c42eaa","#245c91","#8d54c6","#bd3d80","#1b8997","#51317d","#9b347e","#236c83","#7044a8","#9c3d6c","#245c91"];
+ const step=360/WHEEL_PRIZES.length,colors=["#19c9d6","#7044a8","#c42eaa","#245c91","#8d54c6","#bd3d80","#1b8997","#51317d","#9b347e"];
  disc.style.background="conic-gradient("+WHEEL_PRIZES.map((p,i)=>colors[i]+" "+(i*step)+"deg "+((i+1)*step)+"deg").join(",")+")";
  labels.innerHTML=WHEEL_PRIZES.map((p,i)=>'<span class="wheel-label" style="transform:rotate('+(i*step+step/2)+'deg) translateY(-'+(disc.clientWidth*.365)+'px) rotate(90deg)">'+p.label+'</span>').join("");
  const c=wheelCopy();$("wheel-title").innerHTML=c.title;$("wheel-subtitle").textContent=c.subtitle;$("wheel-balance-label").textContent=c.balance;$("wheel-spin-label").textContent=c.spin;$("wheel-cost-label").textContent=c.cost;$("wheel-album-title").textContent=c.album;$("wheel-album-empty").textContent=c.empty;$("wheel-legal").textContent=c.legal;
 }
 async function protectedPhotoUrl(id){const data=await api("/api/wheel/photo-token/"+Number(id));return data.url;}
 function renderWheelAlbum(album=[]){
- const grid=$("wheel-album-grid");if(!grid)return;const items=album.filter(x=>Number(x.photo_id)>=1&&Number(x.photo_id)<=7&&Number(x.quantity)>0);
- $("wheel-album-count").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" / 7";
+ const grid=$("wheel-album-grid");if(!grid)return;const items=album.filter(x=>Number(x.photo_id)>=1&&Number(x.photo_id)<=3&&Number(x.quantity)>0);
+ $("wheel-album-count").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" / 3";
  grid.innerHTML=items.length?items.map(x=>'<div class="wheel-album-item"><img loading="lazy" data-protected-photo="'+x.photo_id+'" alt="Photo '+x.photo_id+'"><span>PHOTO '+x.photo_id+(Number(x.quantity)>1?' ×'+fmt(x.quantity):"")+'</span></div>').join(""):'<p class="wheel-album-empty">'+wheelCopy().empty+'</p>';
  grid.querySelectorAll("[data-protected-photo]").forEach(async img=>{try{img.src=await protectedPhotoUrl(img.dataset.protectedPhoto);}catch{img.alt="Фото недоступно";}});
 }
