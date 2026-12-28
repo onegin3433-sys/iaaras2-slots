@@ -52,11 +52,11 @@ async function signedRequest(env, method, objectKey = "", bodyBytes = new Uint8A
   const timestamp = amzDate(date);
   const payloadHash = method === "GET" || method === "HEAD" ? EMPTY_SHA256 : await sha256(bodyBytes);
   const headers = [
-    "host:" + url.host,
     ...(contentType ? ["content-type:" + contentType] : []),
+    "host:" + url.host,
     "x-amz-content-sha256:" + payloadHash,
     "x-amz-date:" + timestamp
-  ];
+  ].sort((a, b) => a.slice(0, a.indexOf(":")).localeCompare(b.slice(0, b.indexOf(":"))));
   const canonicalHeaders = headers.join("\n") + "\n";
   const signedHeaders = headers.map(line => line.slice(0, line.indexOf(":"))).join(";");
   const canonicalRequest = [
