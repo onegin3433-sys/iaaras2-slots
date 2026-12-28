@@ -100,7 +100,7 @@ function localizeExtended(){
 function updateBonusStreak(value){const wrap=document.querySelector(".bonus-streak");if(!wrap)return;const number=Number(value)||0;if(wrap.firstChild)wrap.firstChild.nodeValue=xt("streak")+" ";const count=$("bonus-streak");if(count)count.textContent=fmt(number);if(wrap.lastChild&&wrap.lastChild.nodeType===3)wrap.lastChild.nodeValue=" "+xt(number===1?"dayWordSingular":"dayWord");}
 function setLanguage(value){if(!["ru","en","es"].includes(value))return;language=value;localStorage.setItem("iaaras2-language",value);applyLanguage();}
 
-let spins=0,points=0,busy=false,vipActive=false;
+let spins=0,points=0,busy=false,vipActive=false,isAdmin=false;
 let soundEnabled=localStorage.getItem("iaaras2-sound")!=="0",vibrationEnabled=localStorage.getItem("iaaras2-vibration")!=="0",audioContext=null,spinSoundTimer=null;
 function vibrate(pattern){if(vibrationEnabled&&navigator.vibrate)navigator.vibrate(pattern);}
 function refreshUtilityButtons(){const s=$("sound-toggle"),v=$("vibration-toggle");if(s){s.textContent=soundEnabled?"🔊":"🔇";s.classList.toggle("muted",!soundEnabled);s.setAttribute("aria-label",soundEnabled?xt("soundEnabled"):xt("soundDisabled"));s.title=soundEnabled?xt("soundEnabled"):xt("soundDisabled");}if(v){v.textContent=vibrationEnabled?"📳":"📴";v.classList.toggle("muted",!vibrationEnabled);v.setAttribute("aria-label",vibrationEnabled?xt("vibEnabled"):xt("vibDisabled"));v.title=vibrationEnabled?xt("vibEnabled"):xt("vibDisabled");}}
@@ -223,7 +223,7 @@ async function init(){
  }
  try{
   const data=await api("/api/me");
-  spins=data.spins;points=data.points;vipActive=!!data.vip;
+  spins=data.spins;points=data.points;vipActive=!!data.vip;isAdmin=data.isAdmin===true;
   render();
   const startParam=tg?.initDataUnsafe?.start_param||new URLSearchParams(window.location.search).get("startapp")||"";
   const referralMatch=startParam.match(/^ref_(\d{1,24})$/);
