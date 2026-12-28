@@ -79,6 +79,10 @@ Object.assign(EXTRA_I18N.es,{heroEyebrow:"TE DAMOS LA BIENVENIDA AL CLUB",spinWo
 Object.assign(EXTRA_I18N.ru,{autoLabel:"AUTO",collectionIntro:"Собирай фотографии и создавай следующий уровень: 4 одинаковые → 1 следующая. Стоимость крафта — 100 IP."});
 Object.assign(EXTRA_I18N.en,{autoLabel:"AUTO",collectionIntro:"Collect photos and craft the next level: 4 identical photos → 1 next-level photo. Crafting costs 100 IP."});
 Object.assign(EXTRA_I18N.es,{autoLabel:"AUTO",collectionIntro:"Reuní fotos y creá el siguiente nivel: 4 fotos iguales → 1 del nivel siguiente. Cada creación cuesta 100 IP."});
+
+Object.assign(EXTRA_I18N.ru,{autoStop:"■ СТОП",autoStopAria:"Остановить автоспин"});
+Object.assign(EXTRA_I18N.en,{autoStop:"■ STOP",autoStopAria:"Stop auto spin"});
+Object.assign(EXTRA_I18N.es,{autoStop:"■ DETENER",autoStopAria:"Detener el giro automático"});
 function localizeExtended(){
  document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(key)el.textContent=xt(key);});
  document.querySelectorAll("[data-i18n-html]").forEach(el=>{const key=el.dataset.i18nHtml;if(key)el.innerHTML=xt(key);});
@@ -86,6 +90,9 @@ function localizeExtended(){
  const text=(selector,key)=>{const el=document.querySelector(selector);if(el)el.textContent=xt(key);};
  const html=(selector,key)=>{const el=document.querySelector(selector);if(el)el.innerHTML=xt(key);};
  const autoLabel=$(".spin-action-row .auto-spin-button small");if(autoLabel)autoLabel.textContent=xt("autoLabel");
+ const autoButton=$("auto-spin");if(autoButton)autoButton.setAttribute("aria-label",xt("autoSpin"));
+ const autoOptions=document.querySelector("#auto-spin-options>span");if(autoOptions)autoOptions.textContent=xt("autoChoose");
+ const autoStop=$("auto-spin-stop");if(autoStop){autoStop.textContent=xt("autoStop");autoStop.setAttribute("aria-label",xt("autoStopAria"));}
  text(".wheel-collection-card>p","collectionIntro");
  const wheelText=wheelCopy();if($("wheel-title"))$("wheel-title").innerHTML=wheelText.title;if($("wheel-subtitle"))$("wheel-subtitle").textContent=wheelText.subtitle;if($("wheel-balance-label"))$("wheel-balance-label").textContent=wheelText.balance;if($("wheel-spin-label"))$("wheel-spin-label").textContent=wheelText.spin;if($("wheel-cost-label"))$("wheel-cost-label").textContent=wheelText.cost;if($("wheel-legal"))$("wheel-legal").textContent=wheelText.legal;
  text(".loader-caption span","loader");text(".hero .eyebrow","heroEyebrow");text(".points-panel span","pointsWins");text(".machine-top>span","jackpot");
