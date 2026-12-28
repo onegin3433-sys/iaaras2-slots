@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap');
 :root{color-scheme:dark;--gold:#f4c86a;--gold2:#ffe6a5;--muted:#a99dbb}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052,#160e28 48%,#0c0816);color:#fff;font-family:Manrope,system-ui,sans-serif;min-height:100vh}
 .app{max-width:520px;margin:auto;padding:18px 16px 100px}
 .topbar{display:flex;align-items:center;justify-content:space-between}
