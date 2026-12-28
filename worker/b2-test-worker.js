@@ -16,7 +16,36 @@ small{color:#aab3c2}
 <small>Один архив ZIP, до 8 МБ суммарно. Фото внутри — JPG, PNG или WebP.</small>
 <button id="upload">Загрузить 9 фото в приватный B2</button>
 <pre id="out">Ожидаю загрузку…</pre>
+<hr><h2>Точечная замена фото №6</h2>
+<p>Здесь можно заменить только фотографию №6. Остальные восемь файлов не затрагиваются.</p>
+<input id="single-photo" type="file" accept="image/*">
+<button id="upload-six">Заменить только фото №6</button>
+<pre id="single-out">Ожидаю фото №6…</pre>
 <script>
+document.getElementById("upload-six").addEventListener("click",async()=>{
+ const token=document.getElementById("token").value;
+ const file=document.getElementById("single-photo").files[0];
+ const out=document.getElementById("single-out");
+ if(!token){out.textContent="Сначала введи B2_TEST_TOKEN выше.";return}
+ if(!file||!file.type.startsWith("image/")){out.textContent="Выбери файл изображения.";return}
+ try{
+  out.textContent="Подготавливаю WebP…";
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,2400/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+  canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.88));
+  if(!blob){out.textContent="Не удалось преобразовать фото в WebP.";return}
+  if(blob.size>8*1024*1024){out.textContent="Фото после обработки превышает 8 МБ.";return}
+  const form=new FormData();form.append("photo",blob,"06.webp");
+  out.textContent="Загружаю только фото №6…";
+  const r=await fetch("/upload-photo-6",{method:"POST",headers:{Authorization:"Bearer "+token},body:form});
+  const body=await r.text();out.textContent="HTTP "+r.status+"\\n"+body;
+  if(r.ok){document.getElementById("single-photo").value="";}
+ }catch(e){out.textContent="Ошибка: "+e.message}
+});
+
 document.getElementById("upload").addEventListener("click",async()=>{
  const token=document.getElementById("token").value;
  const archive=document.getElementById("archive").files[0];
@@ -89,8 +118,24 @@ export default {
     if (request.method === "GET" && url.pathname === "/health") {
       return Response.json({ ok: true, service: "iaaras2-games-test" });
     }
-    if (request.method === "GET" && ["/check", "/upload"].includes(url.pathname)) {
+    if (request.method === "GET" && ["/check", "/upload", "/upload-photo-6"].includes(url.pathname)) {
       return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+    }
+    if (url.pathname === "/upload-photo-6" && request.method === "POST") {
+      const token = request.headers.get("authorization") || "";
+      if (!env.B2_TEST_TOKEN || token !== "Bearer " + env.B2_TEST_TOKEN) return unauthorized();
+      try {
+        const form = await request.formData();
+        const photo = form.get("photo");
+        if (!(photo instanceof File) || photo.type !== "image/webp" || photo.size < 1 || photo.size > 8 * 1024 * 1024) {
+          return Response.json({ ok: false, error: "Upload one WebP image (max 8 MB)" }, { status: 400 });
+        }
+        const result = await b2PutObject(env, "iaaras2/wheel/06.webp", new Uint8Array(await photo.arrayBuffer()), "image/webp");
+        return Response.json({ ok: true, replaced: "wheel/06.webp", size: result.size, message: "Only photo 6 was replaced." });
+      } catch (error) {
+        console.error("B2 photo 6 upload failed:", error?.message || "unknown error");
+        return Response.json({ ok: false, error: "Photo 6 upload failed", diagnostic: error?.message || "Unknown error" }, { status: 502 });
+      }
     }
     if (url.pathname === "/upload" && request.method === "POST") {
       const token = request.headers.get("authorization") || "";
