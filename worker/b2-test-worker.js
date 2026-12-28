@@ -37,8 +37,8 @@ function unzipStoredImages(bytes) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const files = new Map();
   let offset = 0;
-  while (offset + 4 <= bytes.length && view.getUint32(offset, true) === 0x04034b50) {
-    if (offset + 30 > bytes.length) throw new Error("Truncated ZIP local header");
+  let entriesSeen = 0;
+  while (offset + 30 <= bytes.length && view.getUint32(offset, true) === 0x04034b50) {
     const flags = view.getUint16(offset + 6, true);
     const method = view.getUint16(offset + 8, true);
     const compressedSize = view.getUint32(offset + 18, true);
@@ -50,28 +50,31 @@ function unzipStoredImages(bytes) {
     const dataStart = nameStart + nameLength + extraLength;
     const dataEnd = dataStart + compressedSize;
     if (dataEnd > bytes.length) throw new Error("Truncated ZIP entry");
-    const name = new TextDecoder().decode(bytes.subarray(nameStart, nameStart + nameLength));
-    if (/^0[1-9]\.(webp|png|jpe?g)$/i.test(name)) {
-      if (files.has(name)) throw new Error("Duplicate ZIP entry: " + name);
-      files.set(name, bytes.slice(dataStart, dataEnd));
+    const rawName = new TextDecoder().decode(bytes.subarray(nameStart, nameStart + nameLength));
+    const name = rawName.split("/").pop();
+    entriesSeen++;
+    const match = /^(0[1-9])\.(webp|png|jpe?g)$/i.exec(name);
+    if (match) {
+      const normalized = match[1] + "." + match[2].toLowerCase();
+      if (files.has(normalized)) throw new Error("Duplicate ZIP entry: " + normalized);
+      files.set(normalized, bytes.slice(dataStart, dataEnd));
     }
     offset = dataEnd;
   }
-  if (files.size !== 9) throw new Error("Archive must contain exactly 01–09 image files; found " + files.size);
+  if (files.size !== 9) throw new Error("ZIP parsed " + entriesSeen + " entries; found " + files.size + " matching 01–09 images. Check archive contents.");
   const ordered = [];
   for (let i = 1; i <= 9; i++) {
     const prefix = String(i).padStart(2, "0") + ".";
-    const match = [...files.keys()].find(name => name.startsWith(prefix));
-    if (!match) throw new Error("Missing image " + prefix + "(webp/png/jpg)");
-    const ext = match.split(".").pop().toLowerCase();
+    const name = [...files.keys()].find(key => key.startsWith(prefix));
+    if (!name) throw new Error("Missing image " + prefix);
+    const ext = name.split(".").pop();
     const type = ext === "webp" ? "image/webp" : ext === "png" ? "image/png" : "image/jpeg";
-    const data = files.get(match);
-    if (data.length < 1 || data.length > 8 * 1024 * 1024) throw new Error("Invalid image size: " + match);
-    ordered.push({ name: match, data, type });
+    const data = files.get(name);
+    if (data.length < 1 || data.length > 8 * 1024 * 1024) throw new Error("Invalid image size: " + name);
+    ordered.push({ name, data, type });
   }
   return ordered;
 }
-
 
 function unauthorized() { return new Response("Unauthorized", { status: 401 }); }
 function safeKey(path) {
