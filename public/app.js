@@ -76,12 +76,18 @@ Object.assign(EXTRA_I18N.en,{heroEyebrow:"WELCOME TO THE CLUB",spinWord:"SPINS",
 Object.assign(EXTRA_I18N.es,{heroEyebrow:"TE DAMOS LA BIENVENIDA AL CLUB",spinWord:"GIROS",loader:"CARGANDO EL JUEGO"});
 
 
+Object.assign(EXTRA_I18N.ru,{autoLabel:"AUTO",collectionIntro:"Собирай фотографии и создавай следующий уровень: 4 одинаковые → 1 следующая. Стоимость крафта — 100 IP."});
+Object.assign(EXTRA_I18N.en,{autoLabel:"AUTO",collectionIntro:"Collect photos and craft the next level: 4 identical photos → 1 next-level photo. Crafting costs 100 IP."});
+Object.assign(EXTRA_I18N.es,{autoLabel:"AUTO",collectionIntro:"Reuní fotos y creá el siguiente nivel: 4 fotos iguales → 1 del nivel siguiente. Cada creación cuesta 100 IP."});
 function localizeExtended(){
  document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(key)el.textContent=xt(key);});
  document.querySelectorAll("[data-i18n-html]").forEach(el=>{const key=el.dataset.i18nHtml;if(key)el.innerHTML=xt(key);});
  document.querySelectorAll("[data-i18n-title]").forEach(el=>{const key=el.dataset.i18nTitle;if(key)el.title=xt(key);});
  const text=(selector,key)=>{const el=document.querySelector(selector);if(el)el.textContent=xt(key);};
  const html=(selector,key)=>{const el=document.querySelector(selector);if(el)el.innerHTML=xt(key);};
+ const autoLabel=$(".spin-action-row .auto-spin-button small");if(autoLabel)autoLabel.textContent=xt("autoLabel");
+ text(".wheel-collection-card>p","collectionIntro");
+ const wheelText=wheelCopy();if($("wheel-title"))$("wheel-title").innerHTML=wheelText.title;if($("wheel-subtitle"))$("wheel-subtitle").textContent=wheelText.subtitle;if($("wheel-balance-label"))$("wheel-balance-label").textContent=wheelText.balance;if($("wheel-spin-label"))$("wheel-spin-label").textContent=wheelText.spin;if($("wheel-cost-label"))$("wheel-cost-label").textContent=wheelText.cost;if($("wheel-legal"))$("wheel-legal").textContent=wheelText.legal;
  text(".loader-caption span","loader");text(".hero .eyebrow","heroEyebrow");text(".points-panel span","pointsWins");text(".machine-top>span","jackpot");
  text(".payline-legend span:first-child","lines");text(".payline-legend span:last-child","three");
  text("#points-modal .eyebrow","storeEyebrow");html("#points-modal h2","shopHeading");text("#points-modal .muted","shopDesc");text("#points-modal .legal","payLegal");
