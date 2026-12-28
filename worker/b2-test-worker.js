@@ -62,7 +62,7 @@ export default {
       });
     } catch (error) {
       console.error("B2 connectivity check failed:", error?.message || "unknown error");
-      return Response.json({ ok: false, error: "Backblaze connection failed" }, { status: 502 });
+      return Response.json({ ok: false, error: "Backblaze connection failed", diagnostic: error?.message || "Unknown error" }, { status: 502 });
     }
   }
 };
