@@ -40,11 +40,9 @@ jobs:
           test -n "$BOT_TOKEN" || (echo "Missing GitHub secret BOT_TOKEN"; exit 1)
           test -n "$ADMIN_TELEGRAM_ID" || (echo "Missing GitHub secret ADMIN_TELEGRAM_ID"; exit 1)
 
-          DB_NAME="iaaras2-slots-test-${GITHUB_RUN_ID}"
-          CREATE_OUTPUT="$(npx wrangler d1 create "$DB_NAME")"
-          printf '%s\n' "$CREATE_OUTPUT"
-          DB_ID="$(printf '%s\n' "$CREATE_OUTPUT" | sed -n 's/.*database_id = "\([^"]*\)".*/\1/p' | head -n 1)"
-          test -n "$DB_ID" || (echo "Could not read isolated D1 database ID"; exit 1)
+          # Reuse the already-created isolated test database; do not create a new D1 database on every deploy.
+          DB_NAME="iaaras2-slots-test-52326845162"
+          DB_ID="f32ed824-7d31-45fa-bb24-9e3963f4308b"
 
           cat > wrangler.slots-test.generated.toml <<EOF
           name = "iaaras2-slots-test"
