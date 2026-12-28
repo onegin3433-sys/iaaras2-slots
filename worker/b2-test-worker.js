@@ -37,7 +37,7 @@ document.getElementById("upload").addEventListener("click",async()=>{
 function unauthorized() { return new Response("Unauthorized", { status: 401 }); }
 function safeKey(path) {
   const name = path.slice("/media/".length);
-  if (!/^wheel\\/(0[1-9])\\.(webp|png|jpe?g)$/i.test(name)) return null;
+  if (!/^wheel\/(0[1-9])\.(webp|png|jpe?g)$/i.test(name)) return null;
   return "iaaras2/" + name;
 }
 
