@@ -82,7 +82,9 @@ export async function b2ListPrefix(env, prefix = "iaaras2/") {
   });
   const body = await response.text();
   if (!response.ok) {
-    throw new Error("Backblaze B2 request failed with HTTP " + response.status);
+    const code = body.match(/<Code>([^<]+)<\\/Code>/)?.[1] || "UnknownError";
+    const message = body.match(/<Message>([^<]+)<\\/Message>/)?.[1] || "No details returned";
+    throw new Error("B2 HTTP " + response.status + " — " + code + ": " + message);
   }
   const objectCount = (body.match(/<Key>/g) || []).length;
   return { ok: true, objectCount };
