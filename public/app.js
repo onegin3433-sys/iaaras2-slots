@@ -428,8 +428,9 @@ function renderWheelAlbum(album=[]){
  $("wheel-album-count").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" / 7";
  grid.innerHTML=items.length?items.map(x=>'<div class="wheel-album-item"><img loading="lazy" src="https://iaaras2-games-test.onegin343.workers.dev/media/wheel/'+String(x.photo_id).padStart(2,"0")+'.webp" alt="Photo '+x.photo_id+'"><span>PHOTO '+x.photo_id+(Number(x.quantity)>1?' ×'+fmt(x.quantity):"")+'</span></div>').join(""):'<p class="wheel-album-empty">'+wheelCopy().empty+'</p>';
 }
+async function claimTestPoints(){if(!isAdmin)return;const button=$("wheel-test-credit");if(!button)return;button.disabled=true;try{const result=await api("/api/admin/test-credit",{});await loadWheel();$("wheel-result").textContent=result.granted?"✅ +10 000 IP для тестирования":"ℹ️ Тестовые 10 000 IP уже были начислены";button.textContent=result.granted?"10 000 IP ДОБАВЛЕНО":"ТЕСТОВЫЙ БОНУС УЖЕ ПОЛУЧЕН";}catch(error){$("wheel-result").textContent=error.message||tr("request");button.disabled=false;}}
 async function loadWheel(){const data=await api("/api/wheel");points=data.points;spins=data.spins;render();$("wheel-points").textContent=fmt(points);renderWheelAlbum(data.album||[]);}
-async function openWheel(){if(!isAdmin)return;$("wheel-modal").classList.remove("hidden");drawWheel();$("wheel-result").textContent=wheelCopy().ready;try{await loadWheel();}catch(error){$("wheel-result").textContent=error.message||tr("request");}}
+async function openWheel(){if(!isAdmin)return;$("wheel-test-credit").hidden=false;$("wheel-modal").classList.remove("hidden");drawWheel();$("wheel-result").textContent=wheelCopy().ready;try{await loadWheel();}catch(error){$("wheel-result").textContent=error.message||tr("request");}}
 async function spinWheel(){
  if(wheelBusy||!isAdmin)return;if(points<300){$("wheel-result").textContent=wheelCopy().need;return;}
  const button=$("wheel-spin");wheelBusy=true;button.disabled=true;$("wheel-result").textContent=language==="ru"?"КОЛЕСО ВРАЩАЕТСЯ…":"SPINNING…";
@@ -445,7 +446,7 @@ async function spinWheel(){
  finally{wheelBusy=false;button.disabled=false;}
 }
 $("nav-wheel").addEventListener("click",openWheel);
-$("wheel-spin").addEventListener("click",spinWheel);
+$("wheel-spin").addEventListener("click",spinWheel);\n$("wheel-test-credit").addEventListener("click",claimTestPoints);
 $("wheel-modal").addEventListener("click",event=>{if(event.target===$("wheel-modal")&&!wheelBusy)$("wheel-modal").classList.add("hidden");});
 document.querySelectorAll("[data-close-wheel]").forEach(button=>button.addEventListener("click",()=>{if(!wheelBusy)$("wheel-modal").classList.add("hidden");}));
 window.addEventListener("resize",()=>{if(!$("wheel-modal").classList.contains("hidden"))drawWheel();});
