@@ -1345,7 +1345,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#211536 0%,#080611 72%)!import
 .wheel-label{position:absolute;left:50%;top:50%;width:68px;margin-left:-34px;margin-top:-7px;text-align:center;color:#fff;font-size:7px;line-height:1.1;font-weight:900;letter-spacing:.3px;text-shadow:0 1px 3px #000;white-space:nowrap;transform-origin:center;pointer-events:none}
 .wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 25%,#fff0bd,#d99b42 55%,#6b3b91 100%);border:4px solid #f7d98e;box-shadow:0 0 0 4px #251438,0 0 18px #f4c86a99;color:#2a1538;font-size:24px;font-weight:900;z-index:2}
 .wheel-hub small{display:block;font-size:6px;letter-spacing:1px}
-.wheel-pointer{position:absolute;z-index:4;top:-7px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:25px solid #ffe6a5;filter:drop-shadow(0 0 5px #ffdb77)}
+.wheel-pointer{position:absolute;z-index:4;top:-7px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:25px solid #ffe6a5;filter:drop-shadow(0 0 5px #ffdb77)}
 .wheel-result{min-height:38px;margin:6px 0 10px;text-align:center;color:#a8f8ff;font-size:11px;line-height:1.45;font-weight:900;letter-spacing:1px;text-shadow:0 0 12px #42e9ff55}
 .wheel-spin-button{max-width:100%;background:linear-gradient(100deg,#43e8ef,#a77aff 52%,#f04ac8);color:#160e29;box-shadow:0 4px 0 #533078,0 8px 18px #0007}
 .wheel-spin-button:disabled{opacity:.55}
