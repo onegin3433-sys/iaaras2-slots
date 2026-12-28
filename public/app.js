@@ -98,8 +98,8 @@ function localizeExtended(){
  const text=(selector,key)=>{const el=document.querySelector(selector);if(el)el.textContent=xt(key);};
  const html=(selector,key)=>{const el=document.querySelector(selector);if(el)el.innerHTML=xt(key);};
  const autoLabel=$(".spin-action-row .auto-spin-button small");if(autoLabel)autoLabel.textContent=xt("autoLabel");
- const profileBonus=$("profile-bonus")?.querySelector("span");if(profileBonus)profileBonus.textContent=xt("bonus");
- const navBonus=$("nav-bonus")?.querySelector(".nav-label");if(navBonus)navBonus.textContent=xt("bonus");
+ const profileBonus=$("profile-bonus")?.querySelector("span");if(profileBonus)profileBonus.textContent=tr("bonus").toLocaleUpperCase();
+ const navBonus=$("nav-bonus")?.querySelector(".nav-label");if(navBonus)navBonus.textContent=tr("bonus").toLocaleUpperCase();
  const navWheel=$("nav-wheel")?.querySelector(".nav-label");if(navWheel)navWheel.textContent=xt("wheelNav");
  const wheelCollectionButton=$("wheel-collection-open");if(wheelCollectionButton){const b=wheelCollectionButton.querySelector("b"),s=wheelCollectionButton.querySelector("small"),o=wheelCollectionButton.querySelector("strong");if(b)b.textContent=xt("wheelCollectionName");if(s)s.textContent=xt("wheelCollectionSummary");if(o)o.textContent=xt("wheelOpen");}
  const collectionTitle=document.querySelector("#wheel-collection-modal h2");if(collectionTitle)collectionTitle.innerHTML=xt("collectionTitle");
