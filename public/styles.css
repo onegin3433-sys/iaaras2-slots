@@ -1406,3 +1406,12 @@ body{background:radial-gradient(ellipse at 50% 0%,#211536 0%,#080611 72%)!import
  .spin-action-row{margin-bottom:0!important}
  .machine-controls{height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
 }
+
+/* Collapse the empty auto-spin status line so the machine card ends directly under the controls. */
+.auto-spin-status:empty{display:none!important;min-height:0!important;margin:0!important;padding:0!important}
+@media (max-width:700px) and (max-height:950px){
+ .machine{flex:0 0 auto!important;height:max-content!important;padding-bottom:8px!important}
+ .spin-action-row{flex:0 0 auto!important}
+ .auto-spin-status:empty{display:none!important}
+ .machine-controls:has(.machine-note[style*="display: none"]){display:none!important}
+}
