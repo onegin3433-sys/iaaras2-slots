@@ -360,7 +360,7 @@ async function runSingleSpin(){
   render();
   if(autoSpinRunning)$("spin").disabled=true;
  }
-});
+}
 
 $("spin").addEventListener("click",runSingleSpin);
 
