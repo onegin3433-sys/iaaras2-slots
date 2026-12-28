@@ -51,7 +51,7 @@ function unzipStoredImages(bytes) {
     const dataEnd = dataStart + compressedSize;
     if (dataEnd > bytes.length) throw new Error("Truncated ZIP entry");
     const name = new TextDecoder().decode(bytes.subarray(nameStart, nameStart + nameLength));
-    if (/^0[1-9]\\.(webp|png|jpe?g)$/i.test(name)) {
+    if (/^0[1-9]\.(webp|png|jpe?g)$/i.test(name)) {
       if (files.has(name)) throw new Error("Duplicate ZIP entry: " + name);
       files.set(name, bytes.slice(dataStart, dataEnd));
     }
