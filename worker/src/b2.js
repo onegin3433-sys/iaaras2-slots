@@ -25,7 +25,7 @@ function canonicalPath(path) {
   return path.split("/").map((part, index) => index === 0 ? "" : encode(decodeURIComponent(part))).join("/");
 }
 function amzDate(date) {
-  return date.toISOString().replace(/[:-]|.d{3}/g, "");
+  return date.toISOString().replace(/[-:.]/g, "");
 }
 
 export async function b2ListPrefix(env, prefix = "iaaras2/") {
