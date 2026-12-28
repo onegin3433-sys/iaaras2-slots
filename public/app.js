@@ -45,6 +45,10 @@ es:{shopDesc:"Recargá tus giros o desbloqueá VIP con multiplicador permanente 
 Object.assign(EXTRA_I18N.ru,{autoSpin:"АВТОСПИН",autoChoose:"ВЫБЕРИ КОЛИЧЕСТВО СПИНОВ",autoRemaining:"АВТОСПИН: {n} ОСТАЛОСЬ",autoStopping:"ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО СПИНА…",spinsEnded:"Спины закончились",collectionSummary:"ФОТО · 9 УРОВНЕЙ",photoLabel:"ФОТО №{n}",notOwned:"ЕЩЁ НЕТ",craftButton:"СОЗДАТЬ №{n} · 4 ШТ. · 100 IP",maxLevel:"МАКСИМАЛЬНЫЙ УРОВЕНЬ",craftHint:"Для крафта нужны 4 одинаковые фотографии и 100 IP. Нажми на фото, чтобы открыть его крупно.",collectionLoading:"ЗАГРУЗКА КОЛЛЕКЦИИ…",collectionError:"Ошибка загрузки",photoUnavailable:"Фото недоступно",photoOpen:"Открыть фото {n}",photoTitle:"ФОТО №{n}",ownedCount:"В наличии: {n}",craftDone:"Крафт выполнен: создана фотография следующего уровня. Списано 100 IP.",craftFailed:"Не удалось выполнить крафт",noPhotoAccess:"Нет доступа к фотографии"});
 Object.assign(EXTRA_I18N.en,{autoSpin:"AUTO SPIN",autoChoose:"CHOOSE NUMBER OF SPINS",autoRemaining:"AUTO SPIN: {n} LEFT",autoStopping:"STOPPING AFTER THE CURRENT SPIN…",spinsEnded:"No spins left",collectionSummary:"PHOTOS · 9 LEVELS",photoLabel:"PHOTO #{n}",notOwned:"NOT YET",craftButton:"CREATE #{n} · 4 PCS · 100 IP",maxLevel:"MAXIMUM LEVEL",craftHint:"Crafting requires 4 identical photos and 100 IP. Tap a photo to view it larger.",collectionLoading:"LOADING COLLECTION…",collectionError:"Loading error",photoUnavailable:"Photo unavailable",photoOpen:"Open photo {n}",photoTitle:"PHOTO #{n}",ownedCount:"Owned: {n}",craftDone:"Craft complete: next-level photo created. 100 IP deducted.",craftFailed:"Could not complete crafting",noPhotoAccess:"No access to this photo"});
 Object.assign(EXTRA_I18N.es,{autoSpin:"GIRO AUTOMÁTICO",autoChoose:"ELEGÍ LA CANTIDAD DE GIROS",autoRemaining:"GIRO AUTOMÁTICO: QUEDAN {n}",autoStopping:"SE DETENDRÁ DESPUÉS DEL GIRO ACTUAL…",spinsEnded:"No te quedan giros",collectionSummary:"FOTOS · 9 NIVELES",photoLabel:"FOTO N.º {n}",notOwned:"TODAVÍA NO",craftButton:"CREAR N.º {n} · 4 UNID. · 100 IP",maxLevel:"NIVEL MÁXIMO",craftHint:"Para crear el siguiente nivel necesitás 4 fotos iguales y 100 IP. Tocá una foto para verla ampliada.",collectionLoading:"CARGANDO COLECCIÓN…",collectionError:"Error al cargar",photoUnavailable:"Foto no disponible",photoOpen:"Abrir foto {n}",photoTitle:"FOTO N.º {n}",ownedCount:"En posesión: {n}",craftDone:"¡Creación completada! Se creó la foto del siguiente nivel. Se descontaron 100 IP.",craftFailed:"No se pudo completar la creación",noPhotoAccess:"No tenés acceso a esta foto"});
+
+Object.assign(EXTRA_I18N.ru,{albumPhoto:"ФОТО {n}",albumCount:"{n} / 3"});
+Object.assign(EXTRA_I18N.en,{albumPhoto:"PHOTO {n}",albumCount:"{n} / 3"});
+Object.assign(EXTRA_I18N.es,{albumPhoto:"FOTO {n}",albumCount:"{n} / 3"});
 const fmtI18n=(key,n)=>xt(key).replace("{n}",String(n));
 
 const xt=k=>EXTRA_I18N[language]?.[k]||EXTRA_I18N.en[k]||k;
@@ -480,8 +484,8 @@ function drawWheel(){
 async function protectedPhotoUrl(id){const data=await api("/api/wheel/photo-token/"+Number(id));return data.url;}
 function renderWheelAlbum(album=[]){
  const grid=$("wheel-album-grid");if(!grid)return;const items=album.filter(x=>Number(x.photo_id)>=1&&Number(x.photo_id)<=3&&Number(x.quantity)>0);
- $("wheel-album-count").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" / 3";
- grid.innerHTML=items.length?items.map(x=>'<div class="wheel-album-item"><img loading="lazy" data-protected-photo="'+x.photo_id+'" alt="Photo '+x.photo_id+'"><span>PHOTO '+x.photo_id+(Number(x.quantity)>1?' ×'+fmt(x.quantity):"")+'</span></div>').join(""):'<p class="wheel-album-empty">'+wheelCopy().empty+'</p>';
+ $("wheel-album-count").textContent=fmtI18n("albumCount",items.reduce((n,x)=>n+Number(x.quantity||0),0));
+ grid.innerHTML=items.length?items.map(x=>'<div class="wheel-album-item"><img loading="lazy" data-protected-photo="'+x.photo_id+'" alt="'+fmtI18n("albumPhoto",x.photo_id)+'"><span>'+fmtI18n("albumPhoto",x.photo_id)+(Number(x.quantity)>1?' ×'+fmt(x.quantity):"")+'</span></div>').join(""):'<p class="wheel-album-empty">'+wheelCopy().empty+'</p>';
  grid.querySelectorAll("[data-protected-photo]").forEach(async img=>{try{img.src=await protectedPhotoUrl(img.dataset.protectedPhoto);}catch{img.alt=xt("photoUnavailable");}});
 }
 async function loadWheelCollection(){
