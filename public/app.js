@@ -451,16 +451,16 @@ async function loadWheel(){const data=await api("/api/wheel");points=data.points
 async function openWheel(){if(!isAdmin)return;$("wheel-test-credit").hidden=false;$("wheel-modal").classList.remove("hidden");drawWheel();$("wheel-result").textContent=wheelCopy().ready;try{await loadWheel();}catch(error){$("wheel-result").textContent=error.message||tr("request");}}
 async function spinWheel(){
  if(wheelBusy||!isAdmin)return;if(points<300){$("wheel-result").textContent=wheelCopy().need;return;}
- const button=$("wheel-spin");wheelBusy=true;button.disabled=true;$("wheel-result").textContent=language==="ru"?"КОЛЕСО ВРАЩАЕТСЯ…":"SPINNING…";
+ const button=$("wheel-spin");wheelBusy=true;button.disabled=true;$("wheel-result").textContent=language==="ru"?"КОЛЕСО ВРАЩАЕТСЯ…":"SPINNING…";audio();startSpinSound();
  const requestId=crypto.randomUUID?crypto.randomUUID():("wheel-"+Date.now()+"-"+Math.random().toString(36).slice(2));
  try{
   const result=await api("/api/wheel/spin",{requestId}),index=WHEEL_PRIZES.findIndex(p=>p.key===result.prize.key);if(index<0)throw new Error(tr("request"));
   const step=360/WHEEL_PRIZES.length,target=(360-(index*step+step/2)+360)%360;
   wheelRotation+=360*6+((target-(wheelRotation%360)+360)%360);$("wheel-disc").style.transform="rotate("+wheelRotation+"deg)";
-  await wait(5250);points=result.points;spins=result.spins;render();$("wheel-points").textContent=fmt(points);renderWheelAlbum(result.album||[]);
+  await wait(5250);stopSpinSound();stopClickSound();winSound();points=result.points;spins=result.spins;render();$("wheel-points").textContent=fmt(points);renderWheelAlbum(result.album||[]);
   const prize=result.prize;if(prize.type==="photo"){$("wheel-result").innerHTML=wheelCopy().photo+'<div class="wheel-won-photo"><img data-protected-prize="'+prize.value+'" alt="Photo '+prize.value+'"><b>PHOTO '+prize.value+'</b></div>';try{$("wheel-result").querySelector("[data-protected-prize]").src=await protectedPhotoUrl(prize.value);}catch{$("wheel-result").querySelector("[data-protected-prize]").alt="Фото недоступно";}}
-  else{$("wheel-result").textContent=wheelCopy().won+": "+(prize.type==="spins"?"+"+fmt(prize.value)+" "+wheelCopy().spins:"+"+fmt(prize.value)+" "+wheelCopy().ip);winSound();}
- }catch(error){$("wheel-result").textContent=error.message||tr("request");try{await loadWheel();}catch{}}
+  else{$("wheel-result").textContent=wheelCopy().won+": "+(prize.type==="spins"?"+"+fmt(prize.value)+" "+wheelCopy().spins:"+"+fmt(prize.value)+" "+wheelCopy().ip);}
+ }catch(error){stopSpinSound();$("wheel-result").textContent=error.message||tr("request");try{await loadWheel();}catch{}}
  finally{wheelBusy=false;button.disabled=false;}
 }
 $("nav-wheel").addEventListener("click",openWheel);
