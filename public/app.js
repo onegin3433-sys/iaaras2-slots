@@ -451,7 +451,7 @@ async function loadWheel(){const data=await api("/api/wheel");points=data.points
 async function openWheel(){if(!isAdmin)return;$("wheel-test-credit").hidden=false;$("wheel-modal").classList.remove("hidden");drawWheel();$("wheel-result").textContent=wheelCopy().ready;try{await loadWheel();}catch(error){$("wheel-result").textContent=error.message||tr("request");}}
 async function spinWheel(){
  if(wheelBusy||!isAdmin)return;if(points<300){$("wheel-result").textContent=wheelCopy().need;return;}
- const button=$("wheel-spin");wheelBusy=true;button.disabled=true;$("wheel-result").textContent=language==="ru"?"КОЛЕСО ВРАЩАЕТСЯ…":"SPINNING…";vibrate([45,35,45]);audio();startSpinSound();
+ const button=$("wheel-spin");wheelBusy=true;button.disabled=true;$("wheel-result").textContent=language==="ru"?"КОЛЕСО ВРАЩАЕТСЯ…":"SPINNING…";vibrate(45);audio();startSpinSound();
  const requestId=crypto.randomUUID?crypto.randomUUID():("wheel-"+Date.now()+"-"+Math.random().toString(36).slice(2));
  try{
   const result=await api("/api/wheel/spin",{requestId}),index=WHEEL_PRIZES.findIndex(p=>p.key===result.prize.key);if(index<0)throw new Error(tr("request"));
