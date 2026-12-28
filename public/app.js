@@ -313,10 +313,10 @@ function showWinningLines(lines){
   }
  }
 }
-$("spin").addEventListener("click",async()=>{
- if(busy)return;
- if(!tg?.initData){toast(tr("openTelegram"));return;}
- if(spins<1){toast(xt("noSpins"));return;}
+async function runSingleSpin(){
+ if(busy)return false;
+ if(!tg?.initData){toast(tr("openTelegram"));return false;}
+ if(spins<1){toast(xt("noSpins"));return false;}
  busy=true;
  render();
  showWinningLines([]);
@@ -348,16 +348,50 @@ $("spin").addEventListener("click",async()=>{
    if(soundEnabled)loseSound();
    $("result").textContent=tr("next");
   }
+  return true;
  }catch(error){
   strips.forEach(setIdleReel);
   showWinningLines([]);
   toast(error.message||tr("request"));
   $("result").textContent=tr("try");
+  return false;
  }finally{
   busy=false;
   render();
  }
 });
+
+$("spin").addEventListener("click",runSingleSpin);
+
+let autoSpinRemaining=0,autoSpinStopRequested=false,autoSpinRunning=false;
+function setAutoSpinUI(running){
+ $("auto-spin").hidden=running;
+ $("auto-spin-options").hidden=running;
+ $("auto-spin-stop").hidden=!running;
+ $("auto-spin-status").textContent=running?"АВТОСПИН: "+fmt(autoSpinRemaining)+" ОСТАЛОСЬ":"";
+}
+async function runAutoSpins(count){
+ if(autoSpinRunning||busy)return;
+ if(!tg?.initData){toast(tr("openTelegram"));return;}
+ if(spins<1){toast(xt("noSpins"));return;}
+ autoSpinRunning=true;autoSpinStopRequested=false;autoSpinRemaining=count;
+ setAutoSpinUI(true);
+ try{
+  while(autoSpinRemaining>0&&!autoSpinStopRequested){
+   if(spins<1){toast("Спины закончились");break;}
+   const ok=await runSingleSpin();
+   if(!ok)break;
+   autoSpinRemaining--;
+   $("auto-spin-status").textContent="АВТОСПИН: "+fmt(autoSpinRemaining)+" ОСТАЛОСЬ";
+   if(autoSpinRemaining>0&&!autoSpinStopRequested)await wait(650);
+  }
+ }finally{
+  autoSpinRunning=false;autoSpinRemaining=0;setAutoSpinUI(false);
+ }
+}
+$("auto-spin").addEventListener("click",()=>{$("auto-spin-options").hidden=false;$("auto-spin-status").textContent="ВЫБЕРИ КОЛИЧЕСТВО СПИНОВ";});
+document.querySelectorAll("[data-auto-spin-count]").forEach(button=>button.addEventListener("click",()=>runAutoSpins(Number(button.dataset.autoSpinCount))));
+$("auto-spin-stop").addEventListener("click",()=>{autoSpinStopRequested=true;$("auto-spin-stop").disabled=true;$("auto-spin-status").textContent="ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО СПИНА…";});
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 let topPeriod="all",topRequest=0;
 async function loadTop(period=topPeriod){
