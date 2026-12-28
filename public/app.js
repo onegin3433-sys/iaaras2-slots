@@ -84,6 +84,10 @@ Object.assign(EXTRA_I18N.ru,{autoLabel:"AUTO",collectionIntro:"Собирай ф
 Object.assign(EXTRA_I18N.en,{autoLabel:"AUTO",collectionIntro:"Collect photos and craft the next level: 4 identical photos → 1 next-level photo. Crafting costs 100 IP."});
 Object.assign(EXTRA_I18N.es,{autoLabel:"AUTO",collectionIntro:"Reuní fotos y creá el siguiente nivel: 4 fotos iguales → 1 del nivel siguiente. Cada creación cuesta 100 IP."});
 
+Object.assign(EXTRA_I18N.ru,{wheelNav:"КОЛЕСО",wheelCollectionName:"РАЗДЕНЬ IAARAS2",wheelCollectionSummary:"9 ФОТО · 9 УРОВНЕЙ",wheelOpen:"ОТКРЫТЬ ›",wheelPrize:"ТВОЙ ПРИЗ",collectionTitle:"РАЗДЕНЬ <span>IAARAS2</span>",collectionDescription:"Собирай фотографии и создавай следующий уровень: 4 одинаковые → 1 следующая. Стоимость крафта — 100 IP."});
+Object.assign(EXTRA_I18N.en,{wheelNav:"WHEEL",wheelCollectionName:"UNDRESS IAARAS2",wheelCollectionSummary:"9 PHOTOS · 9 LEVELS",wheelOpen:"OPEN ›",wheelPrize:"YOUR PRIZE",collectionTitle:"UNDRESS <span>IAARAS2</span>",collectionDescription:"Collect photos and craft the next level: 4 identical photos → 1 next-level photo. Crafting costs 100 IP."});
+Object.assign(EXTRA_I18N.es,{wheelNav:"RULETA",wheelCollectionName:"DESVESTIR A IAARAS2",wheelCollectionSummary:"9 FOTOS · 9 NIVELES",wheelOpen:"ABRIR ›",wheelPrize:"TU PREMIO",collectionTitle:"DESVESTIR A <span>IAARAS2</span>",collectionDescription:"Reuní fotos y creá el siguiente nivel: 4 fotos iguales → 1 del nivel siguiente. Cada creación cuesta 100 IP."});
+
 Object.assign(EXTRA_I18N.ru,{autoStop:"■ СТОП",autoStopAria:"Остановить автоспин"});
 Object.assign(EXTRA_I18N.en,{autoStop:"■ STOP",autoStopAria:"Stop auto spin"});
 Object.assign(EXTRA_I18N.es,{autoStop:"■ DETENER",autoStopAria:"Detener el giro automático"});
@@ -94,6 +98,11 @@ function localizeExtended(){
  const text=(selector,key)=>{const el=document.querySelector(selector);if(el)el.textContent=xt(key);};
  const html=(selector,key)=>{const el=document.querySelector(selector);if(el)el.innerHTML=xt(key);};
  const autoLabel=$(".spin-action-row .auto-spin-button small");if(autoLabel)autoLabel.textContent=xt("autoLabel");
+ const navWheel=$("nav-wheel")?.querySelector(".nav-label");if(navWheel)navWheel.textContent=xt("wheelNav");
+ const wheelCollectionButton=$("wheel-collection-open");if(wheelCollectionButton){const b=wheelCollectionButton.querySelector("b"),s=wheelCollectionButton.querySelector("small"),o=wheelCollectionButton.querySelector("strong");if(b)b.textContent=xt("wheelCollectionName");if(s)s.textContent=xt("wheelCollectionSummary");if(o)o.textContent=xt("wheelOpen");}
+ const collectionTitle=$("#wheel-collection-modal h2");if(collectionTitle)collectionTitle.innerHTML=xt("collectionTitle");
+ const collectionDesc=$("#wheel-collection-modal .muted");if(collectionDesc)collectionDesc.textContent=xt("collectionDescription");
+ const wheelResult=$("wheel-result");if(wheelResult&&wheelResult.dataset.prizeLabel)wheelResult.dataset.prizeLabel=xt("wheelPrize");
  const autoButton=$("auto-spin");if(autoButton)autoButton.setAttribute("aria-label",xt("autoSpin"));
  const autoOptions=document.querySelector("#auto-spin-options>span");if(autoOptions)autoOptions.textContent=xt("autoChoose");
  const autoStop=$("auto-spin-stop");if(autoStop){autoStop.textContent=xt("autoStop");autoStop.setAttribute("aria-label",xt("autoStopAria"));}
