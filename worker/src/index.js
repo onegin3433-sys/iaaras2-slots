@@ -39,6 +39,25 @@ if(path==="/api/wheel"&&req.method==="GET"){
  const [account,album]=await Promise.all([env.DB.prepare("SELECT points,spins FROM users WHERE telegram_id=?").bind(id).first(),env.DB.prepare("SELECT photo_id,quantity FROM wheel_photo_album WHERE telegram_id=? ORDER BY photo_id").bind(id).all()]);
  return json({points:account?.points||0,spins:account?.spins||0,spinCost:300,album:album.results||[]});
 }
+if(path==="/api/wheel/collection"&&req.method==="GET"){
+ if(!wheelAdmin)return json({error:"Forbidden"},403);
+ const rows=await env.DB.prepare("SELECT photo_id,quantity FROM wheel_photo_collection WHERE telegram_id=? ORDER BY photo_id").bind(id).all();
+ return json({collection:rows.results||[]});
+}
+if(path==="/api/wheel/craft"&&req.method==="POST"){
+ if(!wheelAdmin)return json({error:"Forbidden"},403);
+ const body=await req.json().catch(()=>({})),photoId=Number(body.photoId);
+ if(!Number.isInteger(photoId)||photoId<1||photoId>8)return json({error:"Нельзя создать эту фотографию"},400);
+ const t=now();
+ const results=await env.DB.batch([
+  env.DB.prepare("UPDATE wheel_photo_collection SET quantity=quantity-4,updated_at=? WHERE telegram_id=? AND photo_id=? AND quantity>=4").bind(t,id,photoId),
+  env.DB.prepare("INSERT INTO wheel_photo_collection(telegram_id,photo_id,quantity,updated_at) SELECT ?,?,1,? WHERE changes()=1 ON CONFLICT(telegram_id,photo_id) DO UPDATE SET quantity=wheel_photo_collection.quantity+1,updated_at=excluded.updated_at").bind(id,photoId+1,t),
+  env.DB.prepare("DELETE FROM wheel_photo_collection WHERE telegram_id=? AND photo_id=? AND quantity<=0").bind(id,photoId)
+ ]);
+ if(!results[0]?.meta?.changes)return json({error:"Нужно 4 одинаковые фотографии"},400);
+ const rows=await env.DB.prepare("SELECT photo_id,quantity FROM wheel_photo_collection WHERE telegram_id=? ORDER BY photo_id").bind(id).all();
+ return json({ok:true,collection:rows.results||[]});
+}
 if(path==="/api/wheel/spin"&&req.method==="POST"){
  if(!wheelAdmin)return json({error:"Forbidden"},403);
  const body=await req.json().catch(()=>({})),requestId=String(body.requestId||"");
