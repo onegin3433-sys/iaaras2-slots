@@ -41,6 +41,12 @@ ru:{shopDesc:"Пополняй спины или открывай VIP с пос�
 en:{shopDesc:"Top up your spins or unlock VIP with a permanent ×2 multiplier.",payLegal:"Payments are made with Telegram Stars. Spins and VIP are credited only after payment confirmation.",bonusTitle:"BONUSES & TASKS",bonusDesc:"Claim daily spins and complete one-time tasks.",streak:"YOUR STREAK:",daily:"DAILY BONUS",claim:"CLAIM BONUS",subscribe:"SUBSCRIBE TO THE CHANNEL",subscribe2:"SUBSCRIBE TO THE SECOND CHANNEL",join:"JOIN OUR CHAT",bot:"VISIT OUR BOT",oneTime:"One-time task · reward can only be claimed once",invite:"INVITE A FRIEND",profileTitle:"MY PROFILE",profileDesc:"Choose a section",stats:"STATISTICS",referrals:"MY REFERRALS",rules:"RULES",topTitle:"TOP PLAYERS",all:"ALL TIME",month:"THIS MONTH",week:"THIS WEEK",copy:"COPY"},
 es:{shopDesc:"Recargá tus giros o desbloqueá VIP con multiplicador permanente ×2.",payLegal:"Los pagos se realizan con Telegram Stars. Los giros y el VIP se acreditan solo después de confirmar el pago.",bonusTitle:"BONOS Y TAREAS",bonusDesc:"Reclamá giros diarios y completá tareas de una sola vez.",streak:"TU RACHA:",daily:"BONO DIARIO",claim:"RECLAMAR BONO",subscribe:"SUSCRIBITE AL CANAL",subscribe2:"SUSCRIBITE AL SEGUNDO CANAL",join:"UNITE A NUESTRO CHAT",bot:"VISITÁ NUESTRO BOT",oneTime:"Tarea única · la recompensa se puede reclamar una sola vez",invite:"INVITÁ A UN AMIGO",profileTitle:"MI PERFIL",profileDesc:"Elegí una sección",stats:"ESTADÍSTICAS",referrals:"MIS REFERIDOS",rules:"REGLAS",topTitle:"MEJORES JUGADORES",all:"HISTÓRICO",month:"ESTE MES",week:"ESTA SEMANA",copy:"COPIAR"}
 };
+
+Object.assign(EXTRA_I18N.ru,{autoSpin:"АВТОСПИН",autoChoose:"ВЫБЕРИ КОЛИЧЕСТВО СПИНОВ",autoRemaining:"АВТОСПИН: {n} ОСТАЛОСЬ",autoStopping:"ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО СПИНА…",spinsEnded:"Спины закончились",collectionSummary:"ФОТО · 9 УРОВНЕЙ",photoLabel:"ФОТО №{n}",notOwned:"ЕЩЁ НЕТ",craftButton:"СОЗДАТЬ №{n} · 4 ШТ. · 100 IP",maxLevel:"МАКСИМАЛЬНЫЙ УРОВЕНЬ",craftHint:"Для крафта нужны 4 одинаковые фотографии и 100 IP. Нажми на фото, чтобы открыть его крупно.",collectionLoading:"ЗАГРУЗКА КОЛЛЕКЦИИ…",collectionError:"Ошибка загрузки",photoUnavailable:"Фото недоступно",photoOpen:"Открыть фото {n}",photoTitle:"ФОТО №{n}",ownedCount:"В наличии: {n}",craftDone:"Крафт выполнен: создана фотография следующего уровня. Списано 100 IP.",craftFailed:"Не удалось выполнить крафт",noPhotoAccess:"Нет доступа к фотографии"});
+Object.assign(EXTRA_I18N.en,{autoSpin:"AUTO SPIN",autoChoose:"CHOOSE NUMBER OF SPINS",autoRemaining:"AUTO SPIN: {n} LEFT",autoStopping:"STOPPING AFTER THE CURRENT SPIN…",spinsEnded:"No spins left",collectionSummary:"PHOTOS · 9 LEVELS",photoLabel:"PHOTO #{n}",notOwned:"NOT YET",craftButton:"CREATE #{n} · 4 PCS · 100 IP",maxLevel:"MAXIMUM LEVEL",craftHint:"Crafting requires 4 identical photos and 100 IP. Tap a photo to view it larger.",collectionLoading:"LOADING COLLECTION…",collectionError:"Loading error",photoUnavailable:"Photo unavailable",photoOpen:"Open photo {n}",photoTitle:"PHOTO #{n}",ownedCount:"Owned: {n}",craftDone:"Craft complete: next-level photo created. 100 IP deducted.",craftFailed:"Could not complete crafting",noPhotoAccess:"No access to this photo"});
+Object.assign(EXTRA_I18N.es,{autoSpin:"GIRO AUTOMÁTICO",autoChoose:"ELEGÍ LA CANTIDAD DE GIROS",autoRemaining:"GIRO AUTOMÁTICO: QUEDAN {n}",autoStopping:"SE DETENDRÁ DESPUÉS DEL GIRO ACTUAL…",spinsEnded:"No te quedan giros",collectionSummary:"FOTOS · 9 NIVELES",photoLabel:"FOTO N.º {n}",notOwned:"TODAVÍA NO",craftButton:"CREAR N.º {n} · 4 UNID. · 100 IP",maxLevel:"NIVEL MÁXIMO",craftHint:"Para crear el siguiente nivel necesitás 4 fotos iguales y 100 IP. Tocá una foto para verla ampliada.",collectionLoading:"CARGANDO COLECCIÓN…",collectionError:"Error al cargar",photoUnavailable:"Foto no disponible",photoOpen:"Abrir foto {n}",photoTitle:"FOTO N.º {n}",ownedCount:"En posesión: {n}",craftDone:"¡Creación completada! Se creó la foto del siguiente nivel. Se descontaron 100 IP.",craftFailed:"No se pudo completar la creación",noPhotoAccess:"No tenés acceso a esta foto"});
+const fmtI18n=(key,n)=>xt(key).replace("{n}",String(n));
+
 const xt=k=>EXTRA_I18N[language]?.[k]||EXTRA_I18N.en[k]||k;
 
 /* Extended static-screen labels */
@@ -369,7 +375,7 @@ function setAutoSpinUI(running){
  $("auto-spin").hidden=running;
  $("auto-spin-options").hidden=true;
  $("auto-spin-stop").hidden=!running;$("auto-spin-stop").disabled=false;
- $("auto-spin-status").textContent=running?"АВТОСПИН: "+fmt(autoSpinRemaining)+" ОСТАЛОСЬ":"";
+ $("auto-spin-status").textContent=running?fmtI18n("autoRemaining",fmt(autoSpinRemaining)):"";
 }
 async function runAutoSpins(count){
  if(autoSpinRunning||busy)return;
@@ -379,20 +385,20 @@ async function runAutoSpins(count){
  setAutoSpinUI(true);
  try{
   while(autoSpinRemaining>0&&!autoSpinStopRequested){
-   if(spins<1){toast("Спины закончились");break;}
+   if(spins<1){toast(xt("spinsEnded"));break;}
    const ok=await runSingleSpin();
    if(!ok)break;
    autoSpinRemaining--;
-   $("auto-spin-status").textContent="АВТОСПИН: "+fmt(autoSpinRemaining)+" ОСТАЛОСЬ";
+   $("auto-spin-status").textContent=fmtI18n("autoRemaining",fmt(autoSpinRemaining));
    if(autoSpinRemaining>0&&!autoSpinStopRequested)await wait(650);
   }
  }finally{
   autoSpinRunning=false;autoSpinRemaining=0;setAutoSpinUI(false);
  }
 }
-$("auto-spin").addEventListener("click",()=>{$("auto-spin-options").hidden=false;$("auto-spin-status").textContent="ВЫБЕРИ КОЛИЧЕСТВО СПИНОВ";});
+$("auto-spin").addEventListener("click",()=>{$("auto-spin-options").hidden=false;$("auto-spin-status").textContent=xt("autoChoose");});
 document.querySelectorAll("[data-auto-spin-count]").forEach(button=>button.addEventListener("click",()=>runAutoSpins(Number(button.dataset.autoSpinCount))));
-$("auto-spin-stop").addEventListener("click",()=>{autoSpinStopRequested=true;$("auto-spin-stop").disabled=true;$("auto-spin-status").textContent="ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО СПИНА…";});
+$("auto-spin-stop").addEventListener("click",()=>{autoSpinStopRequested=true;$("auto-spin-stop").disabled=true;$("auto-spin-status").textContent=xt("autoStopping");});
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 let topPeriod="all",topRequest=0;
 async function loadTop(period=topPeriod){
@@ -463,19 +469,19 @@ function renderWheelAlbum(album=[]){
  const grid=$("wheel-album-grid");if(!grid)return;const items=album.filter(x=>Number(x.photo_id)>=1&&Number(x.photo_id)<=3&&Number(x.quantity)>0);
  $("wheel-album-count").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" / 3";
  grid.innerHTML=items.length?items.map(x=>'<div class="wheel-album-item"><img loading="lazy" data-protected-photo="'+x.photo_id+'" alt="Photo '+x.photo_id+'"><span>PHOTO '+x.photo_id+(Number(x.quantity)>1?' ×'+fmt(x.quantity):"")+'</span></div>').join(""):'<p class="wheel-album-empty">'+wheelCopy().empty+'</p>';
- grid.querySelectorAll("[data-protected-photo]").forEach(async img=>{try{img.src=await protectedPhotoUrl(img.dataset.protectedPhoto);}catch{img.alt="Фото недоступно";}});
+ grid.querySelectorAll("[data-protected-photo]").forEach(async img=>{try{img.src=await protectedPhotoUrl(img.dataset.protectedPhoto);}catch{img.alt=xt("photoUnavailable");}});
 }
 async function loadWheelCollection(){
  const data=await api("/api/wheel/collection");
  const items=data.collection||[],grid=$("wheel-collection-grid");
- $("wheel-collection-summary").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" ФОТО · 9 УРОВНЕЙ";
- grid.innerHTML=Array.from({length:9},(_,i)=>{const id=i+1,item=items.find(x=>Number(x.photo_id)===id),qty=Number(item?.quantity||0),craftable=id<9&&qty>=4;if(!qty)return '<article class="wheel-collection-item wheel-collection-empty"><span>ФОТО №'+id+'</span><small>ЕЩЁ НЕТ</small></article>';return '<article class="wheel-collection-item"><button type="button" class="wheel-photo-preview" data-preview-photo="'+id+'" aria-label="Открыть фото '+id+'"><img data-protected-photo="'+id+'" alt="Фото '+id+'" loading="lazy"></button><b>ФОТО №'+id+'</b><span>В наличии: '+qty+'</span>'+(id<9?'<button type="button" data-craft-photo="'+id+'" '+(craftable?'':'disabled')+'>СОЗДАТЬ №'+(id+1)+' · 4 ШТ. · 100 IP</button>':'<small>МАКСИМАЛЬНЫЙ УРОВЕНЬ</small>')+'</article>';}).join("");
+ $("wheel-collection-summary").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" "+xt("collectionSummary");
+ grid.innerHTML=Array.from({length:9},(_,i)=>{const id=i+1,item=items.find(x=>Number(x.photo_id)===id),qty=Number(item?.quantity||0),craftable=id<9&&qty>=4;if(!qty)return '<article class="wheel-collection-item wheel-collection-empty"><span>ФОТО №'+id+'</span><small>ЕЩЁ НЕТ</small></article>';return '<article class="wheel-collection-item"><button type="button" class="wheel-photo-preview" data-preview-photo="'+id+'" aria-label="'+fmtI18n("photoOpen",id)+'"><img data-protected-photo="'+id+'" alt="'+fmtI18n("photoLabel",id)+'" loading="lazy"></button><b>'+fmtI18n("photoLabel",id)+'</b><span>'+fmtI18n("ownedCount",qty)+'</span>'+(id<9?'<button type="button" data-craft-photo="'+id+'" '+(craftable?'':'disabled')+'>'+fmtI18n("craftButton",id+1)+'</button>':'<small>МАКСИМАЛЬНЫЙ УРОВЕНЬ</small>')+'</article>';}).join("");
  grid.querySelectorAll("[data-protected-photo]").forEach(async img=>{try{img.src=await protectedPhotoUrl(img.dataset.protectedPhoto);}catch{img.alt="Фото недоступно";}});
- grid.querySelectorAll("[data-preview-photo]").forEach(btn=>btn.addEventListener("click",async()=>{const id=Number(btn.dataset.previewPhoto);$("wheel-photo-preview-title").textContent="ФОТО №"+id;$("wheel-photo-preview-modal").classList.remove("hidden");try{$("wheel-photo-preview-image").src=await protectedPhotoUrl(id);}catch{$("wheel-photo-preview-title").textContent="Нет доступа к фотографии";}}));
-  $("wheel-craft-status").textContent="Для крафта нужны 4 одинаковые фотографии и 100 IP. Нажми на фото, чтобы открыть его крупно.";
- grid.querySelectorAll("[data-craft-photo]").forEach(btn=>btn.addEventListener("click",async()=>{btn.disabled=true;try{const result=await api("/api/wheel/craft",{photoId:Number(btn.dataset.craftPhoto)});if(Number.isFinite(Number(result.points))){points=Number(result.points);$("wheel-points").textContent=fmt(points);render();}renderWheelAlbum(result.collection||[]);await loadWheelCollection();$("wheel-craft-status").textContent="Крафт выполнен: создана фотография следующего уровня. Списано 100 IP.";}catch(e){$("wheel-craft-status").textContent=e.message||"Не удалось выполнить крафт";btn.disabled=false;}}));
+ grid.querySelectorAll("[data-preview-photo]").forEach(btn=>btn.addEventListener("click",async()=>{const id=Number(btn.dataset.previewPhoto);$("wheel-photo-preview-title").textContent=fmtI18n("photoTitle",id);$("wheel-photo-preview-modal").classList.remove("hidden");try{$("wheel-photo-preview-image").src=await protectedPhotoUrl(id);}catch{$("wheel-photo-preview-title").textContent=xt("noPhotoAccess");}}));
+  $("wheel-craft-status").textContent=xt("craftHint");
+ grid.querySelectorAll("[data-craft-photo]").forEach(btn=>btn.addEventListener("click",async()=>{btn.disabled=true;try{const result=await api("/api/wheel/craft",{photoId:Number(btn.dataset.craftPhoto)});if(Number.isFinite(Number(result.points))){points=Number(result.points);$("wheel-points").textContent=fmt(points);render();}renderWheelAlbum(result.collection||[]);await loadWheelCollection();$("wheel-craft-status").textContent=xt("craftDone");}catch(e){$("wheel-craft-status").textContent=e.message||xt("craftFailed");btn.disabled=false;}}));
 }
-$("wheel-collection-open").addEventListener("click",async()=>{$("wheel-collection-modal").classList.remove("hidden");$("wheel-craft-status").textContent="ЗАГРУЗКА КОЛЛЕКЦИИ…";try{await loadWheelCollection();}catch(e){$("wheel-craft-status").textContent=e.message||"Ошибка загрузки";}});
+$("wheel-collection-open").addEventListener("click",async()=>{$("wheel-collection-modal").classList.remove("hidden");$("wheel-craft-status").textContent=xt("collectionLoading");try{await loadWheelCollection();}catch(e){$("wheel-craft-status").textContent=e.message||xt("collectionError");}});
 $("wheel-photo-preview-close").addEventListener("click",()=>$("wheel-photo-preview-modal").classList.add("hidden"));
 $("wheel-photo-preview-modal").addEventListener("click",e=>{if(e.target===$("wheel-photo-preview-modal"))$("wheel-photo-preview-modal").classList.add("hidden");});
 $("wheel-collection-close").addEventListener("click",()=>$("wheel-collection-modal").classList.add("hidden"));
