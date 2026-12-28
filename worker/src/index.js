@@ -27,12 +27,9 @@ async function route(req,env){const url=new URL(req.url),path=url.pathname;if(pa
 const wheelAdmin=!!env.ADMIN_TELEGRAM_ID&&id===String(env.ADMIN_TELEGRAM_ID);
 if(path==="/api/admin/test-credit"&&req.method==="POST"){
  if(!wheelAdmin)return json({error:"Forbidden"},403);
- const grant=await env.DB.prepare("INSERT OR IGNORE INTO test_admin_credits(telegram_id,grant_key,amount,created_at) VALUES(?,?,10000,?)").bind(id,"wheel-test-10000",now()).run();
- if(grant.meta?.changes){
-  await env.DB.prepare("UPDATE users SET points=COALESCE(points,0)+10000,updated_at=? WHERE telegram_id=?").bind(now(),id).run();
- }
+ await env.DB.prepare("UPDATE users SET points=COALESCE(points,0)+10000,updated_at=? WHERE telegram_id=?").bind(now(),id).run();
  const account=await env.DB.prepare("SELECT points FROM users WHERE telegram_id=?").bind(id).first();
- return json({ok:true,granted:!!grant.meta?.changes,amount:grant.meta?.changes?10000:0,points:account?.points||0});
+ return json({ok:true,granted:true,amount:10000,points:account?.points||0});
 }
 if(path==="/api/wheel"&&req.method==="GET"){
  if(!wheelAdmin)return json({error:"Forbidden"},403);
