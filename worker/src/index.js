@@ -1,4 +1,11 @@
 import { b2ListPrefix } from "./b2.js";
+async function signWheelPhoto(secret,userId,photoId,expires){
+ const payload=userId+":"+photoId+":"+expires;
+ const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+ const sig=new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(payload)));
+ return userId+"."+expires+"."+Array.from(sig,x=>x.toString(16).padStart(2,"0")).join("");
+}
+
 const SYMBOLS=["🍒","🍋","🍇","🍀","🔔","🃏","💎","7️⃣"];
 const PAYLINES=[
  {id:0,cells:[[0,0],[0,1],[0,2]]},
@@ -35,6 +42,17 @@ if(path==="/api/wheel"&&req.method==="GET"){
  if(!wheelAdmin)return json({error:"Forbidden"},403);
  const [account,album]=await Promise.all([env.DB.prepare("SELECT points,spins FROM users WHERE telegram_id=?").bind(id).first(),env.DB.prepare("SELECT photo_id,quantity FROM wheel_photo_album WHERE telegram_id=? ORDER BY photo_id").bind(id).all()]);
  return json({points:account?.points||0,spins:account?.spins||0,spinCost:300,album:album.results||[]});
+}
+if(path.startsWith("/api/wheel/photo-token/")&&req.method==="GET"){
+ if(!wheelAdmin)return json({error:"Forbidden"},403);
+ const photoId=Number(path.split("/").pop());
+ if(!Number.isInteger(photoId)||photoId<1||photoId>9)return json({error:"Not found"},404);
+ const owned=await env.DB.prepare("SELECT quantity FROM wheel_photo_collection WHERE telegram_id=? AND photo_id=? AND quantity>0").bind(id,photoId).first();
+ if(!owned)return json({error:"Photo not owned"},403);
+ if(!env.BOT_TOKEN)return json({error:"Media signing is not configured"},503);
+ const expires=Math.floor(Date.now()/1000)+90;
+ const token=await signWheelPhoto(env.BOT_TOKEN,id,photoId,expires);
+ return json({url:"https://iaaras2-games-test.onegin343.workers.dev/media/wheel/"+String(photoId).padStart(2,"0")+".webp?token="+token});
 }
 if(path==="/api/wheel/collection"&&req.method==="GET"){
  if(!wheelAdmin)return json({error:"Forbidden"},403);
