@@ -516,10 +516,15 @@ async function playCraftAnimation(photoId){
  sources.forEach(img=>{img.src=sourceUrl;});
  resultImage.removeAttribute("src");resultLabel.textContent="";
  caption.textContent=copy.working;
- overlay.classList.remove("craft-reveal","craft-out");overlay.classList.add("is-active");
- requestAnimationFrame(()=>overlay.classList.add("craft-merging"));
+ overlay.classList.remove("craft-reveal","craft-out","craft-charge","craft-merging");
+ await Promise.all([...sources].map(img=>img.decode?img.decode():new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;})));
+ overlay.classList.add("is-active");
+ await wait(80);
+ overlay.classList.add("craft-charge");
+ await wait(700);
+ overlay.classList.add("craft-merging");
  try{
-  await wait(1450);
+  await wait(1050);
   const result=await api("/api/wheel/craft",{photoId});
   const nextUrl=await protectedPhotoUrl(photoId+1);
   resultImage.src=nextUrl;resultLabel.textContent=fmtI18n("photoLabel",photoId+1);
