@@ -1,0 +1,7 @@
+name = "iaaras2-games-test"
+main = "worker/b2-test-worker.js"
+compatibility_date = "2026-11-29"
+
+[vars]
+B2_BUCKET = "iaaras2-games"
+B2_ENDPOINT = "https://s3.eu-central-003.backblazeb2.com"

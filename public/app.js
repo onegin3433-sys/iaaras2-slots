@@ -41,6 +41,16 @@ ru:{shopDesc:"Пополняй спины или открывай VIP с пос�
 en:{shopDesc:"Top up your spins or unlock VIP with a permanent ×2 multiplier.",payLegal:"Payments are made with Telegram Stars. Spins and VIP are credited only after payment confirmation.",bonusTitle:"BONUSES & TASKS",bonusDesc:"Claim daily spins and complete one-time tasks.",streak:"YOUR STREAK:",daily:"DAILY BONUS",claim:"CLAIM BONUS",subscribe:"SUBSCRIBE TO THE CHANNEL",subscribe2:"SUBSCRIBE TO THE SECOND CHANNEL",join:"JOIN OUR CHAT",bot:"VISIT OUR BOT",oneTime:"One-time task · reward can only be claimed once",invite:"INVITE A FRIEND",profileTitle:"MY PROFILE",profileDesc:"Choose a section",stats:"STATISTICS",referrals:"MY REFERRALS",rules:"RULES",topTitle:"TOP PLAYERS",all:"ALL TIME",month:"THIS MONTH",week:"THIS WEEK",copy:"COPY"},
 es:{shopDesc:"Recargá tus giros o desbloqueá VIP con multiplicador permanente ×2.",payLegal:"Los pagos se realizan con Telegram Stars. Los giros y el VIP se acreditan solo después de confirmar el pago.",bonusTitle:"BONOS Y TAREAS",bonusDesc:"Reclamá giros diarios y completá tareas de una sola vez.",streak:"TU RACHA:",daily:"BONO DIARIO",claim:"RECLAMAR BONO",subscribe:"SUSCRIBITE AL CANAL",subscribe2:"SUSCRIBITE AL SEGUNDO CANAL",join:"UNITE A NUESTRO CHAT",bot:"VISITÁ NUESTRO BOT",oneTime:"Tarea única · la recompensa se puede reclamar una sola vez",invite:"INVITÁ A UN AMIGO",profileTitle:"MI PERFIL",profileDesc:"Elegí una sección",stats:"ESTADÍSTICAS",referrals:"MIS REFERIDOS",rules:"REGLAS",topTitle:"MEJORES JUGADORES",all:"HISTÓRICO",month:"ESTE MES",week:"ESTA SEMANA",copy:"COPIAR"}
 };
+
+Object.assign(EXTRA_I18N.ru,{autoSpin:"АВТОСПИН",autoChoose:"ВЫБЕРИ КОЛИЧЕСТВО СПИНОВ",autoRemaining:"АВТОСПИН: {n} ОСТАЛОСЬ",autoStopping:"ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО СПИНА…",spinsEnded:"Спины закончились",collectionSummary:"ФОТО · 9 УРОВНЕЙ",photoLabel:"ФОТО №{n}",notOwned:"ЕЩЁ НЕТ",craftButton:"СОЗДАТЬ №{n} · 4 ШТ. · 100 IP",maxLevel:"МАКСИМАЛЬНЫЙ УРОВЕНЬ",craftHint:"Для крафта нужны 4 одинаковые фотографии и 100 IP. Нажми на фото, чтобы открыть его крупно.",collectionLoading:"ЗАГРУЗКА КОЛЛЕКЦИИ…",collectionError:"Ошибка загрузки",photoUnavailable:"Фото недоступно",photoOpen:"Открыть фото {n}",photoTitle:"ФОТО №{n}",ownedCount:"В наличии: {n}",craftDone:"Крафт выполнен: создана фотография следующего уровня. Списано 100 IP.",craftFailed:"Не удалось выполнить крафт",noPhotoAccess:"Нет доступа к фотографии"});
+Object.assign(EXTRA_I18N.en,{autoSpin:"AUTO SPIN",autoChoose:"CHOOSE NUMBER OF SPINS",autoRemaining:"AUTO SPIN: {n} LEFT",autoStopping:"STOPPING AFTER THE CURRENT SPIN…",spinsEnded:"No spins left",collectionSummary:"PHOTOS · 9 LEVELS",photoLabel:"PHOTO #{n}",notOwned:"NOT YET",craftButton:"CREATE #{n} · 4 PCS · 100 IP",maxLevel:"MAXIMUM LEVEL",craftHint:"Crafting requires 4 identical photos and 100 IP. Tap a photo to view it larger.",collectionLoading:"LOADING COLLECTION…",collectionError:"Loading error",photoUnavailable:"Photo unavailable",photoOpen:"Open photo {n}",photoTitle:"PHOTO #{n}",ownedCount:"Owned: {n}",craftDone:"Craft complete: next-level photo created. 100 IP deducted.",craftFailed:"Could not complete crafting",noPhotoAccess:"No access to this photo"});
+Object.assign(EXTRA_I18N.es,{autoSpin:"GIRO AUTOMÁTICO",autoChoose:"ELEGÍ LA CANTIDAD DE GIROS",autoRemaining:"GIRO AUTOMÁTICO: QUEDAN {n}",autoStopping:"SE DETENDRÁ DESPUÉS DEL GIRO ACTUAL…",spinsEnded:"No te quedan giros",collectionSummary:"FOTOS · 9 NIVELES",photoLabel:"FOTO N.º {n}",notOwned:"TODAVÍA NO",craftButton:"CREAR N.º {n} · 4 UNID. · 100 IP",maxLevel:"NIVEL MÁXIMO",craftHint:"Para crear el siguiente nivel necesitás 4 fotos iguales y 100 IP. Tocá una foto para verla ampliada.",collectionLoading:"CARGANDO COLECCIÓN…",collectionError:"Error al cargar",photoUnavailable:"Foto no disponible",photoOpen:"Abrir foto {n}",photoTitle:"FOTO N.º {n}",ownedCount:"En posesión: {n}",craftDone:"¡Creación completada! Se creó la foto del siguiente nivel. Se descontaron 100 IP.",craftFailed:"No se pudo completar la creación",noPhotoAccess:"No tenés acceso a esta foto"});
+
+Object.assign(EXTRA_I18N.ru,{albumPhoto:"ФОТО {n}",albumCount:"{n} / 3"});
+Object.assign(EXTRA_I18N.en,{albumPhoto:"PHOTO {n}",albumCount:"{n} / 3"});
+Object.assign(EXTRA_I18N.es,{albumPhoto:"FOTO {n}",albumCount:"{n} / 3"});
+const fmtI18n=(key,n)=>xt(key).replace("{n}",String(n));
+
 const xt=k=>EXTRA_I18N[language]?.[k]||EXTRA_I18N.en[k]||k;
 
 /* Extended static-screen labels */
@@ -70,12 +80,40 @@ Object.assign(EXTRA_I18N.en,{heroEyebrow:"WELCOME TO THE CLUB",spinWord:"SPINS",
 Object.assign(EXTRA_I18N.es,{heroEyebrow:"TE DAMOS LA BIENVENIDA AL CLUB",spinWord:"GIROS",loader:"CARGANDO EL JUEGO"});
 
 
+Object.assign(EXTRA_I18N.ru,{autoLabel:"AUTO",collectionIntro:"Собирай фотографии и создавай следующий уровень: 4 одинаковые → 1 следующая. Стоимость крафта — 100 IP."});
+Object.assign(EXTRA_I18N.en,{autoLabel:"AUTO",collectionIntro:"Collect photos and craft the next level: 4 identical photos → 1 next-level photo. Crafting costs 100 IP."});
+Object.assign(EXTRA_I18N.es,{autoLabel:"AUTO",collectionIntro:"Reuní fotos y creá el siguiente nivel: 4 fotos iguales → 1 del nivel siguiente. Cada creación cuesta 100 IP."});
+
+Object.assign(EXTRA_I18N.ru,{wheelNav:"КОЛЕСО",wheelCollectionName:"РАЗДЕНЬ IAARAS2",wheelCollectionSummary:"9 ФОТО · 9 УРОВНЕЙ",wheelOpen:"ОТКРЫТЬ ›",wheelPrize:"ТВОЙ ПРИЗ",collectionTitle:"РАЗДЕНЬ <span>IAARAS2</span>",collectionDescription:"Собирай фотографии и создавай следующий уровень: 4 одинаковые → 1 следующая. Стоимость крафта — 100 IP."});
+Object.assign(EXTRA_I18N.en,{wheelNav:"WHEEL",wheelCollectionName:"UNDRESS IAARAS2",wheelCollectionSummary:"9 PHOTOS · 9 LEVELS",wheelOpen:"OPEN ›",wheelPrize:"YOUR PRIZE",collectionTitle:"UNDRESS <span>IAARAS2</span>",collectionDescription:"Collect photos and craft the next level: 4 identical photos → 1 next-level photo. Crafting costs 100 IP."});
+Object.assign(EXTRA_I18N.es,{wheelNav:"RULETA",wheelCollectionName:"DESVESTIR A IAARAS2",wheelCollectionSummary:"9 FOTOS · 9 NIVELES",wheelOpen:"ABRIR ›",wheelPrize:"TU PREMIO",collectionTitle:"DESVESTIR A <span>IAARAS2</span>",collectionDescription:"Reuní fotos y creá el siguiente nivel: 4 fotos iguales → 1 del nivel siguiente. Cada creación cuesta 100 IP."});
+
+Object.assign(EXTRA_I18N.ru,{autoStop:"■ СТОП",autoStopAria:"Остановить автоспин"});
+Object.assign(EXTRA_I18N.en,{autoStop:"■ STOP",autoStopAria:"Stop auto spin"});
+Object.assign(EXTRA_I18N.es,{autoStop:"■ DETENER",autoStopAria:"Detener el giro automático"});
+Object.assign(EXTRA_I18N.ru,{topPhotoLevel:"УРОВЕНЬ ФОТО {n}"});
+Object.assign(EXTRA_I18N.en,{topPhotoLevel:"PHOTO LEVEL {n}"});
+Object.assign(EXTRA_I18N.es,{topPhotoLevel:"NIVEL DE FOTO {n}"});
+
 function localizeExtended(){
  document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(key)el.textContent=xt(key);});
  document.querySelectorAll("[data-i18n-html]").forEach(el=>{const key=el.dataset.i18nHtml;if(key)el.innerHTML=xt(key);});
  document.querySelectorAll("[data-i18n-title]").forEach(el=>{const key=el.dataset.i18nTitle;if(key)el.title=xt(key);});
  const text=(selector,key)=>{const el=document.querySelector(selector);if(el)el.textContent=xt(key);};
  const html=(selector,key)=>{const el=document.querySelector(selector);if(el)el.innerHTML=xt(key);};
+ const autoLabel=$(".spin-action-row .auto-spin-button small");if(autoLabel)autoLabel.textContent=xt("autoLabel");
+ const profileBonus=$("profile-bonus")?.querySelector("span");if(profileBonus)profileBonus.textContent=tr("bonus").toLocaleUpperCase();
+ const navBonus=$("nav-bonus")?.querySelector(".nav-label");if(navBonus)navBonus.textContent=tr("bonus").toLocaleUpperCase();
+ const navWheel=$("nav-wheel")?.querySelector(".nav-label");if(navWheel)navWheel.textContent=xt("wheelNav");
+ const wheelCollectionButton=$("wheel-collection-open");if(wheelCollectionButton){const b=wheelCollectionButton.querySelector("b"),s=wheelCollectionButton.querySelector("small"),o=wheelCollectionButton.querySelector("strong");if(b)b.textContent=xt("wheelCollectionName");if(s)s.textContent=xt("wheelCollectionSummary");if(o)o.textContent=xt("wheelOpen");}
+ const collectionTitle=document.querySelector("#wheel-collection-modal h2");if(collectionTitle)collectionTitle.innerHTML=xt("collectionTitle");
+ const collectionDesc=document.querySelector("#wheel-collection-modal p.muted");if(collectionDesc)collectionDesc.textContent=xt("collectionDescription");
+ const wheelResult=$("wheel-result");if(wheelResult&&wheelResult.dataset.prizeLabel)wheelResult.dataset.prizeLabel=xt("wheelPrize");
+ const autoButton=$("auto-spin");if(autoButton)autoButton.setAttribute("aria-label",xt("autoSpin"));
+ const autoOptions=document.querySelector("#auto-spin-options>span");if(autoOptions)autoOptions.textContent=xt("autoChoose");
+ const autoStop=$("auto-spin-stop");if(autoStop){autoStop.textContent=xt("autoStop");autoStop.setAttribute("aria-label",xt("autoStopAria"));}
+ text(".wheel-collection-card>p","collectionIntro");
+ const wheelText=wheelCopy();if($("wheel-title"))$("wheel-title").innerHTML=wheelText.title;if($("wheel-subtitle"))$("wheel-subtitle").textContent=wheelText.subtitle;if($("wheel-balance-label"))$("wheel-balance-label").textContent=wheelText.balance;if($("wheel-spin-label"))$("wheel-spin-label").textContent=wheelText.spin;if($("wheel-cost-label"))$("wheel-cost-label").textContent=wheelText.cost;if($("wheel-legal"))$("wheel-legal").textContent=wheelText.legal;
  text(".loader-caption span","loader");text(".hero .eyebrow","heroEyebrow");text(".points-panel span","pointsWins");text(".machine-top>span","jackpot");
  text(".payline-legend span:first-child","lines");text(".payline-legend span:last-child","three");
  text("#points-modal .eyebrow","storeEyebrow");html("#points-modal h2","shopHeading");text("#points-modal .muted","shopDesc");text("#points-modal .legal","payLegal");
@@ -100,7 +138,7 @@ function localizeExtended(){
 function updateBonusStreak(value){const wrap=document.querySelector(".bonus-streak");if(!wrap)return;const number=Number(value)||0;if(wrap.firstChild)wrap.firstChild.nodeValue=xt("streak")+" ";const count=$("bonus-streak");if(count)count.textContent=fmt(number);if(wrap.lastChild&&wrap.lastChild.nodeType===3)wrap.lastChild.nodeValue=" "+xt(number===1?"dayWordSingular":"dayWord");}
 function setLanguage(value){if(!["ru","en","es"].includes(value))return;language=value;localStorage.setItem("iaaras2-language",value);applyLanguage();}
 
-let spins=0,points=0,busy=false,vipActive=false;
+let spins=0,points=0,busy=false,vipActive=false,isAdmin=false;
 let soundEnabled=localStorage.getItem("iaaras2-sound")!=="0",vibrationEnabled=localStorage.getItem("iaaras2-vibration")!=="0",audioContext=null,spinSoundTimer=null;
 function vibrate(pattern){if(vibrationEnabled&&navigator.vibrate)navigator.vibrate(pattern);}
 function refreshUtilityButtons(){const s=$("sound-toggle"),v=$("vibration-toggle");if(s){s.textContent=soundEnabled?"🔊":"🔇";s.classList.toggle("muted",!soundEnabled);s.setAttribute("aria-label",soundEnabled?xt("soundEnabled"):xt("soundDisabled"));s.title=soundEnabled?xt("soundEnabled"):xt("soundDisabled");}if(v){v.textContent=vibrationEnabled?"📳":"📴";v.classList.toggle("muted",!vibrationEnabled);v.setAttribute("aria-label",vibrationEnabled?xt("vibEnabled"):xt("vibDisabled"));v.title=vibrationEnabled?xt("vibEnabled"):xt("vibDisabled");}}
@@ -223,7 +261,8 @@ async function init(){
  }
  try{
   const data=await api("/api/me");
-  spins=data.spins;points=data.points;vipActive=!!data.vip;
+  spins=data.spins;points=data.points;vipActive=!!data.vip;isAdmin=data.isAdmin===true;
+  $("nav-wheel").hidden=false;
   render();
   const startParam=tg?.initDataUnsafe?.start_param||new URLSearchParams(window.location.search).get("startapp")||"";
   const referralMatch=startParam.match(/^ref_(\d{1,24})$/);
@@ -312,10 +351,10 @@ function showWinningLines(lines){
   }
  }
 }
-$("spin").addEventListener("click",async()=>{
- if(busy)return;
- if(!tg?.initData){toast(tr("openTelegram"));return;}
- if(spins<1){toast(xt("noSpins"));return;}
+async function runSingleSpin(){
+ if(busy)return false;
+ if(!tg?.initData){toast(tr("openTelegram"));return false;}
+ if(spins<1){toast(xt("noSpins"));return false;}
  busy=true;
  render();
  showWinningLines([]);
@@ -347,16 +386,51 @@ $("spin").addEventListener("click",async()=>{
    if(soundEnabled)loseSound();
    $("result").textContent=tr("next");
   }
+  return true;
  }catch(error){
   strips.forEach(setIdleReel);
   showWinningLines([]);
   toast(error.message||tr("request"));
   $("result").textContent=tr("try");
+  return false;
  }finally{
   busy=false;
   render();
+  if(autoSpinRunning)$("spin").disabled=true;
  }
-});
+}
+
+$("spin").addEventListener("click",runSingleSpin);
+
+let autoSpinRemaining=0,autoSpinStopRequested=false,autoSpinRunning=false;
+function setAutoSpinUI(running){
+ $("auto-spin").hidden=running;
+ $("auto-spin-options").hidden=true;
+ $("auto-spin-stop").hidden=!running;$("auto-spin-stop").disabled=false;
+ $("auto-spin-status").textContent=running?fmtI18n("autoRemaining",fmt(autoSpinRemaining)):"";
+}
+async function runAutoSpins(count){
+ if(autoSpinRunning||busy)return;
+ if(!tg?.initData){toast(tr("openTelegram"));return;}
+ if(spins<1){toast(xt("noSpins"));return;}
+ autoSpinRunning=true;autoSpinStopRequested=false;autoSpinRemaining=count;
+ setAutoSpinUI(true);
+ try{
+  while(autoSpinRemaining>0&&!autoSpinStopRequested){
+   if(spins<1){toast(xt("spinsEnded"));break;}
+   const ok=await runSingleSpin();
+   if(!ok)break;
+   autoSpinRemaining--;
+   $("auto-spin-status").textContent=fmtI18n("autoRemaining",fmt(autoSpinRemaining));
+   if(autoSpinRemaining>0&&!autoSpinStopRequested)await wait(650);
+  }
+ }finally{
+  autoSpinRunning=false;autoSpinRemaining=0;setAutoSpinUI(false);
+ }
+}
+$("auto-spin").addEventListener("click",()=>{$("auto-spin-options").hidden=false;$("auto-spin-status").textContent=xt("autoChoose");});
+document.querySelectorAll("[data-auto-spin-count]").forEach(button=>button.addEventListener("click",()=>runAutoSpins(Number(button.dataset.autoSpinCount))));
+$("auto-spin-stop").addEventListener("click",()=>{autoSpinStopRequested=true;$("auto-spin-stop").disabled=true;$("auto-spin-status").textContent=xt("autoStopping");});
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 let topPeriod="all",topRequest=0;
 async function loadTop(period=topPeriod){
@@ -373,7 +447,7 @@ async function loadTop(period=topPeriod){
   const data=await api("/api/top?period="+encodeURIComponent(period));
   if(request!==topRequest)return;
   if(!data.players?.length){list.innerHTML='<div class="top-empty">'+tr("empty")+'</div>';return;}
-  list.innerHTML=data.players.map(p=>'<div class="top-row'+(p.vip?' top-row-vip':'')+'"><span class="top-rank">'+(p.rank<=3?["🥇","🥈","🥉"][p.rank-1]:p.rank)+'</span><span class="top-player"><span class="top-avatar">'+(p.photoUrl?'<img src="'+escapeHTML(p.photoUrl)+'" alt="" referrerpolicy="no-referrer">' :'♛')+'</span><b>'+'<span class="top-name">'+escapeHTML(p.name)+'</span>'+(p.vip?'<span class="top-vip-badge">👑 VIP</span>':'')+'</b></span><strong>'+fmt(p.points)+' <img class="points-coin" src="/iaaras2-points-coin.webp" alt="" aria-hidden="true"> Points</strong></div>').join("");
+  list.innerHTML=data.players.map(p=>'<div class="top-row'+(p.vip?' top-row-vip':'')+'"><span class="top-rank">'+(p.rank<=3?["🥇","🥈","🥉"][p.rank-1]:p.rank)+'</span><span class="top-player"><span class="top-avatar">'+(p.photoUrl?'<img src="'+escapeHTML(p.photoUrl)+'" alt="" referrerpolicy="no-referrer">' :'♛')+'</span><b>'+'<span class="top-name">'+escapeHTML(p.name)+'</span>'+(p.vip?'<span class="top-vip-badge">👑 VIP</span>':'')+'<span class="top-photo-level">'+escapeHTML(xt("topPhotoLevel").replace("{n}",String(p.photoLevel||0)))+'</span></b></span><strong>'+fmt(p.points)+' <img class="points-coin" src="/iaaras2-points-coin.webp" alt="" aria-hidden="true"> Points</strong></div>').join("");
  }catch(error){if(request===topRequest)list.innerHTML='<div class="top-empty">'+escapeHTML(error.message||tr("topError"))+'</div>';}
 }
 async function openTop(){
@@ -401,7 +475,127 @@ async function openBonus(){
  try{const data=await api("/api/bonus");spins=data.spins;render();updateBonusStreak(data.claimed?data.streak:data.nextDay-1);$("bonus-reward").textContent=data.claimed?xt("bonusToday"):xt("todaySpins").replace("{n}",fmt(data.bonusSpins));$("bonus-claim").disabled=data.claimed;$("bonus-claim").dataset.claimed=data.claimed?"true":"false";$("bonus-claim").textContent=data.claimed?xt("claimed"):xt("claimButton")+" +"+fmt(data.bonusSpins)+" 🎰";if(bonusCountdownTimer)clearInterval(bonusCountdownTimer);if(data.claimed){updateBonusCountdown();bonusCountdownTimer=setInterval(updateBonusCountdown,1000);}$("bonus-status").textContent=data.claimed?xt("comeTomorrow"):xt("bonusStreak");$("channel-task-status").textContent=data.channelTaskClaimed?xt("claimStatus"):xt("channelTask");$("channel-task-claim").disabled=data.channelTaskClaimed;$("channel-task-claim").textContent=data.channelTaskClaimed?xt("received"):xt("checkSubscription");$("private-channel-task-status").textContent=data.privateChannelTaskClaimed?xt("claimStatus"):xt("channelTask");$("private-channel-task-claim").disabled=data.privateChannelTaskClaimed;$("private-channel-task-claim").textContent=data.privateChannelTaskClaimed?xt("received"):xt("checkSubscription");$("chat-task-status").textContent=data.chatTaskClaimed?xt("claimStatus"):xt("chatTask");$("chat-task-claim").disabled=data.chatTaskClaimed;$("chat-task-claim").textContent=data.chatTaskClaimed?xt("received"):xt("checkMembership");$("bot-task-status").textContent=data.botTaskClaimed?xt("claimStatus"):xt("botTask");$("bot-task-claim").disabled=data.botTaskClaimed;$("bot-task-claim").textContent=data.botTaskClaimed?xt("received"):xt("claim30Button");}
  catch(error){$("bonus-status").textContent=error.message||xt("errorBonus");}
 }
-$("nav-bonus").addEventListener("click",openBonus);
+$("profile-bonus").addEventListener("click",()=>{$("profile-modal").classList.add("hidden");openBonus();});
+
+const WHEEL_PRIZES=[
+ {key:"points-100",label:"100 IP",type:"points",value:100},{key:"points-250",label:"250 IP",type:"points",value:250},{key:"points-500",label:"500 IP",type:"points",value:500},
+ {key:"spins-5",label:"5 SPINS",type:"spins",value:5},{key:"spins-10",label:"10 SPINS",type:"spins",value:10},{key:"spins-25",label:"25 SPINS",type:"spins",value:25},
+ {key:"photo-1",label:"PHOTO 1",type:"photo",value:1},{key:"photo-2",label:"PHOTO 2",type:"photo",value:2},{key:"photo-3",label:"PHOTO 3",type:"photo",value:3}
+];
+const WHEEL_TEXT={
+ ru:{title:"КОЛЕСО <span>УДАЧИ</span>",subtitle:"9 наград · одна прокрутка — 300 IP",balance:"ТВОЙ БАЛАНС",spin:"КРУТИТЬ",cost:"300 IAARAS2 POINTS",album:"АЛЬБОМ ФОТО",empty:"Выигранные фотографии появятся здесь.",legal:"Колесо доступно всем игрокам.",ready:"УДАЧИ!",need:"Для прокрутки нужно 300 IP.",won:"ТВОЙ ПРИЗ",photo:"Фото добавлено в альбом!",spins:"спинов",ip:"IP"},
+ en:{title:"WHEEL <span>OF FORTUNE</span>",subtitle:"9 rewards · one spin costs 300 IP",balance:"YOUR BALANCE",spin:"SPIN",cost:"300 IAARAS2 POINTS",album:"PHOTO ALBUM",empty:"Photos won on the wheel will appear here.",legal:"Available to all players.",ready:"GOOD LUCK!",need:"You need 300 IP to spin.",won:"YOUR PRIZE",photo:"Photo added to your album!",spins:"spins",ip:"IP"},
+ es:{title:"RULETA <span>DE LA SUERTE</span>",subtitle:"9 premios · cada giro cuesta 300 IP",balance:"TU SALDO",spin:"GIRAR",cost:"300 IAARAS2 POINTS",album:"ÁLBUM DE FOTOS",empty:"Las fotos ganadas aparecerán aquí.",legal:"Esta ruleta está disponible solo para el administrador.",ready:"¡BUENA SUERTE!",need:"Necesitás 300 IP para girar.",won:"TU PREMIO",photo:"¡Foto agregada al álbum!",spins:"giros",ip:"IP"}
+};
+let wheelRotation=0,wheelBusy=false;
+function wheelCopy(){return WHEEL_TEXT[language]||WHEEL_TEXT.en;}
+function drawWheel(){
+ const labels=$("wheel-labels"),disc=$("wheel-disc");if(!labels||!disc)return;
+ const step=360/WHEEL_PRIZES.length,colors=["#19c9d6","#7044a8","#c42eaa","#245c91","#8d54c6","#bd3d80","#1b8997","#51317d","#9b347e"];
+ disc.style.background="conic-gradient("+WHEEL_PRIZES.map((p,i)=>colors[i]+" "+(i*step)+"deg "+((i+1)*step)+"deg").join(",")+")";
+ labels.innerHTML=WHEEL_PRIZES.map((p,i)=>'<span class="wheel-label" style="transform:rotate('+(i*step+step/2)+'deg) translateY(-'+(disc.clientWidth*.365)+'px) rotate(90deg)">'+p.label+'</span>').join("");
+ const c=wheelCopy();$("wheel-title").innerHTML=c.title;$("wheel-subtitle").textContent=c.subtitle;$("wheel-balance-label").textContent=c.balance;$("wheel-spin-label").textContent=c.spin;$("wheel-cost-label").textContent=c.cost;$("wheel-album-title").textContent=c.album;$("wheel-album-empty").textContent=c.empty;$("wheel-legal").textContent=c.legal;
+}
+async function protectedPhotoUrl(id){const data=await api("/api/wheel/photo-token/"+Number(id));return data.url;}
+function renderWheelAlbum(album=[]){
+ const grid=$("wheel-album-grid");if(!grid)return;const items=album.filter(x=>Number(x.photo_id)>=1&&Number(x.photo_id)<=3&&Number(x.quantity)>0);
+ $("wheel-album-count").textContent=fmtI18n("albumCount",items.reduce((n,x)=>n+Number(x.quantity||0),0));
+ grid.innerHTML=items.length?items.map(x=>'<div class="wheel-album-item"><img loading="lazy" data-protected-photo="'+x.photo_id+'" alt="'+fmtI18n("albumPhoto",x.photo_id)+'"><span>'+fmtI18n("albumPhoto",x.photo_id)+(Number(x.quantity)>1?' ×'+fmt(x.quantity):"")+'</span></div>').join(""):'<p class="wheel-album-empty">'+wheelCopy().empty+'</p>';
+ grid.querySelectorAll("[data-protected-photo]").forEach(async img=>{try{img.src=await protectedPhotoUrl(img.dataset.protectedPhoto);}catch{img.alt=xt("photoUnavailable");}});
+}
+let craftInProgress=false;
+function craftOverlay(){
+ let overlay=$("wheel-craft-animation");
+ if(!overlay){
+  overlay=document.createElement("div");overlay.id="wheel-craft-animation";overlay.className="wheel-craft-animation";
+  overlay.innerHTML='<div class="craft-animation-card"><div class="craft-animation-eyebrow">IAARAS2 · CRAFT</div><div class="craft-animation-stage"><div class="craft-source-grid"><img class="craft-source craft-source-1" alt=""><img class="craft-source craft-source-2" alt=""><img class="craft-source craft-source-3" alt=""><img class="craft-source craft-source-4" alt=""></div><div class="craft-energy"></div><div class="craft-result"><img alt=""><span></span></div></div><div class="craft-animation-caption"></div></div>';
+  $("wheel-collection-modal").appendChild(overlay);
+ }
+ return overlay;
+}
+const craftCopy=()=>language==="ru"?{working:"СОЕДИНЯЕМ ЧЕТЫРЕ ФОТОГРАФИИ",done:"НОВАЯ ФОТОГРАФИЯ СОЗДАНА!",failed:"КРАФТ НЕ УДАЛСЯ"}:language==="es"?{working:"UNIENDO CUATRO FOTOS",done:"¡NUEVA FOTO CREADA!",failed:"NO SE PUDO CREAR"}:{working:"MERGING FOUR PHOTOS",done:"NEW PHOTO CREATED!",failed:"CRAFTING FAILED"};
+async function playCraftAnimation(photoId){
+ const sourceUrl=await protectedPhotoUrl(photoId),overlay=craftOverlay(),copy=craftCopy();
+ const sources=overlay.querySelectorAll(".craft-source"),resultImage=overlay.querySelector(".craft-result img"),caption=overlay.querySelector(".craft-animation-caption"),resultLabel=overlay.querySelector(".craft-result span");
+ sources.forEach(img=>{img.src=sourceUrl;});
+ resultImage.removeAttribute("src");resultLabel.textContent="";
+ caption.textContent=copy.working;
+ overlay.classList.remove("craft-reveal","craft-out","craft-charge","craft-merging");
+ await Promise.all([...sources].map(img=>img.decode?img.decode():new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;})));
+ overlay.classList.add("is-active");
+ await wait(80);
+ overlay.classList.add("craft-charge");
+ await wait(700);
+ overlay.classList.add("craft-merging");
+ try{
+  await wait(1050);
+  const result=await api("/api/wheel/craft",{photoId});
+  const nextUrl=await protectedPhotoUrl(photoId+1);
+  resultImage.src=nextUrl;resultLabel.textContent=fmtI18n("photoLabel",photoId+1);
+  caption.textContent=copy.done;
+  overlay.classList.remove("craft-merging");overlay.classList.add("craft-reveal");
+  winSound();vibrate([70,35,120]);
+  await wait(1250);
+  overlay.classList.add("craft-out");await wait(260);overlay.classList.remove("is-active","craft-merging","craft-reveal","craft-out");
+  return result;
+ }catch(error){
+  caption.textContent=copy.failed;overlay.classList.remove("craft-merging");overlay.classList.add("craft-out");
+  await wait(650);overlay.classList.remove("is-active","craft-merging","craft-reveal","craft-out");
+  throw error;
+ }
+}
+async function loadWheelCollection(){
+ const data=await api("/api/wheel/collection");
+ const items=data.collection||[],grid=$("wheel-collection-grid");
+ $("wheel-collection-summary").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" "+xt("collectionSummary");
+ grid.innerHTML=Array.from({length:9},(_,i)=>{const id=i+1,item=items.find(x=>Number(x.photo_id)===id),qty=Number(item?.quantity||0),craftable=id<9&&qty>=4;if(!qty)return '<article class="wheel-collection-item wheel-collection-empty"><span>'+fmtI18n("photoLabel",id)+'</span><small>'+xt("notOwned")+'</small></article>';return '<article class="wheel-collection-item"><button type="button" class="wheel-photo-preview" data-preview-photo="'+id+'" aria-label="'+fmtI18n("photoOpen",id)+'"><img data-protected-photo="'+id+'" alt="'+fmtI18n("photoLabel",id)+'" loading="lazy"></button><b>'+fmtI18n("photoLabel",id)+'</b><span>'+fmtI18n("ownedCount",qty)+'</span>'+(id<9?'<button type="button" data-craft-photo="'+id+'" '+(craftable?'':'disabled')+'>'+fmtI18n("craftButton",id+1)+'</button>':'<small>'+xt("maxLevel")+'</small>')+'</article>';}).join("");
+ grid.querySelectorAll("[data-protected-photo]").forEach(async img=>{try{img.src=await protectedPhotoUrl(img.dataset.protectedPhoto);}catch{img.alt=xt("photoUnavailable");}});
+ grid.querySelectorAll("[data-preview-photo]").forEach(btn=>btn.addEventListener("click",async()=>{const id=Number(btn.dataset.previewPhoto);$("wheel-photo-preview-title").textContent=fmtI18n("photoTitle",id);$("wheel-photo-preview-modal").classList.remove("hidden");try{$("wheel-photo-preview-image").src=await protectedPhotoUrl(id);}catch{$("wheel-photo-preview-title").textContent=xt("noPhotoAccess");}}));
+ $("wheel-craft-status").textContent=xt("craftHint");
+ grid.querySelectorAll("[data-craft-photo]").forEach(btn=>btn.addEventListener("click",async()=>{
+  if(craftInProgress)return;
+  const photoId=Number(btn.dataset.craftPhoto);craftInProgress=true;
+  grid.querySelectorAll("[data-craft-photo]").forEach(button=>button.disabled=true);
+  $("wheel-craft-status").textContent=craftCopy().working;
+  try{
+   const result=await playCraftAnimation(photoId);
+   if(Number.isFinite(Number(result.points))){points=Number(result.points);$("wheel-points").textContent=fmt(points);render();}
+   renderWheelAlbum(result.collection||[]);
+   await loadWheelCollection();
+   $("wheel-craft-status").textContent=xt("craftDone");
+  }catch(error){
+   $("wheel-craft-status").textContent=error.message||xt("craftFailed");
+   grid.querySelectorAll("[data-craft-photo]").forEach(button=>button.disabled=false);
+  }finally{craftInProgress=false;}
+ }));
+}
+$("wheel-collection-open").addEventListener("click",async()=>{$("wheel-collection-modal").classList.remove("hidden");$("wheel-craft-status").textContent=xt("collectionLoading");try{await loadWheelCollection();}catch(e){$("wheel-craft-status").textContent=e.message||xt("collectionError");}});
+$("wheel-photo-preview-close").addEventListener("click",()=>$("wheel-photo-preview-modal").classList.add("hidden"));
+$("wheel-photo-preview-modal").addEventListener("click",e=>{if(e.target===$("wheel-photo-preview-modal"))$("wheel-photo-preview-modal").classList.add("hidden");});
+$("wheel-collection-close").addEventListener("click",()=>$("wheel-collection-modal").classList.add("hidden"));
+$("wheel-collection-modal").addEventListener("click",e=>{if(e.target===$("wheel-collection-modal"))$("wheel-collection-modal").classList.add("hidden");});
+async function loadWheel(){const data=await api("/api/wheel");points=data.points;spins=data.spins;render();$("wheel-points").textContent=fmt(points);renderWheelAlbum(data.album||[]);}
+async function openWheel(){$("wheel-modal").classList.remove("hidden");drawWheel();$("wheel-result").textContent=wheelCopy().ready;try{await loadWheel();}catch(error){$("wheel-result").textContent=error.message||tr("request");}}
+async function spinWheel(){
+ if(wheelBusy)return;if(points<300){$("wheel-result").textContent=wheelCopy().need;return;}
+ const button=$("wheel-spin");wheelBusy=true;button.disabled=true;$("wheel-result").textContent=language==="ru"?"КОЛЕСО ВРАЩАЕТСЯ…":"SPINNING…";vibrate(45);audio();startSpinSound();
+ const requestId=crypto.randomUUID?crypto.randomUUID():("wheel-"+Date.now()+"-"+Math.random().toString(36).slice(2));
+ try{
+  const result=await api("/api/wheel/spin",{requestId}),index=WHEEL_PRIZES.findIndex(p=>p.key===result.prize.key);if(index<0)throw new Error(tr("request"));
+  const step=360/WHEEL_PRIZES.length,target=(360-(index*step+step/2)+360)%360;
+  wheelRotation+=360*6+((target-(wheelRotation%360)+360)%360);$("wheel-disc").style.transform="rotate("+wheelRotation+"deg)";
+  await wait(5250);stopSpinSound();stopClickSound();winSound();vibrate([90,45,150,45,210]);points=result.points;spins=result.spins;render();$("wheel-points").textContent=fmt(points);renderWheelAlbum(result.album||[]);
+  const prize=result.prize;if(prize.type==="photo"){$("wheel-result").innerHTML=wheelCopy().photo+'<div class="wheel-won-photo"><img data-protected-prize="'+prize.value+'" alt="Photo '+prize.value+'"><b>PHOTO '+prize.value+'</b></div>';try{$("wheel-result").querySelector("[data-protected-prize]").src=await protectedPhotoUrl(prize.value);}catch{$("wheel-result").querySelector("[data-protected-prize]").alt="Фото недоступно";}}
+  else{$("wheel-result").textContent=wheelCopy().won+": "+(prize.type==="spins"?"+"+fmt(prize.value)+" "+wheelCopy().spins:"+"+fmt(prize.value)+" "+wheelCopy().ip);}
+ }catch(error){stopSpinSound();$("wheel-result").textContent=error.message||tr("request");try{await loadWheel();}catch{}}
+ finally{wheelBusy=false;button.disabled=false;}
+}
+$("nav-wheel").addEventListener("click",openWheel);
+$("wheel-spin").addEventListener("click",spinWheel);
+$("wheel-modal").addEventListener("click",event=>{if(event.target===$("wheel-modal")&&!wheelBusy)$("wheel-modal").classList.add("hidden");});
+document.querySelectorAll("[data-close-wheel]").forEach(button=>button.addEventListener("click",()=>{if(!wheelBusy)$("wheel-modal").classList.add("hidden");}));
+window.addEventListener("resize",()=>{if(!$("wheel-modal").classList.contains("hidden"))drawWheel();});
+
 async function claimChannelTask(buttonId,statusId,task){const button=$(buttonId);button.disabled=true;try{const data=await api("/api/bonus/task/claim",{task});spins=data.spins;render();button.textContent=xt("received");$(statusId).textContent=data.alreadyClaimed?xt("alreadyReward"):xt("rewardAdded");if(data.amount)rewardToast(data.amount);}catch(error){$(statusId).textContent=error.message||xt("checkFail");button.disabled=false;}}$("channel-task-claim").addEventListener("click",()=>claimChannelTask("channel-task-claim","channel-task-status","subscribe_iaaras20"));$("private-channel-task-claim").addEventListener("click",()=>claimChannelTask("private-channel-task-claim","private-channel-task-status","subscribe_private_channel"));$("chat-task-claim").addEventListener("click",()=>claimChannelTask("chat-task-claim","chat-task-status","join_chat_iaaras2"));$("bot-task-claim").addEventListener("click",()=>claimChannelTask("bot-task-claim","bot-task-status","visit_iaaras20bot"));
 $("bonus-claim").addEventListener("click",async()=>{const button=$("bonus-claim");button.disabled=true;try{const data=await api("/api/bonus/claim",{});spins=data.spins;points=data.points;render();$("bonus-streak").textContent=data.streak;$("bonus-reward").textContent=xt("receivedSpins").replace("{n}",fmt(data.amount));$("bonus-status").textContent=xt("bonusNext");button.dataset.claimed="true";updateBonusCountdown();if(bonusCountdownTimer)clearInterval(bonusCountdownTimer);bonusCountdownTimer=setInterval(updateBonusCountdown,1000);rewardToast(data.amount);}catch(error){toast(error.message);button.disabled=false;openBonus();}});
 $("bonus-modal").addEventListener("click",event=>{const closeButton=event.target.closest("[data-close-bonus]");if(closeButton){event.preventDefault();event.stopPropagation();$("bonus-modal").classList.add("hidden");return;}if(event.target===$("bonus-modal"))$("bonus-modal").classList.add("hidden");},true);

@@ -1,0 +1,77 @@
+name: Deploy IAARAS2 Games test Worker
+
+on:
+  push:
+    branches:
+      - feature/iaaras2-games-foundation
+  workflow_dispatch:
+
+jobs:
+  deploy-test-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Validate Worker modules
+        run: |
+          node --check worker/src/b2.js
+          node --check worker/b2-test-worker.js
+          node --check worker/src/index.js
+          node --check public/app.js
+      - name: Deploy isolated B2 test Worker
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$BOT_TOKEN" || (echo "Missing GitHub secret BOT_TOKEN"; exit 1)
+          printf '%s' "$BOT_TOKEN" | npx wrangler versions secret put BOT_TOKEN --config wrangler.b2-test.toml
+          npx wrangler deploy --config wrangler.b2-test.toml
+      - name: Create isolated test database and deploy Mini App
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          ADMIN_TELEGRAM_ID: ${{ secrets.ADMIN_TELEGRAM_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$BOT_TOKEN" || (echo "Missing GitHub secret BOT_TOKEN"; exit 1)
+          test -n "$ADMIN_TELEGRAM_ID" || (echo "Missing GitHub secret ADMIN_TELEGRAM_ID"; exit 1)
+
+          # Reuse the already-created isolated test database; do not create a new D1 database on every deploy.
+          DB_NAME="iaaras2-slots-test-52326845162"
+          DB_ID="f32ed824-7d31-45fa-bb24-9e3963f4308b"
+
+          cat > wrangler.slots-test.generated.toml <<EOF
+          name = "iaaras2-slots-test"
+          main = "worker/src/index.js"
+          compatibility_date = "2026-11-29"
+
+          [assets]
+          directory = "./public"
+          binding = "ASSETS"
+
+          [[d1_databases]]
+          binding = "DB"
+          database_name = "$DB_NAME"
+          database_id = "$DB_ID"
+          migrations_dir = "worker/migrations"
+          EOF
+
+          npx wrangler d1 migrations apply "$DB_NAME" --remote --config wrangler.slots-test.generated.toml
+          printf '%s' "$BOT_TOKEN" | npx wrangler secret put BOT_TOKEN --config wrangler.slots-test.generated.toml
+          printf '%s' "$ADMIN_TELEGRAM_ID" | npx wrangler secret put ADMIN_TELEGRAM_ID --config wrangler.slots-test.generated.toml
+          npx wrangler deploy --config wrangler.slots-test.generated.toml
+
+          APP_URL="https://iaaras2-slots-test.onegin343.workers.dev"
+          curl --fail --silent --show-error "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --arg chat_id "$ADMIN_TELEGRAM_ID" --arg url "$APP_URL" '{chat_id:$chat_id,text:"🧪 Тестовая версия IAARAS2 SLOTS готова. Ссылка доступна только тебе для проверки интерфейса:",reply_markup:{inline_keyboard:[[{text:"Открыть тестовое приложение",web_app:{url:$url}}]]}}')" \
+            | tee telegram-test-link.json
+          jq -e '.ok == true' telegram-test-link.json

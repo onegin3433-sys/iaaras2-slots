@@ -11,3 +11,7 @@ binding = "DB"
 database_name = "iaaras2-slots"
 database_id = "cd6e07cd-9e54-40d7-8d18-33eff81f4570"
 migrations_dir = "worker/migrations"
+
+[vars]
+B2_BUCKET = "iaaras2-games"
+B2_ENDPOINT = "https://s3.eu-central-003.backblazeb2.com"
