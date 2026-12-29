@@ -138,12 +138,12 @@ if(path==="/api/top"&&req.method==="GET"){
  const period=["all","month","week"].includes(url.searchParams.get("period"))?url.searchParams.get("period"):"all";
  let r;
  if(period==="all"){
-  r=await env.DB.prepare("SELECT u.first_name,u.photo_url,u.points AS score,u.vip_active,COALESCE((SELECT MAX(a.photo_id) FROM wheel_photo_album a WHERE a.telegram_id=u.telegram_id),0) AS photo_level FROM users u ORDER BY photo_level DESC,score DESC,u.created_at ASC LIMIT 50").all();
+  r=await env.DB.prepare("SELECT u.first_name,u.photo_url,u.points AS score,u.vip_active,COALESCE((SELECT MAX(a.photo_id) FROM wheel_photo_collection a WHERE a.telegram_id=u.telegram_id),0) AS photo_level FROM users u ORDER BY photo_level DESC,score DESC,u.created_at ASC LIMIT 50").all();
  }else{
   const d=new Date(),start=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1));
   if(period==="week"){const day=(d.getUTCDay()+6)%7;start.setUTCDate(d.getUTCDate()-day)}
   const since=Math.floor(start.getTime()/1000);
-  r=await env.DB.prepare("SELECT u.first_name,u.photo_url,u.vip_active,COALESCE(SUM(s.payout),0) AS score,COALESCE((SELECT MAX(a.photo_id) FROM wheel_photo_album a WHERE a.telegram_id=u.telegram_id),0) AS photo_level FROM users u LEFT JOIN spins s ON s.telegram_id=u.telegram_id AND s.created_at>=? GROUP BY u.telegram_id HAVING score>0 ORDER BY photo_level DESC,score DESC,u.created_at ASC LIMIT 50").bind(since).all();
+  r=await env.DB.prepare("SELECT u.first_name,u.photo_url,u.vip_active,COALESCE(SUM(s.payout),0) AS score,COALESCE((SELECT MAX(a.photo_id) FROM wheel_photo_collection a WHERE a.telegram_id=u.telegram_id),0) AS photo_level FROM users u LEFT JOIN spins s ON s.telegram_id=u.telegram_id AND s.created_at>=? GROUP BY u.telegram_id HAVING score>0 ORDER BY photo_level DESC,score DESC,u.created_at ASC LIMIT 50").bind(since).all();
  }
  return json({period,players:(r.results||[]).map((p,i)=>({rank:i+1,name:p.first_name||"Игрок",photoUrl:p.photo_url||"",points:p.score||0,photoLevel:p.photo_level||0,vip:!!p.vip_active}))});
 }
