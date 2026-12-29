@@ -1450,3 +1450,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#211536 0%,#080611 72%)!import
 @keyframes craft-energy-burst{0%{opacity:0;transform:scale(.18)}35%{opacity:1;transform:scale(1.25)}100%{opacity:.12;transform:scale(1.8)}}
 @keyframes craft-card-reveal{0%{opacity:0;transform:scale(.22) rotate(-10deg);filter:brightness(2)}65%{opacity:1;transform:scale(1.08) rotate(2deg);filter:brightness(1.35)}100%{opacity:1;transform:scale(1) rotate(0);filter:brightness(1)}}
 @media(prefers-reduced-motion:reduce){.craft-source,.craft-result,.craft-energy,.craft-animation-card{animation:none!important;transition:none!important}.craft-reveal .craft-result{opacity:1;transform:none}}
+
+/* Leaderboard photo-level priority badge */
+#top-modal .top-photo-level{display:inline-flex;align-items:center;flex:0 0 auto;padding:3px 5px;border:1px solid #d7ad5b;border-radius:12px;background:linear-gradient(110deg,#4b3420,#33213a);color:#ffe2a0;font-size:7px;font-weight:900;letter-spacing:.25px;line-height:1;white-space:nowrap;}
