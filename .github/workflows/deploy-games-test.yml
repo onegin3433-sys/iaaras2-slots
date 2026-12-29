@@ -31,7 +31,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           test -n "$BOT_TOKEN" || (echo "Missing GitHub secret BOT_TOKEN"; exit 1)
-          printf '%s' "$BOT_TOKEN" | npx wrangler secret put BOT_TOKEN --config wrangler.b2-test.toml
+          printf '%s' "$BOT_TOKEN" | npx wrangler versions secret put BOT_TOKEN --config wrangler.b2-test.toml
           npx wrangler deploy --config wrangler.b2-test.toml
       - name: Create isolated test database and deploy Mini App
         env:
