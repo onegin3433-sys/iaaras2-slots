@@ -93,7 +93,7 @@ if(path==="/api/wheel/spin"&&req.method==="POST"){
  if(previous){const account=await env.DB.prepare("SELECT points,spins FROM users WHERE telegram_id=?").bind(id).first();return json({prize:{key:previous.prize_key,type:previous.prize_type,value:previous.prize_value,label:previous.prize_label},points:account?.points||0,spins:account?.spins||0,replayed:true});}
  const prizes=[
   {key:"points-100",type:"points",value:100,label:"100 IP",weight:20},{key:"points-250",type:"points",value:250,label:"250 IP",weight:17},{key:"points-500",type:"points",value:500,label:"500 IP",weight:12},
-  {key:"spins-10",type:"spins",value:10,label:"10 SPINS",weight:20},{key:"spins-25",type:"spins",value:25,label:"25 SPINS",weight:17},{key:"spins-50",type:"spins",value:50,label:"50 SPINS",weight:12},
+  {key:"spins-5",type:"spins",value:5,label:"5 SPINS",weight:20},{key:"spins-10",type:"spins",value:10,label:"10 SPINS",weight:17},{key:"spins-25",type:"spins",value:25,label:"25 SPINS",weight:12},
   {key:"photo-1",type:"photo",value:1,label:"PHOTO 1",weight:10},{key:"photo-2",type:"photo",value:2,label:"PHOTO 2",weight:4},{key:"photo-3",type:"photo",value:3,label:"PHOTO 3",weight:2}
  ];
  const total=prizes.reduce((sum,p)=>sum+p.weight,0);let roll=crypto.getRandomValues(new Uint32Array(1))[0]/0x100000000*total,prize=prizes[prizes.length-1];
