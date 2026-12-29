@@ -91,6 +91,10 @@ Object.assign(EXTRA_I18N.es,{wheelNav:"RULETA",wheelCollectionName:"DESVESTIR A 
 Object.assign(EXTRA_I18N.ru,{autoStop:"■ СТОП",autoStopAria:"Остановить автоспин"});
 Object.assign(EXTRA_I18N.en,{autoStop:"■ STOP",autoStopAria:"Stop auto spin"});
 Object.assign(EXTRA_I18N.es,{autoStop:"■ DETENER",autoStopAria:"Detener el giro automático"});
+Object.assign(EXTRA_I18N.ru,{topPhotoLevel:"УРОВЕНЬ ФОТО {n}"});
+Object.assign(EXTRA_I18N.en,{topPhotoLevel:"PHOTO LEVEL {n}"});
+Object.assign(EXTRA_I18N.es,{topPhotoLevel:"NIVEL DE FOTO {n}"});
+
 function localizeExtended(){
  document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(key)el.textContent=xt(key);});
  document.querySelectorAll("[data-i18n-html]").forEach(el=>{const key=el.dataset.i18nHtml;if(key)el.innerHTML=xt(key);});
@@ -443,7 +447,7 @@ async function loadTop(period=topPeriod){
   const data=await api("/api/top?period="+encodeURIComponent(period));
   if(request!==topRequest)return;
   if(!data.players?.length){list.innerHTML='<div class="top-empty">'+tr("empty")+'</div>';return;}
-  list.innerHTML=data.players.map(p=>'<div class="top-row'+(p.vip?' top-row-vip':'')+'"><span class="top-rank">'+(p.rank<=3?["🥇","🥈","🥉"][p.rank-1]:p.rank)+'</span><span class="top-player"><span class="top-avatar">'+(p.photoUrl?'<img src="'+escapeHTML(p.photoUrl)+'" alt="" referrerpolicy="no-referrer">' :'♛')+'</span><b>'+'<span class="top-name">'+escapeHTML(p.name)+'</span>'+(p.vip?'<span class="top-vip-badge">👑 VIP</span>':'')+'</b></span><strong>'+fmt(p.points)+' <img class="points-coin" src="/iaaras2-points-coin.webp" alt="" aria-hidden="true"> Points</strong></div>').join("");
+  list.innerHTML=data.players.map(p=>'<div class="top-row'+(p.vip?' top-row-vip':'')+'"><span class="top-rank">'+(p.rank<=3?["🥇","🥈","🥉"][p.rank-1]:p.rank)+'</span><span class="top-player"><span class="top-avatar">'+(p.photoUrl?'<img src="'+escapeHTML(p.photoUrl)+'" alt="" referrerpolicy="no-referrer">' :'♛')+'</span><b>'+'<span class="top-name">'+escapeHTML(p.name)+'</span>'+(p.vip?'<span class="top-vip-badge">👑 VIP</span>':'')+'<span class="top-photo-level">'+escapeHTML(xt("topPhotoLevel").replace("{n}",String(p.photoLevel||0)))+'</span></b></span><strong>'+fmt(p.points)+' <img class="points-coin" src="/iaaras2-points-coin.webp" alt="" aria-hidden="true"> Points</strong></div>').join("");
  }catch(error){if(request===topRequest)list.innerHTML='<div class="top-empty">'+escapeHTML(error.message||tr("topError"))+'</div>';}
 }
 async function openTop(){
