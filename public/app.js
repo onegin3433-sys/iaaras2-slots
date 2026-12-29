@@ -475,7 +475,7 @@ $("profile-bonus").addEventListener("click",()=>{$("profile-modal").classList.ad
 
 const WHEEL_PRIZES=[
  {key:"points-100",label:"100 IP",type:"points",value:100},{key:"points-250",label:"250 IP",type:"points",value:250},{key:"points-500",label:"500 IP",type:"points",value:500},
- {key:"spins-10",label:"10 SPINS",type:"spins",value:10},{key:"spins-25",label:"25 SPINS",type:"spins",value:25},{key:"spins-50",label:"50 SPINS",type:"spins",value:50},
+ {key:"spins-5",label:"5 SPINS",type:"spins",value:5},{key:"spins-10",label:"10 SPINS",type:"spins",value:10},{key:"spins-25",label:"25 SPINS",type:"spins",value:25},
  {key:"photo-1",label:"PHOTO 1",type:"photo",value:1},{key:"photo-2",label:"PHOTO 2",type:"photo",value:2},{key:"photo-3",label:"PHOTO 3",type:"photo",value:3}
 ];
 const WHEEL_TEXT={
