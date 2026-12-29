@@ -262,7 +262,7 @@ async function init(){
  try{
   const data=await api("/api/me");
   spins=data.spins;points=data.points;vipActive=!!data.vip;isAdmin=data.isAdmin===true;
-  $("nav-wheel").hidden=!isAdmin;
+  $("nav-wheel").hidden=false;
   render();
   const startParam=tg?.initDataUnsafe?.start_param||new URLSearchParams(window.location.search).get("startapp")||"";
   const referralMatch=startParam.match(/^ref_(\d{1,24})$/);
@@ -483,8 +483,8 @@ const WHEEL_PRIZES=[
  {key:"photo-1",label:"PHOTO 1",type:"photo",value:1},{key:"photo-2",label:"PHOTO 2",type:"photo",value:2},{key:"photo-3",label:"PHOTO 3",type:"photo",value:3}
 ];
 const WHEEL_TEXT={
- ru:{title:"КОЛЕСО <span>УДАЧИ</span>",subtitle:"9 наград · одна прокрутка — 300 IP",balance:"ТВОЙ БАЛАНС",spin:"КРУТИТЬ",cost:"300 IAARAS2 POINTS",album:"АЛЬБОМ ФОТО",empty:"Выигранные фотографии появятся здесь.",legal:"Колесо доступно только администратору.",ready:"УДАЧИ!",need:"Для прокрутки нужно 300 IP.",won:"ТВОЙ ПРИЗ",photo:"Фото добавлено в альбом!",spins:"спинов",ip:"IP"},
- en:{title:"WHEEL <span>OF FORTUNE</span>",subtitle:"9 rewards · one spin costs 300 IP",balance:"YOUR BALANCE",spin:"SPIN",cost:"300 IAARAS2 POINTS",album:"PHOTO ALBUM",empty:"Photos won on the wheel will appear here.",legal:"This wheel is available to the administrator only.",ready:"GOOD LUCK!",need:"You need 300 IP to spin.",won:"YOUR PRIZE",photo:"Photo added to your album!",spins:"spins",ip:"IP"},
+ ru:{title:"КОЛЕСО <span>УДАЧИ</span>",subtitle:"9 наград · одна прокрутка — 300 IP",balance:"ТВОЙ БАЛАНС",spin:"КРУТИТЬ",cost:"300 IAARAS2 POINTS",album:"АЛЬБОМ ФОТО",empty:"Выигранные фотографии появятся здесь.",legal:"Колесо доступно всем игрокам.",ready:"УДАЧИ!",need:"Для прокрутки нужно 300 IP.",won:"ТВОЙ ПРИЗ",photo:"Фото добавлено в альбом!",spins:"спинов",ip:"IP"},
+ en:{title:"WHEEL <span>OF FORTUNE</span>",subtitle:"9 rewards · one spin costs 300 IP",balance:"YOUR BALANCE",spin:"SPIN",cost:"300 IAARAS2 POINTS",album:"PHOTO ALBUM",empty:"Photos won on the wheel will appear here.",legal:"Available to all players.",ready:"GOOD LUCK!",need:"You need 300 IP to spin.",won:"YOUR PRIZE",photo:"Photo added to your album!",spins:"spins",ip:"IP"},
  es:{title:"RULETA <span>DE LA SUERTE</span>",subtitle:"9 premios · cada giro cuesta 300 IP",balance:"TU SALDO",spin:"GIRAR",cost:"300 IAARAS2 POINTS",album:"ÁLBUM DE FOTOS",empty:"Las fotos ganadas aparecerán aquí.",legal:"Esta ruleta está disponible solo para el administrador.",ready:"¡BUENA SUERTE!",need:"Necesitás 300 IP para girar.",won:"TU PREMIO",photo:"¡Foto agregada al álbum!",spins:"giros",ip:"IP"}
 };
 let wheelRotation=0,wheelBusy=false;
@@ -575,9 +575,9 @@ $("wheel-photo-preview-modal").addEventListener("click",e=>{if(e.target===$("whe
 $("wheel-collection-close").addEventListener("click",()=>$("wheel-collection-modal").classList.add("hidden"));
 $("wheel-collection-modal").addEventListener("click",e=>{if(e.target===$("wheel-collection-modal"))$("wheel-collection-modal").classList.add("hidden");});
 async function loadWheel(){const data=await api("/api/wheel");points=data.points;spins=data.spins;render();$("wheel-points").textContent=fmt(points);renderWheelAlbum(data.album||[]);}
-async function openWheel(){if(!isAdmin)return;$("wheel-modal").classList.remove("hidden");drawWheel();$("wheel-result").textContent=wheelCopy().ready;try{await loadWheel();}catch(error){$("wheel-result").textContent=error.message||tr("request");}}
+async function openWheel(){$("wheel-modal").classList.remove("hidden");drawWheel();$("wheel-result").textContent=wheelCopy().ready;try{await loadWheel();}catch(error){$("wheel-result").textContent=error.message||tr("request");}}
 async function spinWheel(){
- if(wheelBusy||!isAdmin)return;if(points<300){$("wheel-result").textContent=wheelCopy().need;return;}
+ if(wheelBusy)return;if(points<300){$("wheel-result").textContent=wheelCopy().need;return;}
  const button=$("wheel-spin");wheelBusy=true;button.disabled=true;$("wheel-result").textContent=language==="ru"?"КОЛЕСО ВРАЩАЕТСЯ…":"SPINNING…";vibrate(45);audio();startSpinSound();
  const requestId=crypto.randomUUID?crypto.randomUUID():("wheel-"+Date.now()+"-"+Math.random().toString(36).slice(2));
  try{
