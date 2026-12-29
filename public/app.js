@@ -499,15 +499,66 @@ function renderWheelAlbum(album=[]){
  grid.innerHTML=items.length?items.map(x=>'<div class="wheel-album-item"><img loading="lazy" data-protected-photo="'+x.photo_id+'" alt="'+fmtI18n("albumPhoto",x.photo_id)+'"><span>'+fmtI18n("albumPhoto",x.photo_id)+(Number(x.quantity)>1?' ×'+fmt(x.quantity):"")+'</span></div>').join(""):'<p class="wheel-album-empty">'+wheelCopy().empty+'</p>';
  grid.querySelectorAll("[data-protected-photo]").forEach(async img=>{try{img.src=await protectedPhotoUrl(img.dataset.protectedPhoto);}catch{img.alt=xt("photoUnavailable");}});
 }
+let craftInProgress=false;
+function craftOverlay(){
+ let overlay=$("wheel-craft-animation");
+ if(!overlay){
+  overlay=document.createElement("div");overlay.id="wheel-craft-animation";overlay.className="wheel-craft-animation";
+  overlay.innerHTML='<div class="craft-animation-card"><div class="craft-animation-eyebrow">IAARAS2 · CRAFT</div><div class="craft-animation-stage"><div class="craft-source-grid"><img class="craft-source craft-source-1" alt=""><img class="craft-source craft-source-2" alt=""><img class="craft-source craft-source-3" alt=""><img class="craft-source craft-source-4" alt=""></div><div class="craft-energy"></div><div class="craft-result"><img alt=""><span></span></div></div><div class="craft-animation-caption"></div></div>';
+  $("wheel-collection-modal").appendChild(overlay);
+ }
+ return overlay;
+}
+const craftCopy=()=>language==="ru"?{working:"СОЕДИНЯЕМ ЧЕТЫРЕ ФОТОГРАФИИ",done:"НОВАЯ ФОТОГРАФИЯ СОЗДАНА!",failed:"КРАФТ НЕ УДАЛСЯ"}:language==="es"?{working:"UNIENDO CUATRO FOTOS",done:"¡NUEVA FOTO CREADA!",failed:"NO SE PUDO CREAR"}:{working:"MERGING FOUR PHOTOS",done:"NEW PHOTO CREATED!",failed:"CRAFTING FAILED"};
+async function playCraftAnimation(photoId){
+ const sourceUrl=await protectedPhotoUrl(photoId),overlay=craftOverlay(),copy=craftCopy();
+ const sources=overlay.querySelectorAll(".craft-source"),resultImage=overlay.querySelector(".craft-result img"),caption=overlay.querySelector(".craft-animation-caption"),resultLabel=overlay.querySelector(".craft-result span");
+ sources.forEach(img=>{img.src=sourceUrl;});
+ resultImage.removeAttribute("src");resultLabel.textContent="";
+ caption.textContent=copy.working;
+ overlay.classList.remove("craft-reveal","craft-out");overlay.classList.add("is-active");
+ requestAnimationFrame(()=>overlay.classList.add("craft-merging"));
+ try{
+  await wait(1450);
+  const result=await api("/api/wheel/craft",{photoId});
+  const nextUrl=await protectedPhotoUrl(photoId+1);
+  resultImage.src=nextUrl;resultLabel.textContent=fmtI18n("photoLabel",photoId+1);
+  caption.textContent=copy.done;
+  overlay.classList.remove("craft-merging");overlay.classList.add("craft-reveal");
+  winSound();vibrate([70,35,120]);
+  await wait(1250);
+  overlay.classList.add("craft-out");await wait(260);overlay.classList.remove("is-active","craft-merging","craft-reveal","craft-out");
+  return result;
+ }catch(error){
+  caption.textContent=copy.failed;overlay.classList.remove("craft-merging");overlay.classList.add("craft-out");
+  await wait(650);overlay.classList.remove("is-active","craft-merging","craft-reveal","craft-out");
+  throw error;
+ }
+}
 async function loadWheelCollection(){
  const data=await api("/api/wheel/collection");
  const items=data.collection||[],grid=$("wheel-collection-grid");
  $("wheel-collection-summary").textContent=items.reduce((n,x)=>n+Number(x.quantity||0),0)+" "+xt("collectionSummary");
  grid.innerHTML=Array.from({length:9},(_,i)=>{const id=i+1,item=items.find(x=>Number(x.photo_id)===id),qty=Number(item?.quantity||0),craftable=id<9&&qty>=4;if(!qty)return '<article class="wheel-collection-item wheel-collection-empty"><span>'+fmtI18n("photoLabel",id)+'</span><small>'+xt("notOwned")+'</small></article>';return '<article class="wheel-collection-item"><button type="button" class="wheel-photo-preview" data-preview-photo="'+id+'" aria-label="'+fmtI18n("photoOpen",id)+'"><img data-protected-photo="'+id+'" alt="'+fmtI18n("photoLabel",id)+'" loading="lazy"></button><b>'+fmtI18n("photoLabel",id)+'</b><span>'+fmtI18n("ownedCount",qty)+'</span>'+(id<9?'<button type="button" data-craft-photo="'+id+'" '+(craftable?'':'disabled')+'>'+fmtI18n("craftButton",id+1)+'</button>':'<small>'+xt("maxLevel")+'</small>')+'</article>';}).join("");
- grid.querySelectorAll("[data-protected-photo]").forEach(async img=>{try{img.src=await protectedPhotoUrl(img.dataset.protectedPhoto);}catch{img.alt="Фото недоступно";}});
+ grid.querySelectorAll("[data-protected-photo]").forEach(async img=>{try{img.src=await protectedPhotoUrl(img.dataset.protectedPhoto);}catch{img.alt=xt("photoUnavailable");}});
  grid.querySelectorAll("[data-preview-photo]").forEach(btn=>btn.addEventListener("click",async()=>{const id=Number(btn.dataset.previewPhoto);$("wheel-photo-preview-title").textContent=fmtI18n("photoTitle",id);$("wheel-photo-preview-modal").classList.remove("hidden");try{$("wheel-photo-preview-image").src=await protectedPhotoUrl(id);}catch{$("wheel-photo-preview-title").textContent=xt("noPhotoAccess");}}));
-  $("wheel-craft-status").textContent=xt("craftHint");
- grid.querySelectorAll("[data-craft-photo]").forEach(btn=>btn.addEventListener("click",async()=>{btn.disabled=true;try{const result=await api("/api/wheel/craft",{photoId:Number(btn.dataset.craftPhoto)});if(Number.isFinite(Number(result.points))){points=Number(result.points);$("wheel-points").textContent=fmt(points);render();}renderWheelAlbum(result.collection||[]);await loadWheelCollection();$("wheel-craft-status").textContent=xt("craftDone");}catch(e){$("wheel-craft-status").textContent=e.message||xt("craftFailed");btn.disabled=false;}}));
+ $("wheel-craft-status").textContent=xt("craftHint");
+ grid.querySelectorAll("[data-craft-photo]").forEach(btn=>btn.addEventListener("click",async()=>{
+  if(craftInProgress)return;
+  const photoId=Number(btn.dataset.craftPhoto);craftInProgress=true;
+  grid.querySelectorAll("[data-craft-photo]").forEach(button=>button.disabled=true);
+  $("wheel-craft-status").textContent=craftCopy().working;
+  try{
+   const result=await playCraftAnimation(photoId);
+   if(Number.isFinite(Number(result.points))){points=Number(result.points);$("wheel-points").textContent=fmt(points);render();}
+   renderWheelAlbum(result.collection||[]);
+   await loadWheelCollection();
+   $("wheel-craft-status").textContent=xt("craftDone");
+  }catch(error){
+   $("wheel-craft-status").textContent=error.message||xt("craftFailed");
+   grid.querySelectorAll("[data-craft-photo]").forEach(button=>button.disabled=false);
+  }finally{craftInProgress=false;}
+ }));
 }
 $("wheel-collection-open").addEventListener("click",async()=>{$("wheel-collection-modal").classList.remove("hidden");$("wheel-craft-status").textContent=xt("collectionLoading");try{await loadWheelCollection();}catch(e){$("wheel-craft-status").textContent=e.message||xt("collectionError");}});
 $("wheel-photo-preview-close").addEventListener("click",()=>$("wheel-photo-preview-modal").classList.add("hidden"));
