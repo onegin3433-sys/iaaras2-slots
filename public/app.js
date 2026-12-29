@@ -574,10 +574,8 @@ $("wheel-photo-preview-close").addEventListener("click",()=>$("wheel-photo-previ
 $("wheel-photo-preview-modal").addEventListener("click",e=>{if(e.target===$("wheel-photo-preview-modal"))$("wheel-photo-preview-modal").classList.add("hidden");});
 $("wheel-collection-close").addEventListener("click",()=>$("wheel-collection-modal").classList.add("hidden"));
 $("wheel-collection-modal").addEventListener("click",e=>{if(e.target===$("wheel-collection-modal"))$("wheel-collection-modal").classList.add("hidden");});
-// Test-only admin grant UI handler.
-async function claimTestPoints(){if(!isAdmin)return;const button=$("wheel-test-credit");if(!button)return;button.disabled=true;try{const result=await api("/api/admin/test-credit",{});await loadWheel();$("wheel-result").textContent="✅ Баланс пополнен на 10 000 IP. Новый баланс: "+fmt(result.points)+" IP";}catch(error){$("wheel-result").textContent=error.message||tr("request");}finally{button.disabled=false;button.textContent="🧪 НАЧИСЛИТЬ ЕЩЁ 10 000 IP";}}
 async function loadWheel(){const data=await api("/api/wheel");points=data.points;spins=data.spins;render();$("wheel-points").textContent=fmt(points);renderWheelAlbum(data.album||[]);}
-async function openWheel(){if(!isAdmin)return;$("wheel-test-credit").hidden=false;$("wheel-modal").classList.remove("hidden");drawWheel();$("wheel-result").textContent=wheelCopy().ready;try{await loadWheel();}catch(error){$("wheel-result").textContent=error.message||tr("request");}}
+async function openWheel(){if(!isAdmin)return;$("wheel-modal").classList.remove("hidden");drawWheel();$("wheel-result").textContent=wheelCopy().ready;try{await loadWheel();}catch(error){$("wheel-result").textContent=error.message||tr("request");}}
 async function spinWheel(){
  if(wheelBusy||!isAdmin)return;if(points<300){$("wheel-result").textContent=wheelCopy().need;return;}
  const button=$("wheel-spin");wheelBusy=true;button.disabled=true;$("wheel-result").textContent=language==="ru"?"КОЛЕСО ВРАЩАЕТСЯ…":"SPINNING…";vibrate(45);audio();startSpinSound();
@@ -594,7 +592,6 @@ async function spinWheel(){
 }
 $("nav-wheel").addEventListener("click",openWheel);
 $("wheel-spin").addEventListener("click",spinWheel);
-$("wheel-test-credit").addEventListener("click",claimTestPoints);
 $("wheel-modal").addEventListener("click",event=>{if(event.target===$("wheel-modal")&&!wheelBusy)$("wheel-modal").classList.add("hidden");});
 document.querySelectorAll("[data-close-wheel]").forEach(button=>button.addEventListener("click",()=>{if(!wheelBusy)$("wheel-modal").classList.add("hidden");}));
 window.addEventListener("resize",()=>{if(!$("wheel-modal").classList.contains("hidden"))drawWheel();});
