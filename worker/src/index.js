@@ -179,4 +179,4 @@ if(path==="/api/spin"&&req.method==="POST"){
  const after=await env.DB.prepare("SELECT spins,points FROM users WHERE telegram_id=?").bind(id).first();return json({grid:result.grid,winningLines:result.winningLines,payout:saved.payout,spins:after.spins,points:after.points,vip});
 }
 return json({error:"Not found"},404)}if(env.ASSETS)return env.ASSETS.fetch(req);return new Response("Not found",{status:404})}
-export default {fetch(req,env){return route(req,env).catch(e=>{console.error(e);return json({error:"Внутренняя ошибка сервера"},500)})}};
+export default {fetch(req,env){return route(req,env).catch(e=>{console.error("IAARAS2_WORKER_ERROR",JSON.stringify({name:e?.name||"Error",message:e?.message||String(e),stack:e?.stack||""}));return json({error:"Внутренняя ошибка сервера"},500)})}};
